@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flujo de Agente - Sistema de Simulación con Datos Reales</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 30px;
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .state-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 2px;
+        }
+        .state-searching { background: #3498db; color: white; }
+        .state-waiting { background: #f39c12; color: white; }
+        .state-parked { background: #27ae60; color: white; }
+        .state-moving { background: #9b59b6; color: white; }
+        .state-migrating { background: #e74c3c; color: white; }
+        .state-exiting { background: #95a5a6; color: white; }
+        .state-done { background: #34495e; color: white; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Flujo de Agente y Sistema de Colas Estructurado</h1>
+    <p><strong>Versión con Datos Reales</strong> - Simulador de Estacionamiento Basado en Agentes</p>
+
+    <div class="section">
+        <h2>1. Ciclo Principal de Simulación (por Tick)</h2>
+        <p>El simulador ejecuta los siguientes pasos en cada tick (intervalo de tiempo):</p>
+        
+        <div class="mermaid">
+graph TD
+    A[Inicio del Tick] --> B[Procesar Relocalizaciones Programadas]
+    B --> C[Procesar Reclasificaciones Programadas]
+    C --> D[Procesar Salidas de Agentes]
+    D --> E[Procesar Llegadas de Nuevos Agentes]
+    E --> F[Admisión desde Colas]
+    F --> G[Actualizar Métricas]
+    G --> H[Fin del Tick]
+    
+    style A fill:#3498db,color:#fff
+    style H fill:#27ae60,color:#fff
+        </div>
+
+        <div class="info-box">
+            <strong>Orden de Ejecución:</strong>
+            <ol>
+                <li><strong>Relocalizaciones programadas:</strong> Agentes que migraron en ticks anteriores llegan a sus zonas destino</li>
+                <li><strong>Reclasificaciones programadas:</strong> Agentes que cambiaron de clase de parqueo en la misma zona</li>
+                <li><strong>Salidas:</strong> Agentes que completaron su tiempo de estancia salen del sistema</li>
+                <li><strong>Llegadas:</strong> Nuevos agentes llegan según el schedule de demanda</li>
+                <li><strong>Admisión desde colas:</strong> Proceso estructurado de admisión de agentes en espera</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. Estados del Agente</h2>
+        <p>Un agente puede encontrarse en uno de los siguientes estados durante la simulación:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Estado</th>
+                    <th>Descripción</th>
+                    <th>Transiciones Posibles</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="state-badge state-searching">searching</span></td>
+                    <td>Agente recién llegado buscando parqueo</td>
+                    <td>→ parked, waiting, migrating</td>
+                </tr>
+                <tr>
+                    <td><span class="state-badge state-waiting">waiting</span></td>
+                    <td>Agente en cola esperando cupo disponible</td>
+                    <td>→ parked, moving, searching (reclasificación)</td>
+                </tr>
+                <tr>
+                    <td><span class="state-badge state-parked">parked</span></td>
+                    <td>Agente estacionado exitosamente</td>
+                    <td>→ done (al completar tiempo de estancia)</td>
+                </tr>
+                <tr>
+                    <td><span class="state-badge state-moving">moving</span></td>
+                    <td>Agente migrando a otra zona desde cola (Fase 2)</td>
+                    <td>→ searching (al llegar a zona destino)</td>
+                </tr>
+                <tr>
+                    <td><span class="state-badge state-migrating">migrating</span></td>
+                    <td>Agente migrando inmediatamente (zona sin capacidad)</td>
+                    <td>→ searching (al llegar a zona destino)</td>
+                </tr>
+                <tr>
+                    <td><span class="state-badge state-exiting">exiting</span></td>
+                    <td>Agente marcado para salir (sin vecinos válidos)</td>
+                    <td>→ done (removido del sistema)</td>
+                </tr>
+                <tr>
+                    <td><span class="state-badge state-done">done</span></td>
+                    <td>Agente completó su ciclo y salió del sistema</td>
+                    <td>— (estado final)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>3. Flujo Completo de un Agente</h2>
+        <p>Diagrama del ciclo de vida completo de un agente desde su llegada hasta su salida:</p>
+        
+        <div class="mermaid">
+flowchart TD
+    START[Agente Llega al Sistema] --> CHECK_CAP{¿Zona tiene<br/>capacidad?}
+    
+    CHECK_CAP -->|NO| IMMIGRATE[Migración Inmediata<br/>state: migrating]
+    IMMIGRATE --> TRAVEL1[Viaja a zona vecina<br/>con capacidad]
+    TRAVEL1 --> ARRIVE1[Llega a zona destino<br/>state: searching]
+    
+    CHECK_CAP -->|SÍ| ASSIGN_CLUSTER[Asignar Cluster Conductual]
+    ASSIGN_CLUSTER --> ALT4{¿USE_ALTERNATIVE_4?}
+    
+    ALT4 -->|SÍ| DECISION_TREE1[Ejecutar Árbol de Decisión<br/>Optimizado]
+    DECISION_TREE1 --> DEC_OUT1{Resultado<br/>Árbol}
+    
+    DEC_OUT1 -->|Migra| SCHEDULE_MIG[Programar Migración<br/>state: migrating]
+    SCHEDULE_MIG --> TRAVEL2[Viaja a zona destino]
+    TRAVEL2 --> ARRIVE2[Llega a zona destino<br/>state: searching]
+    
+    DEC_OUT1 -->|Ilegal| ILLEGAL1[Clase: Unregulated<br/>state: searching]
+    DEC_OUT1 -->|Legal ZER| ZER1[Clase: ZER<br/>state: searching]
+    DEC_OUT1 -->|Legal Lote| LOTE1[Clase: OffStreet<br/>state: searching]
+    
+    ALT4 -->|NO| SAMPLE_CLASS[Muestrear Clase<br/>Aleatoria]
+    SAMPLE_CLASS --> RECLASS_CHECK{¿Reclasificación<br/>Intrazona?}
+    
+    RECLASS_CHECK -->|SÍ| SCHEDULE_RECLASS[Programar Reclasificación<br/>siguiente tick]
+    RECLASS_CHECK -->|NO| TRY_PARK[Intentar Parqueo<br/>park()]
+    
+    ILLEGAL1 --> TRY_PARK
+    ZER1 --> TRY_PARK
+    LOTE1 --> TRY_PARK
+    ARRIVE1 --> TRY_PARK
+    ARRIVE2 --> TRY_PARK
+    
+    TRY_PARK --> PARK_SUCCESS{¿Hay<br/>Cupo?}
+    
+    PARK_SUCCESS -->|SÍ| PARKED[Parqueo Exitoso<br/>state: parked]
+    PARK_SUCCESS -->|NO| QUEUE[Entrar a Cola<br/>state: waiting]
+    
+    QUEUE --> QUEUE_ADMISSION[Proceso de Admisión<br/>desde Cola]
+    QUEUE_ADMISSION --> DIRECT_ADM{¿Admisión<br/>Directa?}
+    
+    DIRECT_ADM -->|SÍ| PARKED
+    DIRECT_ADM -->|NO| REEVAL{¿Re-evaluar<br/>Decisión?}
+    
+    REEVAL -->|NO| STAY_QUEUE[Permanecer en Cola]
+    STAY_QUEUE --> QUEUE_ADMISSION
+    
+    REEVAL -->|SÍ| DECISION_TREE2[Ejecutar Árbol V2<br/>decision_tree_tick_v2]
+    DECISION_TREE2 --> DEC_OUT2{Resultado<br/>Árbol}
+    
+    DEC_OUT2 -->|Migra| RELOCATE[Migración desde Cola<br/>state: moving]
+    RELOCATE --> TRAVEL3[Viaja a zona destino]
+    TRAVEL3 --> ARRIVE3[Llega a zona destino<br/>state: searching]
+    ARRIVE3 --> TRY_PARK
+    
+    DEC_OUT2 -->|Ilegal| ILLEGAL2[Cambiar a Unregulated<br/>state: waiting]
+    DEC_OUT2 -->|Legal ZER| ZER2[Cambiar a ZER<br/>state: waiting]
+    DEC_OUT2 -->|Legal Lote| LOTE2[Cambiar a OffStreet<br/>state: waiting]
+    
+    ILLEGAL2 --> STAY_QUEUE
+    ZER2 --> STAY_QUEUE
+    LOTE2 --> STAY_QUEUE
+    
+    PARKED --> STAY_TIME[Permanecer Estacionado<br/>Tiempo: stay_time]
+    STAY_TIME --> LEAVE[Salir del Sistema<br/>state: done]
+    
+    LEAVE --> END[Fin del Agente]
+    
+    style START fill:#3498db,color:#fff
+    style END fill:#27ae60,color:#fff
+    style PARKED fill:#27ae60,color:#fff
+    style QUEUE fill:#f39c12,color:#fff
+    style DECISION_TREE1 fill:#9b59b6,color:#fff
+    style DECISION_TREE2 fill:#9b59b6,color:#fff
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>4. Estructura de Colas</h2>
+        <p>El sistema utiliza colas estructuradas por grupo <code>(parking_class, vehicle_type)</code>:</p>
+        
+        <div class="mermaid">
+graph LR
+    Z[Zona] --> QG[queues_by_group]
+    QG --> Q1["(ZER, Car)<br/>deque[aid1, aid2, ...]"]
+    QG --> Q2["(ZER, Motorbike)<br/>deque[aid3, ...]"]
+    QG --> Q3["(OffStreet, Car)<br/>deque[aid4, ...]"]
+    QG --> Q4["(Unregulated, Car)<br/>deque[aid5, ...]"]
+    QG --> QN["... más grupos"]
+    
+    style Z fill:#3498db,color:#fff
+    style QG fill:#e8f4f8
+        </div>
+
+        <div class="info-box">
+            <strong>Características de las Colas:</strong>
+            <ul>
+                <li><strong>Estructura:</strong> <code>queues_by_group: dict[tuple[str, str], deque[int]]</code></li>
+                <li><strong>Clave:</strong> Tupla <code>(parking_class, vehicle_type)</code></li>
+                <li><strong>Valor:</strong> Cola FIFO de IDs de agentes</li>
+                <li><strong>Ventaja:</strong> Permite admisión selectiva por tipo de vehículo y clase de parqueo</li>
+                <li><strong>Legacy:</strong> También existe <code>queue: deque[int]</code> para compatibilidad</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>5. Flujo de Admisión desde Colas (Estructurado)</h2>
+        <p>El proceso de admisión desde colas sigue un flujo estructurado con múltiples pasadas:</p>
+        
+        <div class="mermaid">
+flowchart TD
+    START_ADM[Inicio Admisión desde Colas] --> FOR_ZONE[Para cada Zona con Cola]
+    FOR_ZONE --> INIT[passes = 0<br/>made_progress = True]
+    INIT --> WHILE{¿made_progress<br/>AND<br/>queue no vacía<br/>AND<br/>passes < MAX?}
+    
+    WHILE -->|SÍ| PASS1[PASO 1: Admisión Directa<br/>_attempt_direct_admission]
+    PASS1 --> CHECK_ENTERED{¿Agentes<br/>entraron?}
+    
+    CHECK_ENTERED -->|SÍ| MADE_PROG1[made_progress = True]
+    MADE_PROG1 --> CONTINUE1[Continuar bucle<br/>mismo tick]
+    CONTINUE1 --> WHILE
+    
+    CHECK_ENTERED -->|NO| CHECK_EMPTY{¿Cola<br/>vacía?}
+    CHECK_EMPTY -->|SÍ| BREAK1[Salir del bucle]
+    CHECK_EMPTY -->|NO| PASS2[PASO 2: Re-evaluación<br/>_reevaluate_queue_decisions]
+    
+    PASS2 --> REEVAL_LOOP[Para cada agente en cola]
+    REEVAL_LOOP --> CHECK_GATE{¿Debe<br/>re-evaluar?<br/>_should_reevaluate_agent}
+    
+    CHECK_GATE -->|NO| KEEP_QUEUE[Mantener en cola]
+    CHECK_GATE -->|SÍ| EXEC_TREE[Ejecutar Árbol V2<br/>decision_tree_tick_v2]
+    
+    EXEC_TREE --> TREE_RESULT{Resultado<br/>Árbol}
+    
+    TREE_RESULT -->|Migra| MIGRATE_QUEUE[Programar Migración<br/>state: moving<br/>Remover de cola]
+    TREE_RESULT -->|Ilegal| CHANGE_ILLEGAL[Cambiar a Unregulated<br/>Mantener en cola]
+    TREE_RESULT -->|Legal ZER| CHANGE_ZER[Cambiar a ZER<br/>Mantener en cola]
+    TREE_RESULT -->|Legal Lote| CHANGE_LOTE[Cambiar a OffStreet<br/>Mantener en cola]
+    TREE_RESULT -->|Sin cambio| KEEP_QUEUE
+    
+    MIGRATE_QUEUE --> PROGRESSED[made_progress = True]
+    CHANGE_ILLEGAL --> PROGRESSED
+    CHANGE_ZER --> PROGRESSED
+    CHANGE_LOTE --> PROGRESSED
+    KEEP_QUEUE --> NEXT_AGENT[Siguiente agente]
+    NEXT_AGENT --> REEVAL_LOOP
+    
+    PROGRESSED --> CONTINUE2[Continuar bucle]
+    CONTINUE2 --> WHILE
+    
+    BREAK1 --> WHILE
+    WHILE -->|NO| END_ADM[Fin Admisión]
+    
+    style START_ADM fill:#3498db,color:#fff
+    style END_ADM fill:#27ae60,color:#fff
+    style PASS1 fill:#f39c12,color:#fff
+    style PASS2 fill:#9b59b6,color:#fff
+    style EXEC_TREE fill:#e74c3c,color:#fff
+        </div>
+
+        <div class="warning-box">
+            <strong>Límites de Seguridad:</strong>
+            <ul>
+                <li><strong>MAX_QUEUE_PASSES_PER_TICK:</strong> Límite de pasadas por tick (default: 10)</li>
+                <li>Evita loops infinitos por cambios de clase/decisión</li>
+                <li>El bucle se detiene cuando no hay progreso o la cola está vacía</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>6. Árbol de Decisión (Fase 2 y Fase 3)</h2>
+        <p>El árbol de decisión se ejecuta cuando un agente necesita re-evaluar su estrategia:</p>
+        
+        <div class="mermaid">
+flowchart TD
+    START_TREE[Árbol de Decisión V2] --> CHECK_PROFILE{¿Agente tiene<br/>perfil conductual?}
+    
+    CHECK_PROFILE -->|NO| NO_MIGRATE[No migra<br/>Mantener clase actual]
+    CHECK_PROFILE -->|SÍ| PHASE2[FASE 2: Decisión de Migración]
+    
+    PHASE2 --> CALC_PROB[Calcular q_i^k<br/>Probabilidad de Migrar]
+    CALC_PROB --> CHECK_MIGRATE{¿q_i^k ><br/>umbral?}
+    
+    CHECK_MIGRATE -->|SÍ| EVAL_NEIGHBORS[Evaluar Zonas Vecinas<br/>NEAREST_CANDIDATES_K]
+    EVAL_NEIGHBORS --> CALC_UTILITY[Calcular Utilidad<br/>por Zona Vecina]
+    CALC_UTILITY --> SELECT_BEST[Seleccionar Mejor Zona<br/>dest_zone_id]
+    SELECT_BEST --> MIGRATE_OUTCOME[Migración<br/>outcome.migrated = True]
+    
+    CHECK_MIGRATE -->|NO| PHASE3[FASE 3: Decisión Ilegal/Legal]
+    MIGRATE_OUTCOME --> END_TREE
+    
+    PHASE3 --> STAGE1[ETAPA 1: Ilegal vs Legal]
+    STAGE1 --> CALC_ILLEGAL[Calcular P_ilegal<br/>theta_0, theta_1, theta_2]
+    CALC_ILLEGAL --> DECIDE_ILLEGAL{¿Elegir<br/>Ilegal?}
+    
+    DECIDE_ILLEGAL -->|SÍ| ILLEGAL_OUTCOME[Elegir Unregulated<br/>outcome.choose_illegal = True]
+    DECIDE_ILLEGAL -->|NO| STAGE2[ETAPA 2: ZER vs Lote]
+    
+    STAGE2 --> CALC_ZER[Calcular P_ZER<br/>tau_zer, beta_tar, beta_occ]
+    CALC_ZER --> CALC_LOTE[Calcular P_Lote<br/>tau_lote, beta_tar, beta_occ]
+    CALC_LOTE --> COMPARE[Comparar Utilidades]
+    COMPARE --> DECIDE_LEGAL{¿ZER o<br/>Lote?}
+    
+    DECIDE_LEGAL -->|ZER| ZER_OUTCOME[Elegir ZER<br/>outcome.chosen_legal_type = 'zer']
+    DECIDE_LEGAL -->|Lote| LOTE_OUTCOME[Elegir OffStreet<br/>outcome.chosen_legal_type = 'lote']
+    
+    ILLEGAL_OUTCOME --> END_TREE
+    ZER_OUTCOME --> END_TREE
+    LOTE_OUTCOME --> END_TREE
+    NO_MIGRATE --> END_TREE
+    
+    END_TREE[Retornar DecisionOutcome]
+    
+    style START_TREE fill:#3498db,color:#fff
+    style END_TREE fill:#27ae60,color:#fff
+    style PHASE2 fill:#9b59b6,color:#fff
+    style PHASE3 fill:#e74c3c,color:#fff
+    style MIGRATE_OUTCOME fill:#f39c12,color:#fff
+    style ILLEGAL_OUTCOME fill:#e67e22,color:#fff
+    style ZER_OUTCOME fill:#16a085,color:#fff
+    style LOTE_OUTCOME fill:#16a085,color:#fff
+        </div>
+
+        <div class="info-box">
+            <strong>Parámetros del Modelo:</strong>
+            <ul>
+                <li><strong>Fase 2 (Migración):</strong> a_0, a_1, a_2, alpha, beta (cluster), gamma, WTP_k (cluster)</li>
+                <li><strong>Fase 3 Etapa 1 (Ilegal):</strong> theta_0, theta_1 (escala), theta_2 (escala)</li>
+                <li><strong>Fase 3 Etapa 2 (Legal):</strong> tau_zer, tau_lote, beta_tar (escala), beta_occ (escala)</li>
+                <li><strong>Escalas monetarias:</strong> "miles" o "smdlv" (salarios mínimos diarios legales vigentes)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>7. Flujo Detallado: Llegada de Agente</h2>
+        <p>Proceso completo cuando un agente llega al sistema:</p>
+        
+        <div class="mermaid">
+sequenceDiagram
+    participant Schedule as Schedule de Demanda
+    participant Engine as process_arrivals_for_tick
+    participant Agent as Nuevo Agente
+    participant Zone as Zona de Llegada
+    participant Tree as Árbol de Decisión
+    participant Queue as Sistema de Colas
+    
+    Schedule->>Engine: Llegadas programadas para tick
+    Engine->>Agent: Crear agente (id, vehicle_type, target_zone)
+    Agent->>Agent: Asignar cluster conductual
+    Agent->>Agent: state = "searching"
+    
+    alt USE_ALTERNATIVE_4_ARRIVAL activo
+        Engine->>Tree: Ejecutar árbol optimizado inmediatamente
+        Tree->>Tree: Verificar capacidad zona
+        alt Zona sin capacidad
+            Tree->>Engine: Migración inmediata
+            Engine->>Agent: state = "migrating"
+            Engine->>Engine: Programar llegada a zona vecina
+        else Zona con capacidad
+            Tree->>Tree: Fase 2: ¿Migrar?
+            alt Migra
+                Tree->>Engine: Programar migración
+                Engine->>Agent: state = "migrating"
+            else No migra
+                Tree->>Tree: Fase 3: Ilegal/Legal
+                alt Ilegal
+                    Tree->>Agent: parking_class = "Unregulated"
+                else Legal ZER
+                    Tree->>Agent: parking_class = "ZER"
+                else Legal Lote
+                    Tree->>Agent: parking_class = "OffStreet"
+                end
+            end
+        end
+    else Modo tradicional
+        Engine->>Agent: Muestrear parking_class aleatorio
+        Engine->>Engine: ¿Reclasificación intrazona?
+        alt Sí
+            Engine->>Engine: Programar reclasificación siguiente tick
+        end
+    end
+    
+    Engine->>Zone: Intentar parqueo park()
+    Zone->>Zone: Verificar capacidad (class, type)
+    
+    alt Hay cupo
+        Zone->>Agent: state = "parked"
+        Zone->>Engine: Programar salida (now + stay_time)
+    else No hay cupo
+        Zone->>Queue: Agregar a cola (class, type)
+        Agent->>Agent: state = "waiting"
+    end
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>8. Flujo Detallado: Admisión desde Cola</h2>
+        <p>Proceso estructurado de admisión de agentes en espera:</p>
+        
+        <div class="mermaid">
+sequenceDiagram
+    participant Engine as admit_from_queue
+    participant Zone as Zona con Cola
+    participant Direct as Admisión Directa
+    participant ReEval as Re-evaluación
+    participant Tree as Árbol V2
+    participant Agent as Agente en Cola
+    
+    Engine->>Zone: Para cada zona con cola
+    loop Mientras haya progreso y cola no vacía
+        Engine->>Direct: PASO 1: _attempt_direct_admission
+        Direct->>Zone: Revisar cola FIFO
+        Direct->>Direct: Calcular cupos libres por (class, type)
+        Direct->>Agent: Intentar parquear agentes compatibles
+        
+        alt Algunos entraron
+            Direct->>Engine: made_progress = True
+            Note over Engine: Continuar bucle mismo tick
+        else Ninguno entró
+            Engine->>ReEval: PASO 2: _reevaluate_queue_decisions
+            ReEval->>Zone: Para cada agente en cola
+            ReEval->>Agent: ¿Debe re-evaluar? (_should_reevaluate_agent)
+            
+            alt Debe re-evaluar
+                ReEval->>Tree: Ejecutar decision_tree_tick_v2
+                Tree->>Tree: Fase 2: ¿Migrar?
+                
+                alt Migra
+                    Tree->>Engine: Programar migración
+                    Engine->>Agent: state = "moving"
+                    Engine->>Zone: Remover de cola
+                    Engine->>Engine: made_progress = True
+                else No migra
+                    Tree->>Tree: Fase 3: Ilegal/Legal
+                    
+                    alt Ilegal
+                        Tree->>Agent: parking_class = "Unregulated"
+                        Agent->>Zone: Mantener en cola (nueva clase)
+                    else Legal ZER
+                        Tree->>Agent: parking_class = "ZER"
+                        Agent->>Zone: Mantener en cola (nueva clase)
+                    else Legal Lote
+                        Tree->>Agent: parking_class = "OffStreet"
+                        Agent->>Zone: Mantener en cola (nueva clase)
+                    end
+                    Engine->>Engine: made_progress = True
+                end
+            else No debe re-evaluar
+                ReEval->>Zone: Mantener en cola
+            end
+        end
+    end
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>9. Condiciones de Re-evaluación</h2>
+        <p>Un agente en cola se re-evalúa cuando se cumple alguna de estas condiciones:</p>
+        
+        <div class="mermaid">
+flowchart TD
+    START[Agente en Cola] --> CHECK1{¿Primera vez<br/>en cola?}
+    CHECK1 -->|SÍ| REEVAL[SÍ: Re-evaluar]
+    CHECK1 -->|NO| CHECK2{¿Cambió<br/>ocupación<br/>panorama?}
+    
+    CHECK2 -->|SÍ| REEVAL
+    CHECK2 -->|NO| CHECK3{¿Cambió<br/>tarifa<br/>panorama?}
+    
+    CHECK3 -->|SÍ| REEVAL
+    CHECK3 -->|NO| CHECK4{¿Cambió<br/>franja<br/>horaria?}
+    
+    CHECK4 -->|SÍ| REEVAL
+    CHECK4 -->|NO| CHECK5{¿Tiempo desde<br/>última re-eval<br/>> threshold?}
+    
+    CHECK5 -->|SÍ| REEVAL
+    CHECK5 -->|NO| NO_REEVAL[NO: Mantener en cola]
+    
+    REEVAL --> EXEC_TREE[Ejecutar Árbol V2]
+    NO_REEVAL --> KEEP[Permanecer en cola]
+    
+    style START fill:#3498db,color:#fff
+    style REEVAL fill:#e74c3c,color:#fff
+    style NO_REEVAL fill:#95a5a6,color:#fff
+    style EXEC_TREE fill:#9b59b6,color:#fff
+        </div>
+
+        <div class="info-box">
+            <strong>Snapshots de Contexto:</strong>
+            <ul>
+                <li>El sistema mantiene un snapshot del contexto cuando un agente entra a cola</li>
+                <li>Se compara el contexto actual vs. el snapshot para detectar cambios</li>
+                <li>Cambios significativos activan la re-evaluación del árbol de decisión</li>
+                <li>Esto evita re-evaluaciones innecesarias y mejora el rendimiento</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>10. Datos Reales Integrados</h2>
+        <p>En la versión con datos reales, cada zona puede tener:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Dato</th>
+                    <th>Estructura</th>
+                    <th>Uso en el Flujo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Capacidades</strong></td>
+                    <td><code>capacity_by_class_type[zid][class][vehicle_type]</code></td>
+                    <td>Verificación de cupos disponibles para parqueo</td>
+                </tr>
+                <tr>
+                    <td><strong>Tarifas por Tipología</strong></td>
+                    <td><code>tarifas_by_tipologia[zid][tipologia][vehicle_type][franja]</code></td>
+                    <td>Cálculo de utilidad en Fase 3 (beta_tar)</td>
+                </tr>
+                <tr>
+                    <td><strong>Tarifas Agregadas</strong></td>
+                    <td><code>tarifa_agregada[zid][vehicle_type][franja]</code></td>
+                    <td>Fallback cuando no hay tarifas por tipología</td>
+                </tr>
+                <tr>
+                    <td><strong>Controles de Multa</strong></td>
+                    <td><code>controles_multa[zid][vehicle_type][franja]</code></td>
+                    <td>Cálculo de probabilidad y costo de multa (Fase 3 ilegal)</td>
+                </tr>
+                <tr>
+                    <td><strong>Tiempos de Parqueo</strong></td>
+                    <td><code>tiempos_parqueo[zid][tipologia][vehicle_type][franja]</code></td>
+                    <td>Determinación de stay_time del agente</td>
+                </tr>
+                <tr>
+                    <td><strong>Demanda con Clusters</strong></td>
+                    <td><code>demanda_by_zone_tick_cluster[zid][tick][vehicle_type][cluster_id]</code></td>
+                    <td>Asignación de perfil conductual al agente</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>11. Resumen del Flujo Estructurado</h2>
+        
+        <div class="success-box">
+            <h3>Características Clave del Sistema:</h3>
+            <ol>
+                <li><strong>Colas Estructuradas:</strong> Organizadas por <code>(parking_class, vehicle_type)</code> para admisión selectiva</li>
+                <li><strong>Admisión en Múltiples Pasadas:</strong> Hasta MAX_QUEUE_PASSES_PER_TICK pasadas por tick</li>
+                <li><strong>Re-evaluación Inteligente:</strong> Solo cuando hay cambio de contexto significativo</li>
+                <li><strong>Árbol de Decisión Completo:</strong> Fase 2 (migración) y Fase 3 (ilegal/legal) integradas</li>
+                <li><strong>Datos Reales:</strong> Tarifas, controles, tiempos y capacidades por franja horaria</li>
+                <li><strong>Perfiles Conductuales:</strong> Clusters que determinan parámetros del modelo</li>
+            </ol>
+        </div>
+
+        <div class="info-box">
+            <h3>Ventajas del Flujo Estructurado:</h3>
+            <ul>
+                <li>✅ <strong>Eficiencia:</strong> Admisión directa en lotes cuando hay cupos disponibles</li>
+                <li>✅ <strong>Flexibilidad:</strong> Re-evaluación solo cuando es necesario</li>
+                <li>✅ <strong>Realismo:</strong> Decisiones basadas en modelo formal con parámetros calibrados</li>
+                <li>✅ <strong>Escalabilidad:</strong> Procesamiento por lotes y límites de seguridad</li>
+                <li>✅ <strong>Trazabilidad:</strong> Eventos registrados para análisis posterior</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>12. Ejemplo de Flujo Completo</h2>
+        <p>Ejemplo paso a paso de un agente tipo "Car" con cluster "CLUSTER_1":</p>
+        
+        <div class="mermaid">
+gantt
+    title Ciclo de Vida de un Agente (Ejemplo)
+    dateFormat X
+    axisFormat %M min
+    
+    section Llegada
+    Crear agente (tick 300)           :0, 1
+    Asignar cluster CLUSTER_1         :1, 1
+    Ejecutar árbol (si ALT4)          :2, 2
+    Intentar parqueo                  :4, 1
+    
+    section En Cola
+    Entrar a cola (ZER, Car)          :5, 5
+    Re-evaluación (tick 305)          :10, 3
+    Cambiar a OffStreet               :13, 2
+    Admisión directa                  :15, 1
+    
+    section Estacionado
+    Parqueo exitoso                   :16, 25
+    Salir del sistema                 :41, 1
+        </div>
+
+        <div class="info-box">
+            <strong>Notas del Ejemplo:</strong>
+            <ul>
+                <li>El agente llega en el tick 300 (5:00 AM)</li>
+                <li>No encuentra cupo en ZER, entra a cola</li>
+                <li>En el siguiente tick (305), se re-evalúa y decide cambiar a OffStreet</li>
+                <li>Encuentra cupo en OffStreet y se estaciona</li>
+                <li>Permanece estacionado 25 minutos (según tiempos_parqueo)</li>
+                <li>Sale del sistema en el tick 325</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="margin-top: 50px; padding: 20px; background: #2c3e50; color: white; border-radius: 8px; text-align: center;">
+        <p><strong>Documento generado para:</strong> Simulador de Estacionamiento Basado en Agentes - Versión con Datos Reales</p>
+        <p>Última actualización: <span id="date"></span></p>
+    </footer>
+
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        document.getElementById('date').textContent = new Date().toLocaleDateString('es-ES');
+    </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+id_hexagono,tipologia_parqueadero,tipo_vehiculo,cupos
+9999,ZER,Auto,0.0
+9999,OffStreet,Auto,0.0
+9994,ZER,Auto,10.0
+9994,OffStreet,Auto,10.0

@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flujo Estructurado para Admisiones, Reclasificaciones y Relocalizaciones en Cola</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #3498db;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background-color: #f9f9f9;
+            border-left: 4px solid #3498db;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid #0dcaf0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .formula {
+            background-color: #f8f9fa;
+            padding: 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            margin: 0.5rem 0;
+        }
+
+        .flow-diagram {
+            background-color: #fff;
+            border: 2px solid #3498db;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            white-space: pre;
+            overflow-x: auto;
+            word-wrap: normal;
+        }
+        
+        .decision-tree {
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            white-space: pre;
+            overflow-x: auto;
+            word-wrap: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flujo Estructurado para Admisiones, Reclasificaciones y Relocalizaciones en Cola</h1>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Diseño basado en el modelo teórico Fase 2 y Fase 3</p>
+        </header>
+
+        <section id="introduccion">
+            <h2>1. Introducción y Objetivos</h2>
+            
+            <div class="section">
+                <h3>1.1 Objetivo del Documento</h3>
+                <p>Este documento presenta un diseño estructurado para el manejo de agentes en cola, incluyendo:</p>
+                <ul>
+                    <li><strong>Admisiones desde cola:</strong> Proceso de parqueo cuando hay cupos disponibles</li>
+                    <li><strong>Reclasificaciones:</strong> Cambio de tipología de parqueo dentro de la misma zona</li>
+                    <li><strong>Relocalizaciones:</strong> Migración a otras zonas cuando no hay opciones viables</li>
+                </ul>
+                <p>El diseño está basado en el modelo teórico de <strong>Fase 2 (Migración)</strong> y <strong>Fase 3 (Decisión Ilegal/Legal y Elección de Tipología)</strong>, garantizando compatibilidad hacia atrás con la lógica existente.</p>
+            </div>
+
+            <div class="info">
+                <h3>1.2 Principios de Diseño</h3>
+                <ul>
+                    <li><strong>Compatibilidad hacia atrás:</strong> El sistema debe funcionar con o sin el nuevo flujo estructurado</li>
+                    <li><strong>Uso de funciones de utilidad:</strong> Todas las decisiones se basan en las ecuaciones del modelo teórico</li>
+                    <li><strong>Consideración de casos borde:</strong> Manejo explícito de situaciones límite (sin cupos, sin vecinos, tiempo máximo de espera)</li>
+                    <li><strong>Eficiencia computacional:</strong> Minimizar recálculos innecesarios y optimizar acceso a datos</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="variables-estado">
+            <h2>2. Variables de Estado del Agente en Cola</h2>
+
+            <div class="section">
+                <h3>2.1 Variables Existentes a Utilizar</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>agent.state</code></td>
+                            <td>str</td>
+                            <td>Estado actual: "waiting" (en cola), "searching" (buscando), "parked" (parqueado)</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.arrival_time</code></td>
+                            <td>int</td>
+                            <td>Tick en que el agente llegó a la zona actual</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.parking_class</code></td>
+                            <td>str</td>
+                            <td>Tipología actual: "ZER", "OffStreet", "Unregulated"</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.vehicle_type</code></td>
+                            <td>str</td>
+                            <td>Tipo de vehículo: "Car", "Motorbike", "Truck", "Bus"</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.profile_label</code></td>
+                            <td>str</td>
+                            <td>Cluster conductual del agente (ej: "CLUSTER_0", "CLUSTER_1")</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.origin_zone</code></td>
+                            <td>int</td>
+                            <td>ID de la zona donde originalmente nació el agente (i*)</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.current_zone</code></td>
+                            <td>Zone</td>
+                            <td>Referencia al objeto Zone donde está actualmente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h3>2.2 Variables Nuevas Propuestas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>agent.waiting_time</code></td>
+                            <td>int</td>
+                            <td>Tiempo acumulado en cola (en ticks). Se calcula como <code>now - agent.arrival_time</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.last_decision_tick</code></td>
+                            <td>int</td>
+                            <td>Último tick en que se re-evaluó la decisión (Fase 2/3). Inicialmente igual a <code>arrival_time</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.reclass_attempts</code></td>
+                            <td>int</td>
+                            <td>Número de intentos de reclasificación (ya existe, se mantiene)</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.reloc_hops</code></td>
+                            <td>int</td>
+                            <td>Número de saltos de relocalización realizados (ya existe, se mantiene)</td>
+                        </tr>
+                        <tr>
+                            <td><code>agent.max_wait_ticks</code></td>
+                            <td>int</td>
+                            <td>Límite máximo de espera antes de forzar migración o salida. Valor por defecto: <code>cfg.MAX_WAIT_MIN / cfg.TICK_MIN</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning">
+                <h3>⚠️ Nota sobre Compatibilidad</h3>
+                <p>Las variables nuevas deben inicializarse con valores por defecto razonables para mantener compatibilidad con agentes creados antes de esta implementación:</p>
+                <ul>
+                    <li><code>waiting_time</code>: Se calcula dinámicamente, no requiere inicialización</li>
+                    <li><code>last_decision_tick</code>: Si no existe, usar <code>arrival_time</code></li>
+                    <li><code>max_wait_ticks</code>: Si no existe, usar valor de configuración global</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="flujo-principal">
+            <h2>3. Flujo Principal de Admisión desde Cola</h2>
+
+            <div class="section">
+                <h3>3.1 Visión General del Flujo</h3>
+                <p>El flujo principal se ejecuta en <code>admit_from_queue</code> para cada zona con cola. El proceso sigue esta estructura:</p>
+                
+                <div class="flow-diagram"><strong>PARA CADA ZONA z CON COLA:</strong>
+  │
+  ├─> 1. INTENTO DE ADMISIÓN DIRECTA
+  │     │
+  │     └─> Si hay cupos disponibles → PARQUEAR (FIN)
+  │
+  ├─> 2. SI NO HAY CUPOS → EVALUAR RE-EVALUACIÓN
+  │     │
+  │     ├─> ¿Debe re-evaluar? (tiempo > umbral O cambio de contexto)
+  │     │
+  │     └─> SI → EJECUTAR ÁRBOL DE DECISIÓN
+  │            │
+  │            ├─> FASE 2: ¿Migrar o Permanecer?
+  │            │     │
+  │            │     ├─> MIGRAR → Programar relocalización
+  │            │     │
+  │            │     └─> PERMANECER → FASE 3
+  │            │
+  │            └─> FASE 3: Si permanece
+  │                  │
+  │                  ├─> ETAPA 1: ¿Ilegal o Legal?
+  │                  │     │
+  │                  │     ├─> ILEGAL → Cambiar a "Unregulated"
+  │                  │     │
+  │                  │     └─> LEGAL → ETAPA 2
+  │                  │
+  │                  └─> ETAPA 2: ¿ZER o Lote?
+  │                        │
+  │                        └─> Cambiar parking_class
+  │
+  └─> 3. ACTUALIZAR COLA Y CONTINUAR</div>
+            </div>
+
+            <div class="section">
+                <h3>3.2 Pseudocódigo del Flujo Principal</h3>
+                <div class="code-block"><code>def admit_from_queue(now: int, zones: dict[int, Zone], agents: dict[int, Agent], 
+                     cfg: Config, ...) -> dict[int, int]:
+    """
+    Flujo estructurado de admisión desde cola con re-evaluación de decisiones.
+    """
+    enters_by_zone = defaultdict(int)
+    
+    # Parámetros de configuración
+    REEVALUATE_INTERVAL_TICKS = getattr(cfg, "REEVALUATE_INTERVAL_TICKS", 5)  # Re-evaluar cada 5 ticks
+    MAX_WAIT_TICKS = getattr(cfg, "MAX_WAIT_TICKS", cfg.MAX_WAIT_MIN // cfg.TICK_MIN)
+    USE_STRUCTURED_QUEUE_FLOW = getattr(cfg, "USE_STRUCTURED_QUEUE_FLOW", False)
+    
+    for z in zones.values():
+        if not z.queue:
+            continue
+        
+        made_progress = True
+        while made_progress:
+            made_progress = False
+            
+            # ============================================================
+            # PASO 1: INTENTO DE ADMISIÓN DIRECTA
+            # ============================================================
+            enters_from_direct = _attempt_direct_admission(
+                now, z, agents, cfg, enters_by_zone
+            )
+            
+            if enters_from_direct > 0:
+                made_progress = True
+                continue  # Reintentar admisión con la cola actualizada
+            
+            # Si no hay más agentes en cola, terminar
+            if not z.queue:
+                break
+            
+            # ============================================================
+            # PASO 2: RE-EVALUACIÓN DE DECISIONES (si está habilitado)
+            # ============================================================
+            if USE_STRUCTURED_QUEUE_FLOW:
+                progressed_from_reeval = _reevaluate_queue_decisions(
+                    now, z, agents, cfg, zones, scheduled_relocs, scheduled_reclass
+                )
+                
+                if progressed_from_reeval:
+                    made_progress = True
+                    continue  # Reintentar admisión con nuevas decisiones
+            
+            # ============================================================
+            # PASO 3: LÓGICA TRADICIONAL (fallback si no hay progreso)
+            # ============================================================
+            if not made_progress:
+                # Si no se hizo progreso, aplicar lógica tradicional
+                # (reclasificación aleatoria, relocalización simple)
+                progressed_traditional = _apply_traditional_queue_logic(
+                    now, z, agents, cfg, zones, scheduled_relocs, scheduled_reclass,
+                    QUEUE_RELOCATE_PROB, intra_reclass_prob
+                )
+                
+                if not progressed_traditional:
+                    break  # No hay más progreso posible
+    
+    return enters_by_zone</code></div>
+            </div>
+        </section>
+
+        <section id="admision-directa">
+            <h2>4. Admisión Directa desde Cola</h2>
+
+            <div class="section">
+                <h3>4.1 Lógica de Admisión Directa</h3>
+                <p>La admisión directa intenta parquear agentes en orden FIFO cuando hay cupos disponibles para su (clase, tipo_vehículo).</p>
+                
+                <div class="code-block"><code>def _attempt_direct_admission(now: int, z: Zone, agents: dict[int, Agent],
+                                cfg: Config, enters_by_zone: dict[int, int]) -> int:
+    """
+    Intenta parquear agentes desde la cola cuando hay cupos disponibles.
+    Retorna el número de agentes parqueados.
+    """
+    if not z.queue:
+        return 0
+    
+    # Calcular cupos libres por (clase, tipo_vehículo)
+    free_map = {}
+    for cls, vt_map in z.capacity_by_class_type.items():
+        occ_map = z.occupied_by_class_type.get(cls, {})
+        for vt, cap in vt_map.items():
+            free_map[(cls, vt)] = max(int(cap) - int(occ_map.get(vt, 0)), 0)
+    
+    # Tipos presentes en la cola
+    present = set((agents[aid].parking_class, agents[aid].vehicle_type) 
+                 for aid in z.queue)
+    
+    # Si nadie del conjunto presente tiene cupos libres, retornar 0
+    any_free_for_present = any(free_map.get(key, 0) > 0 for key in present)
+    if not any_free_for_present:
+        return 0
+    
+    # Admisión por lotes (FIFO)
+    enters_count = 0
+    next_queue = deque()
+    
+    for aid in list(z.queue):  # Copia para iterar de forma segura
+        z.queue.popleft()  # Remover de cola original
+        
+        a = agents[aid]
+        vt = a.vehicle_type
+        cls = a.parking_class
+        key = (cls, vt)
+        
+        # Si hay cupo libre para este (cls, vt), intentar parquear
+        if free_map.get(key, 0) > 0:
+            if park(aid, z, now, agents, cfg.STAY_TIME_DEFAULT, departures_at):
+                enters_by_zone[z.id] += 1
+                enters_count += 1
+                free_map[key] -= 1  # Actualizar contador local
+                log_agent_event(now, aid, z.id, "parked", "ENTER_FROM_QUEUE", 
+                              vt, cls)
+                continue  # Agente parqueado, no volver a cola
+        
+        # Si no entró, espera en cola para el próximo tick
+        next_queue.append(aid)
+    
+    z.queue = next_queue
+    return enters_count</code></div>
+            </div>
+
+            <div class="info">
+                <h3>4.2 Consideraciones de Implementación</h3>
+                <ul>
+                    <li><strong>Orden FIFO:</strong> Se respeta el orden de llegada a la cola</li>
+                    <li><strong>Actualización de free_map:</strong> Se actualiza localmente para reflejar cupos usados en el mismo ciclo</li>
+                    <li><strong>Múltiples intentos:</strong> El bucle principal permite múltiples rondas de admisión si hay progreso</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="reevaluacion">
+            <h2>5. Re-evaluación de Decisiones desde Cola</h2>
+
+            <div class="section">
+                <h3>5.1 Condiciones para Re-evaluación</h3>
+                <p>Un agente en cola debe re-evaluar su decisión (Fase 2 y Fase 3) cuando:</p>
+                <ol>
+                    <li><strong>Tiempo desde última decisión:</strong> <code>now - agent.last_decision_tick >= REEVALUATE_INTERVAL_TICKS</code></li>
+                    <li><strong>Cambio de contexto:</strong> Ocupación, tarifas o disponibilidad de cupos cambió significativamente</li>
+                    <li><strong>Tiempo máximo de espera:</strong> <code>agent.waiting_time >= agent.max_wait_ticks</code> (forzar decisión)</li>
+                </ol>
+                
+                <div class="code-block"><code>def _should_reevaluate(agent: Agent, zone: Zone, now: int, cfg: Config,
+                         last_occ: Optional[float] = None,
+                         last_tar: Optional[float] = None) -> bool:
+    """
+    Determina si un agente debe re-evaluar su decisión.
+    """
+    # Condición 1: Tiempo desde última decisión
+    REEVALUATE_INTERVAL = getattr(cfg, "REEVALUATE_INTERVAL_TICKS", 5)
+    if now - agent.last_decision_tick >= REEVALUATE_INTERVAL:
+        return True
+    
+    # Condición 2: Tiempo máximo de espera alcanzado
+    waiting_time = now - agent.arrival_time
+    max_wait = getattr(agent, "max_wait_ticks", 
+                      cfg.MAX_WAIT_MIN // cfg.TICK_MIN)
+    if waiting_time >= max_wait:
+        return True
+    
+    # Condición 3: Cambio significativo de contexto
+    if last_occ is not None and last_tar is not None:
+        current_occ = _calculate_zone_occupancy(zone, agent.vehicle_type)
+        current_tar = _get_zone_tariff(zone, agent.vehicle_type, cfg, now)
+        
+        # Re-evaluar si ocupación cambió más de 10% o tarifa cambió más de 5%
+        if abs(current_occ - last_occ) > 0.10:
+            return True
+        if abs(current_tar - last_tar) > 0.05:
+            return True
+    
+    return False</code></div>
+            </div>
+
+            <div class="section">
+                <h3>5.2 Árbol de Decisión Completo</h3>
+                <p>El árbol de decisión sigue la estructura del modelo teórico:</p>
+                
+                <div class="decision-tree"><strong>ÁRBOL DE DECISIÓN PARA AGENTE EN COLA</strong>
+═══════════════════════════════════════════════════════════════
+
+INICIO: Agente en cola, sin cupos disponibles
+│
+├─> ¿Tiene perfil conductual (profile_label)?
+│   │
+│   ├─> NO → Usar lógica tradicional (reclasificación aleatoria)
+│   │
+│   └─> SÍ → Continuar con árbol estructurado
+│
+├─> FASE 2: ¿Migrar o Permanecer?
+│   │
+│   ├─> Calcular q_i^(k) = σ(a_0 + a_1*Occ_i + a_2*Tar_i/WTP_k)
+│   │
+│   ├─> ¿q_i^(k) > umbral aleatorio?
+│   │   │
+│   │   ├─> SÍ (MIGRAR)
+│   │   │   │
+│   │   │   ├─> Calcular pesos w_ij^(k) para vecinos
+│   │   │   │   w_ij = exp(-α*d_ij - β*Tar_j - γ*Occ_j)
+│   │   │   │
+│   │   │   ├─> Filtrar vecinos con capacidad > 0 para vehicle_type
+│   │   │   │
+│   │   │   ├─> ¿Hay vecinos válidos?
+│   │   │   │   │
+│   │   │   │   ├─> SÍ → Muestrear destino con pesos
+│   │   │   │   │        → Programar relocalización
+│   │   │   │   │        → FIN (agente sale de cola)
+│   │   │   │   │
+│   │   │   │   └─> NO → Forzar permanencia (continuar a Fase 3)
+│   │   │   │
+│   │   └─> NO (PERMANECER) → Continuar a Fase 3
+│   │
+├─> FASE 3 ETAPA 1: ¿Ilegal o Legal?
+│   │
+│   ├─> ¿Hay capacidad ilegal (Unregulated) disponible?
+│   │   │
+│   │   ├─> NO → Forzar legal (saltar a Etapa 2)
+│   │   │
+│   │   └─> SÍ → Calcular V_ilegal^(k)
+│   │       │
+│   │       │   V_ilegal = θ_0 + θ_1*Ahorro - θ_2*Riesgo
+│   │       │   Ahorro = Costo_legal_mejor - Costo_ilegal
+│   │       │   Riesgo = (Prob_control * Multa) / Horas_uso
+│   │       │
+│   │       ├─> Calcular P_ilegal^(k) = σ(V_ilegal)
+│   │       │
+│   │       ├─> ¿P_ilegal > umbral aleatorio?
+│   │       │   │
+│   │       │   ├─> SÍ (ILEGAL)
+│   │       │   │   │
+│   │       │   │   └─> Cambiar parking_class = "Unregulated"
+│   │       │   │       → Actualizar last_decision_tick
+│   │       │   │       → FIN (agente permanece en cola con nueva clase)
+│   │       │   │
+│   │       │   └─> NO (LEGAL) → Continuar a Etapa 2
+│   │
+└─> FASE 3 ETAPA 2: ¿ZER o Lote?
+    │
+    ├─> Construir menú de opciones legales disponibles
+    │   │
+    │   ├─> Opción ZER: {tarifa, ocupación, cupos_disponibles}
+    │   │
+    │   └─> Opción Lote: {tarifa, ocupación, cupos_disponibles}
+    │
+    ├─> Filtrar opciones con cupos > 0
+    │
+    ├─> ¿Hay opciones legales disponibles?
+    │   │
+    │   ├─> NO → Forzar migración (volver a Fase 2 con flag forzado)
+    │   │
+    │   └─> SÍ → Calcular utilidades U_i,t^(k) para cada opción
+    │       │
+    │       │   U_i,t = τ_t^(k) + β_tar*Tar_i,t + β_occ*Occ_i,t
+    │       │
+    │       ├─> Calcular probabilidades con Logit
+    │       │   P(t|Legal) = exp(U_i,t) / Σ exp(U_i,s)
+    │       │
+    │       ├─> Muestrear tipología con probabilidades
+    │       │
+    │       └─> Cambiar parking_class = tipología elegida
+    │           → Actualizar last_decision_tick
+    │           → FIN (agente permanece en cola con nueva clase)</div>
+            </div>
+
+            <div class="section">
+                <h3>5.3 Implementación de Re-evaluación</h3>
+                <div class="code-block"><code>def _reevaluate_queue_decisions(now: int, z: Zone, agents: dict[int, Agent],
+                                  cfg: Config, zones: dict[int, Zone],
+                                  scheduled_relocs: dict[int, list],
+                                  scheduled_reclass: dict[int, list]) -> bool:
+    """
+    Re-evalúa decisiones de agentes en cola usando Fase 2 y Fase 3.
+    Retorna True si hubo algún cambio (migración, cambio de clase).
+    """
+    if not z.queue:
+        return False
+    
+    progressed = False
+    next_queue = deque()
+    
+    # Calcular contexto actual de la zona (para detectar cambios)
+    current_occ = _calculate_zone_occupancy(z, "Car")  # Ocupación promedio
+    current_tar = _get_zone_tariff(z, "Car", cfg, now)  # Tarifa promedio
+    
+    for aid in list(z.queue):
+        z.queue.popleft()
+        a = agents[aid]
+        
+        # Verificar si debe re-evaluar
+        if not _should_reevaluate(a, z, now, cfg, current_occ, current_tar):
+            next_queue.append(aid)
+            continue
+        
+        # Ejecutar árbol de decisión
+        outcome = _execute_decision_tree(a, z, zones, cfg, now)
+        
+        if outcome.action == "MIGRATE":
+            # Programar relocalización
+            delay = travel_delay_between(z.id, outcome.dest_zone_id, cfg)
+            arrival_tick = ceil_to_tick(now, delay, cfg.TICK_MIN)
+            scheduled_relocs.setdefault(arrival_tick, []).append(
+                (aid, outcome.dest_zone_id, z.id)
+            )
+            a.state = "migrating"
+            progressed = True
+            # Agente sale de cola (no se agrega a next_queue)
+            
+        elif outcome.action == "CHANGE_CLASS":
+            # Cambiar clase de parqueo
+            a.parking_class = outcome.new_class
+            a.last_decision_tick = now
+            next_queue.append(aid)  # Permanecer en cola con nueva clase
+            progressed = True
+            
+        elif outcome.action == "FORCE_MIGRATE":
+            # Forzar migración (sin opciones legales)
+            # Similar a MIGRATE pero con flag especial
+            # ...
+            progressed = True
+            
+        else:
+            # No hay cambio, mantener en cola
+            next_queue.append(aid)
+    
+    z.queue = next_queue
+    return progressed</code></div>
+            </div>
+        </section>
+
+        <section id="funciones-utilidad">
+            <h2>6. Funciones de Utilidad y Cálculos</h2>
+
+            <div class="section">
+                <h3>6.1 Fase 2: Probabilidad de Migrar</h3>
+                <p>Según ecuación (3) del modelo teórico:</p>
+                <div class="formula">
+                    q_i^(k) = σ(a_0 + a_1*Occ_i + a_2*Tar_i/WTP_k)
+                </div>
+                
+                <div class="code-block"><code>def calculate_migration_probability(agent: Agent, zone: Zone, cfg: Config,
+                                     params_model: dict) -> float:
+    """
+    Calcula q_i^(k) según ecuación (3).
+    """
+    # Obtener parámetros del modelo
+    vehicle_key = "Auto" if agent.vehicle_type == "Car" else "Moto"
+    if vehicle_key not in params_model:
+        return 0.0  # Sin perfil, no migra
+    
+    veh_params = params_model[vehicle_key]
+    cluster_id = agent.profile_label
+    
+    if cluster_id not in veh_params.get("WTP_k", {}):
+        return 0.0
+    
+    a_0 = float(veh_params["a_0"])
+    a_1 = float(veh_params["a_1"])
+    a_2 = float(veh_params["a_2"])
+    WTP_k = float(veh_params["WTP_k"][cluster_id])
+    
+    # Calcular ocupación promedio de la zona
+    occ_i = _calculate_zone_occupancy(zone, agent.vehicle_type)
+    
+    # Si ocupación >= 99%, forzar migración
+    if occ_i >= 0.99:
+        return 1.0
+    
+    # Calcular tarifa promedio (fracción del SMDLV por hora)
+    tar_i = _get_zone_tariff(zone, agent.vehicle_type, cfg, now)
+    
+    # Calcular argumento de función logística
+    rel_tarifa = tar_i / max(WTP_k, 1e-6)
+    argumento = a_0 + a_1 * occ_i + a_2 * rel_tarifa
+    
+    # Aplicar función logística
+    return logistic(argumento)</code></div>
+            </div>
+
+            <div class="section">
+                <h3>6.2 Fase 2: Pesos de Atracción hacia Vecinos</h3>
+                <p>Según ecuación (5) del modelo teórico:</p>
+                <div class="formula">
+                    w_ij^(k) = exp(-α*d_i*j - β^(k)*Tar_j - γ*Occ_j)
+                </div>
+                
+                <div class="code-block"><code>def calculate_attraction_weight(agent: Agent, neighbor_zone: Zone,
+                                  origin_zone_id: int, cfg: Config,
+                                  params_model: dict) -> float:
+    """
+    Calcula w_ij^(k) según ecuación (5).
+    """
+    vehicle_key = "Auto" if agent.vehicle_type == "Car" else "Moto"
+    if vehicle_key not in params_model:
+        return 0.0
+    
+    veh_params = params_model[vehicle_key]
+    cluster_id = agent.profile_label
+    
+    if cluster_id not in veh_params.get("beta", {}):
+        return 0.0
+    
+    alpha = float(veh_params["alpha"])
+    beta_k = float(veh_params["beta"][cluster_id])
+    gamma = float(veh_params["gamma"])
+    
+    # Calcular distancia d_i*j (desde zona origen a vecino)
+    d_ij = _calculate_walking_distance(origin_zone_id, neighbor_zone.id, cfg)
+    
+    # Calcular tarifa y ocupación del vecino
+    tar_j = _get_zone_tariff(neighbor_zone, agent.vehicle_type, cfg, now)
+    occ_j = _calculate_zone_occupancy(neighbor_zone, agent.vehicle_type)
+    
+    # Si vecino está completamente lleno, peso = 0
+    if occ_j >= 0.99:
+        return 0.0
+    
+    # Verificar capacidad para vehicle_type
+    if not _has_capacity_for_vehicle(neighbor_zone, agent.vehicle_type):
+        return 0.0
+    
+    # Calcular peso de atracción
+    weight = math.exp(
+        -alpha * d_ij
+        - beta_k * tar_j
+        - gamma * occ_j
+    )
+    
+    return weight</code></div>
+            </div>
+
+            <div class="section">
+                <h3>6.3 Fase 3 Etapa 1: Utilidad de Opción Ilegal</h3>
+                <p>Según ecuación (8) del modelo teórico:</p>
+                <div class="formula">
+                    V_ilegal^(k) = θ_0^(k) + θ_1^(k)*Ahorro - θ_2^(k)*Riesgo
+                </div>
+                
+                <div class="code-block"><code>def calculate_illegal_utility(agent: Agent, zone: Zone, cfg: Config,
+                                 params_model: dict, now: int) -> float:
+    """
+    Calcula V_ilegal^(k) según ecuación (8).
+    """
+    vehicle_key = "Auto" if agent.vehicle_type == "Car" else "Moto"
+    if vehicle_key not in params_model:
+        return float('-inf')  # Sin perfil, no elige ilegal
+    
+    veh_params = params_model[vehicle_key]
+    cluster_id = agent.profile_label
+    
+    if cluster_id not in veh_params.get("theta_0", {}):
+        return float('-inf')
+    
+    theta_0 = float(veh_params["theta_0"][cluster_id])
+    theta_1 = float(veh_params["theta_1"][cluster_id])
+    theta_2 = float(veh_params["theta_2"][cluster_id])
+    
+    # Calcular mejor costo legal disponible
+    best_legal_cost = _get_best_legal_cost(zone, agent.vehicle_type, cfg, now)
+    
+    # Costo ilegal (típicamente 0, pero puede tener riesgo)
+    illegal_cost = 0.0
+    
+    # Calcular ahorro
+    ahorro = best_legal_cost - illegal_cost
+    
+    # Calcular riesgo esperado
+    prob_control = _get_control_probability(zone, agent.vehicle_type, cfg, now)
+    multa = _get_fine_value(zone, agent.vehicle_type, cfg, now)
+    horas_uso = agent.stay_time / 60.0  # Convertir minutos a horas
+    
+    riesgo = (prob_control * multa) / max(horas_uso, 1e-6)
+    
+    # Calcular utilidad
+    V_ilegal = theta_0 + theta_1 * ahorro - theta_2 * riesgo
+    
+    return V_ilegal</code></div>
+            </div>
+
+            <div class="section">
+                <h3>6.4 Fase 3 Etapa 2: Utilidades de Tipologías Legales</h3>
+                <p>Según ecuación (10) del modelo teórico:</p>
+                <div class="formula">
+                    U_i,t^(k) = τ_t^(k) + β_tar*Tar_i,t + β_occ*Occ_i,t
+                </div>
+                
+                <div class="code-block"><code>def calculate_legal_utility(agent: Agent, zone: Zone, tipologia: str,
+                               cfg: Config, params_model: dict, now: int) -> float:
+    """
+    Calcula U_i,t^(k) según ecuación (10) para una tipología legal.
+    """
+    vehicle_key = "Auto" if agent.vehicle_type == "Car" else "Moto"
+    if vehicle_key not in params_model:
+        return float('-inf')
+    
+    veh_params = params_model[vehicle_key]
+    cluster_id = agent.profile_label
+    
+    # Obtener parámetros específicos de tipología
+    if tipologia not in veh_params.get("tau", {}):
+        return float('-inf')
+    
+    if cluster_id not in veh_params["tau"][tipologia]:
+        return float('-inf')
+    
+    tau_t = float(veh_params["tau"][tipologia][cluster_id])
+    beta_tar = float(veh_params["beta_tar"])
+    beta_occ = float(veh_params["beta_occ"])
+    
+    # Obtener tarifa de la tipología
+    tar_i_t = _get_tipology_tariff(zone, tipologia, agent.vehicle_type, cfg, now)
+    
+    # Obtener ocupación de la tipología
+    occ_i_t = _get_tipology_occupancy(zone, tipologia, agent.vehicle_type)
+    
+    # Calcular utilidad
+    U_i_t = tau_t + beta_tar * tar_i_t + beta_occ * occ_i_t
+    
+    return U_i_t</code></div>
+            </div>
+        </section>
+
+        <section id="casos-borde">
+            <h2>7. Casos Borde y Manejo de Excepciones</h2>
+
+            <div class="section">
+                <h3>7.1 Casos Borde Identificados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Caso Borde</th>
+                            <th>Descripción</th>
+                            <th>Manejo Propuesto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Sin cupos legales</strong></td>
+                            <td>Zona sin capacidad en ZER ni OffStreet para el tipo de vehículo</td>
+                            <td>Forzar migración en Fase 2 (aunque q_i^(k) sea baja) o forzar ilegal si hay Unregulated</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sin vecinos válidos</strong></td>
+                            <td>Fase 2 decide migrar pero no hay vecinos con capacidad</td>
+                            <td>Forzar permanencia y continuar a Fase 3. Si Fase 3 tampoco tiene opciones, marcar para salir del sistema</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tiempo máximo de espera</strong></td>
+                            <td>Agente espera más de MAX_WAIT_TICKS</td>
+                            <td>Forzar migración (q_i^(k) = 1.0) o marcar para salir del sistema si no hay opciones</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sin perfil conductual</strong></td>
+                            <td>Agente sin profile_label (Truck, Bus, o sin cluster asignado)</td>
+                            <td>Usar lógica tradicional: reclasificación aleatoria y relocalización por distancia</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Zona completamente saturada</strong></td>
+                            <td>Ocupación >= 99% en todas las tipologías</td>
+                            <td>Forzar migración inmediata (q_i^(k) = 1.0) sin pasar por Fase 3</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cambio de contexto extremo</strong></td>
+                            <td>Ocupación o tarifa cambia drásticamente entre ticks</td>
+                            <td>Re-evaluar inmediatamente (ignorar REEVALUATE_INTERVAL)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Múltiples relocalizaciones</strong></td>
+                            <td>Agente ya realizó MAX_RELOC_HOPS saltos</td>
+                            <td>Forzar permanencia en zona actual y aplicar Fase 3, o marcar para salir</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sin opciones en Fase 3 Etapa 2</strong></td>
+                            <td>Elige legal pero ninguna tipología tiene cupos</td>
+                            <td>Volver a Fase 2 con flag de "forzar migración" o considerar ilegal si disponible</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning">
+                <h3>7.2 Lógica de Fallback</h3>
+                <p>Para garantizar que el sistema siempre progrese, se implementa una jerarquía de fallbacks:</p>
+                <ol>
+                    <li><strong>Primer intento:</strong> Árbol de decisión estructurado (Fase 2 → Fase 3)</li>
+                    <li><strong>Segundo intento:</strong> Lógica tradicional (reclasificación aleatoria, relocalización simple)</li>
+                    <li><strong>Último recurso:</strong> Marcar agente para salir del sistema con <code>exit_reason</code> apropiado</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="compatibilidad">
+            <h2>8. Compatibilidad hacia Atrás</h2>
+
+            <div class="section">
+                <h3>8.1 Flag de Activación</h3>
+                <p>El nuevo flujo estructurado se activa mediante un flag en <code>Config</code>:</p>
+                <div class="code-block"><code>@dataclass
+class Config:
+    # ... campos existentes ...
+    
+    # Flag para activar flujo estructurado de colas
+    USE_STRUCTURED_QUEUE_FLOW: bool = False
+    
+    # Parámetros del flujo estructurado
+    REEVALUATE_INTERVAL_TICKS: int = 5  # Re-evaluar cada 5 ticks
+    MAX_WAIT_MIN: int = 30  # Tiempo máximo de espera en minutos
+    MAX_RELOC_HOPS: int = 3  # Máximo número de relocalizaciones</code></div>
+            </div>
+
+            <div class="section">
+                <h3>8.2 Modo Tradicional (Fallback)</h3>
+                <p>Cuando <code>USE_STRUCTURED_QUEUE_FLOW = False</code>, se usa la lógica tradicional existente:</p>
+                <ul>
+                    <li>Reclasificación aleatoria con probabilidad <code>intra_reclass_prob</code></li>
+                    <li>Relocalización simple usando <code>choose_zone_weighted</code> o <code>pick_nearest_zone</code></li>
+                    <li>Sin re-evaluación estructurada de decisiones</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <h3>8.3 Garantías de Compatibilidad</h3>
+                <ul>
+                    <li>✅ El código existente sigue funcionando sin cambios cuando el flag está desactivado</li>
+                    <li>✅ Las variables nuevas se inicializan con valores por defecto razonables</li>
+                    <li>✅ Los agentes sin perfil conductual usan automáticamente la lógica tradicional</li>
+                    <li>✅ Las funciones de utilidad tienen fallbacks para casos sin datos reales</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="implementacion">
+            <h2>9. Guía de Implementación</h2>
+
+            <div class="section">
+                <h3>9.1 Orden de Implementación Recomendado</h3>
+                <ol>
+                    <li><strong>Paso 1:</strong> Agregar variables nuevas a <code>Agent</code> (con valores por defecto)</li>
+                    <li><strong>Paso 2:</strong> Implementar funciones auxiliares de cálculo (ocupación, tarifas, distancias)</li>
+                    <li><strong>Paso 3:</strong> Implementar funciones de utilidad (Fase 2 y Fase 3)</li>
+                    <li><strong>Paso 4:</strong> Implementar <code>_execute_decision_tree</code> (árbol completo)</li>
+                    <li><strong>Paso 5:</strong> Implementar <code>_reevaluate_queue_decisions</code></li>
+                    <li><strong>Paso 6:</strong> Integrar en <code>admit_from_queue</code> con flag de activación</li>
+                    <li><strong>Paso 7:</strong> Agregar casos borde y lógica de fallback</li>
+                    <li><strong>Paso 8:</strong> Testing exhaustivo con y sin flag activado</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h3>9.2 Funciones Auxiliares Necesarias</h3>
+                <p>Las siguientes funciones auxiliares deben implementarse o adaptarse:</p>
+                <ul>
+                    <li><code>_calculate_zone_occupancy(zone, vehicle_type)</code>: Ocupación promedio de la zona</li>
+                    <li><code>_get_zone_tariff(zone, vehicle_type, cfg, now)</code>: Tarifa promedio (fracción SMDLV/hora)</li>
+                    <li><code>_get_tipology_tariff(zone, tipologia, vehicle_type, cfg, now)</code>: Tarifa de tipología específica</li>
+                    <li><code>_get_tipology_occupancy(zone, tipologia, vehicle_type)</code>: Ocupación de tipología específica</li>
+                    <li><code>_has_capacity_for_vehicle(zone, vehicle_type)</code>: Verifica capacidad > 0</li>
+                    <li><code>_get_best_legal_cost(zone, vehicle_type, cfg, now)</code>: Mejor costo legal disponible</li>
+                    <li><code>_get_control_probability(zone, vehicle_type, cfg, now)</code>: Probabilidad de control</li>
+                    <li><code>_get_fine_value(zone, vehicle_type, cfg, now)</code>: Valor de multa</li>
+                    <li><code>_calculate_walking_distance(origin_zid, dest_zid, cfg)</code>: Distancia de caminata normalizada</li>
+                </ul>
+            </div>
+
+            <div class="info">
+                <h3>9.3 Consideraciones de Performance</h3>
+                <ul>
+                    <li><strong>Caché de cálculos:</strong> Almacenar ocupaciones y tarifas calculadas por tick para evitar recálculos</li>
+                    <li><strong>Límite de re-evaluaciones:</strong> No re-evaluar más de una vez por tick por agente</li>
+                    <li><strong>Filtrado temprano:</strong> Filtrar vecinos sin capacidad antes de calcular pesos</li>
+                    <li><strong>Lazy evaluation:</strong> Solo calcular utilidades cuando es necesario para la decisión</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="resumen">
+            <h2>10. Resumen y Conclusiones</h2>
+
+            <div class="section">
+                <h3>10.1 Características Clave del Diseño</h3>
+                <ul>
+                    <li>✅ <strong>Basado en modelo teórico:</strong> Usa todas las ecuaciones de Fase 2 y Fase 3</li>
+                    <li>✅ <strong>Re-evaluación inteligente:</strong> Solo re-evalúa cuando es necesario (tiempo, cambio de contexto)</li>
+                    <li>✅ <strong>Manejo de casos borde:</strong> Lógica explícita para situaciones límite</li>
+                    <li>✅ <strong>Compatibilidad hacia atrás:</strong> Flag de activación y fallback a lógica tradicional</li>
+                    <li>✅ <strong>Eficiencia:</strong> Optimizaciones para minimizar cálculos innecesarios</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                <h3>10.2 Beneficios Esperados</h3>
+                <ul>
+                    <li><strong>Decisiones más realistas:</strong> Basadas en utilidades económicas del modelo teórico</li>
+                    <li><strong>Mejor uso de datos reales:</strong> Tarifas, controles y ocupaciones se usan en decisiones</li>
+                    <li><strong>Reducción de esperas innecesarias:</strong> Re-evaluación permite cambiar de estrategia</li>
+                    <li><strong>Mayor coherencia:</strong> Mismo modelo de decisión en llegadas y en cola</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                <h3>10.3 Próximos Pasos</h3>
+                <ol>
+                    <li>Revisar y validar el diseño con el equipo</li>
+                    <li>Implementar funciones auxiliares de cálculo</li>
+                    <li>Implementar árbol de decisión completo</li>
+                    <li>Integrar en <code>admit_from_queue</code></li>
+                    <li>Testing exhaustivo con casos borde</li>
+                    <li>Validación de resultados con datos reales</li>
+                </ol>
+            </div>
+        </section>
+
+        <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #ddd; text-align: center; color: #666;">
+            <p>Documento de diseño - Flujo Estructurado para Colas</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Proyecto TCONSIM - Simulador de Estacionamiento</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Basado en modelo teórico Fase 2 y Fase 3</p>
+        </footer>
+    </div>
+</body>
+</html>

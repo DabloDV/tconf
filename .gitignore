@@ -1,0 +1,19 @@
+#Python cache
+__pycache__/
+*.py[cod]
+agents_ticks_forwardfill.csv
+agents_ticks.csv
+ticks.csv
+venv/
+*.pkl
+
+# Archivos de debug
+debug_decision*.csv
+debug_decisions.csv
+debug_trace_zones.csv
+debug_trace.csv
+test_output_*.txt
+
+# Archivos de datos grandes (evitar warnings de GitHub >50MB)
+src/demanda_llegadas_con_perfil_conductual.csv
+test_scenarios/backup_original/demanda_llegadas_con_perfil_conductual.csv

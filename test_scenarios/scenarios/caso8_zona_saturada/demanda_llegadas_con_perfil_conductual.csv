@@ -1,0 +1,3 @@
+id_hexagono,tipo_vehiculo,franja,cluster_id,cantidad
+9991,Auto,0800,CLUSTER_0,1
+9991,Auto,0805,CLUSTER_1,1

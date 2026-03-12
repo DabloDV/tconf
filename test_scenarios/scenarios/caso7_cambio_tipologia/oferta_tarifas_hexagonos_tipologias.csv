@@ -1,0 +1,11 @@
+id_hexagono,tipologia_parqueadero,tipo_vehiculo,franja,tarifa_hr
+9992,ZER,Auto,0800,8000.0
+9992,OffStreet,Auto,0800,2000.0
+9992,ZER,Auto,0805,8000.0
+9992,OffStreet,Auto,0805,2000.0
+9992,ZER,Auto,0810,8000.0
+9992,OffStreet,Auto,0810,2000.0
+9992,ZER,Auto,0815,8000.0
+9992,OffStreet,Auto,0815,2000.0
+9992,ZER,Auto,0820,8000.0
+9992,OffStreet,Auto,0820,2000.0

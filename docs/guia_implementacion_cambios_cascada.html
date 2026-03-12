@@ -1,0 +1,1556 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Implementación: Cambios en Cascada - Integración de Datos Reales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #2c3e50;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background-color: #f9f9f9;
+            border-left: 4px solid #3498db;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid #0dcaf0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+        
+        .code-block code {
+            display: block;
+            margin: 0;
+            padding: 0;
+            font-family: inherit;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .code-inline {
+            background-color: #e8e8e8;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .toc {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .toc ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin: 0.5rem 0;
+        }
+
+        .toc a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .step-number {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .checkmark {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .xmark {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Guía de Implementación: Cambios en Cascada</h1>
+            <p class="subtitle">Integración de Datos Reales y Modelo de Decisiones Fase 2 y Fase 3</p>
+        </header>
+
+        <div class="toc">
+            <h3>Tabla de Contenidos</h3>
+            <ul>
+                <li><a href="#estructura-datos">1. Estructura de Datos Sugerida</a></li>
+                <li><a href="#config">2. Cambios en config.py</a></li>
+                <li><a href="#main">3. Cambios en main.py</a></li>
+                <li><a href="#run-simulation">4. Cambios en run_simulation</a></li>
+                <li><a href="#build-demand">5. Cambios en build_demand_per_zone_demanda</a></li>
+                <li><a href="#build-zones">6. Cambios en build_zones</a></li>
+                <li><a href="#preload-demand">7. Cambios en preload_demand_all_zones</a></li>
+                <li><a href="#build-tick">8. Cambios en build_tick_list</a></li>
+                <li><a href="#conversion-utilidades">9. Funciones de Utilidad Necesarias</a></li>
+                <li><a href="#build-schedule">10. Cambios en _build_vtype_schedule_from_preloaded</a></li>
+                <li><a href="#pendientes">11. Cambios Pendientes</a></li>
+                <li><a href="#compatibilidad">12. Garantías de Compatibilidad</a></li>
+                <li><a href="#ejemplos-acceso">13. Ejemplos de Acceso a Datos</a></li>
+                <li><a href="#resumen">14. Resumen de Orden de Implementación</a></li>
+            </ul></code></pre>
+
+        <section id="estructura-datos">
+            <h2>1. Estructura de Datos Sugerida</h2>
+
+            <div class="info">
+                <strong>📋 Premisa:</strong> Asumimos que todos los archivos CSV ya han sido leídos y están disponibles en estructuras de datos optimizadas en memoria. Esta sección documenta las estructuras recomendadas para cada tipo de dato.</code></pre>
+
+            <h3>1.1 Oferta de Capacidades</h3>
+            <div class="section">
+                <h4>Archivo: <code>oferta_zer_lote.csv</code></h4>
+                <p><strong>Estructura recomendada:</strong></p>
+                <pre class="code-block"><code>
+# Estructura: dict[int, dict[str, dict[str, int]]]
+# {zona_id: {tipologia: {tipo_vehiculo: cupos}}}
+
+capacity_by_class_type = {
+    20: {
+        "ZER": {"Car": 10, "Motorbike": 5, "Truck": 2, "Bus": 1},
+        "OffStreet": {"Car": 50, "Motorbike": 20, "Truck": 5, "Bus": 3}
+    },
+    21: {
+        "ZER": {"Car": 15, "Motorbike": 8, ...},
+        ...
+    }
+}</code></pre>
+                <p><strong>Notas:</strong></p>
+                <ul>
+                    <li>Mapear <code>Auto</code> → <code>Car</code>, <code>Moto</code> → <code>Motorbike</code>, etc.</li>
+                    <li>Mapear <code>tipologia_parqueadero</code> directamente (ya está normalizado)</li>
+                    <li>Índice compuesto: <code>(zona_id, tipologia, tipo_vehiculo)</code> para acceso O(1)</li>
+                </ul></code></pre>
+
+            <div class="section">
+                <h4>Archivo: <code>oferta_via_nr.csv</code></h4>
+                <p><strong>Estructura recomendada:</strong></p>
+                <pre class="code-block"><code>
+# Estructura: dict[int, float]
+# {zona_id: vehiculos_equivalentes}
+
+unregulated_equivalents = {
+    20: 45.5,  # vehículos equivalentes
+    21: 32.0,
+    ...
+}</code></pre>
+                <p><strong>Notas:</strong></p>
+                <ul>
+                    <li>Se usa para calcular capacidad de <code>Unregulated</code> usando factores de equivalencia</li>
+                    <li>Puede no existir para todas las zonas (retornar 0.0 por defecto)</li>
+                </ul></code></pre>
+
+            <h3>1.2 Tarifas</h3>
+            <div class="section">
+                <h4>Archivo: <code>oferta_tarifas_hexagonos_tipologias.csv</code></h4>
+                <p><strong>Estructura recomendada:</strong></p>
+                <pre class="code-block"><code>
+# Estructura: dict[int, dict[str, dict[str, dict[str, float]]]]
+# {zona_id: {tipologia: {tipo_vehiculo: {franja: tarifa}}}}
+
+tarifas_by_tipologia = {
+    20: {
+        "ZER": {
+            "Car": {"0000": 2000.0, "0005": 2000.0, ..., "2355": 2000.0},
+            "Motorbike": {"0000": 1000.0, ...}
+        },
+        "OffStreet": {...},
+        "Unregulated": {...}  # Siempre 0.0
+    }
+}</code></pre>
+                <p><strong>Optimización:</strong> Usar diccionarios anidados para acceso rápido. Las franjas son strings HHMM.</p></code></pre>
+
+            <div class="section">
+                <h4>Archivo: <code>oferta_tarifas_hexagonos.csv</code></h4>
+                <p><strong>Estructura recomendada:</strong></p>
+                <pre class="code-block"><code>
+# Estructura: dict[int, dict[str, dict[str, float]]]
+# {zona_id: {tipo_vehiculo: {franja: tarifa_agregada}}}
+
+tarifas_agregadas = {
+    20: {
+        "Car": {"0000": 2500.0, "0005": 2500.0, ...},
+        "Motorbike": {...}
+    }
+}</code></pre>
+                <p><strong>Nota:</strong> Solo incluye ZER + OffStreet (promedio ponderado).</p></code></pre>
+
+            <h3>1.3 Controles de Multas</h3>
+            <div class="section">
+                <h4>Archivo: <code>palanca_controles.csv</code></h4>
+                <p><strong>Estructura recomendada:</strong></p>
+                <pre class="code-block"><code>
+# Estructura: dict[int, dict[str, dict[str, dict[str, float]]]]
+# {zona_id: {tipo_vehiculo: {franja: {"prob_multa": float, "valor_multa": float}}}}
+
+controles_multa = {
+    20: {
+        "Car": {
+            "0000": {"prob_multa": 0.03, "valor_multa": 700000.0},
+            "0005": {"prob_multa": 0.03, "valor_multa": 700000.0},
+            ...
+        },
+        "Motorbike": {...}
+    }
+}</code></pre>
+            </code></pre>
+
+            <h3>1.4 Demanda con Perfiles Conductuales</h3>
+            <div class="section">
+                <h4>Archivo: <code>demanda_llegadas_con_perfil_conductual.csv</code></h4>
+                <p><strong>Estructura recomendada:</strong></p>
+                <pre class="code-block"><code>
+# Estructura: dict[int, dict[int, dict[str, dict[str, int]]]]
+# {zona_id: {minuto: {tipo_vehiculo: {cluster_id: cantidad}}}}
+
+demanda_by_zone_tick_cluster = {
+    20: {
+        300: {  # 5:00 AM = 300 minutos
+            "Car": {"CLUSTER_0": 5, "CLUSTER_1": 3, "CLUSTER_2": 2, "CLUSTER_3": 1},
+            "Motorbike": {"CLUSTER_0": 2, ...}
+        },
+        305: {...},
+        ...
+    }
+}</code></pre>
+                <p><strong>Notas importantes:</strong></p>
+                <ul>
+                    <li>Los minutos se calculan desde medianoche (ej: 5:00 AM = 300)</li>
+                    <li>Las franjas HHMM del CSV deben convertirse a minutos</li>
+                    <li>Mapear <code>Auto</code> → <code>Car</code>, etc.</li>
+                    <li>Puede haber muchas entradas con <code>cantidad = 0</code> (considerar filtrar)</li>
+                </ul></code></pre>
+
+            <h3>1.5 Tiempos de Parqueo</h3>
+            <div class="section">
+                <h4>Archivo: <code>tiempos_parqueo.csv</code></h4>
+                <p><strong>Estructura recomendada:</strong></p>
+                <pre class="code-block"><code>
+# Estructura: dict[int, dict[str, dict[str, dict[str, float]]]]
+# {zona_id: {tipologia: {tipo_vehiculo: {franja: tiempo_minutos}}}}
+
+tiempos_parqueo = {
+    20: {
+        "ZER": {
+            "Car": {"0000": 120.5, "0005": 120.5, ..., "2355": 120.5},
+            "Motorbike": {...}
+        },
+        "OffStreet": {...},
+        "Unregulated": {...}
+    }
+}</code></pre>
+                <p><strong>Nota:</strong> Los valores se replican para las 3 sub-franjas de 5 min dentro de cada franja de 15 min.</p></code></pre>
+        </section>
+
+        <section id="config">
+            <h2>2. Cambios en config.py</h2>
+
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> Los cambios en <code>Config</code> deben ser <strong>aditivos</strong>. No eliminar campos existentes, solo agregar nuevos campos opcionales para mantener compatibilidad hacia atrás.</code></pre>
+
+            <h3>2.1 Nuevos Campos en Config</h3>
+            <div class="section">
+                <h4>Campos para Datos de Oferta</h4>
+                <pre class="code-block"><code>@dataclass
+class Config:
+    # ... campos existentes ...
+    
+    # ===== NUEVOS CAMPOS PARA DATOS REALES =====
+    
+    # Oferta de capacidades (ya existe capacity_by_class_type, pero agregamos flags)
+    USE_REAL_CAPACITIES: bool = False  # Switch para usar datos reales
+    REAL_CAPACITIES_PATH: Optional[str] = None  # Ruta a oferta_zer_lote.csv
+    REAL_UNREGULATED_PATH: Optional[str] = None  # Ruta a oferta_via_nr.csv
+    
+    # Tarifas
+    USE_REAL_TARIFFS: bool = False
+    REAL_TARIFFS_TIPOLOGIAS_PATH: Optional[str] = None  # oferta_tarifas_hexagonos_tipologias.csv
+    REAL_TARIFFS_HEXAGONOS_PATH: Optional[str] = None  # oferta_tarifas_hexagonos.csv
+    
+    # Controles de multas
+    USE_REAL_ENFORCEMENT: bool = False
+    REAL_ENFORCEMENT_PATH: Optional[str] = None  # palanca_controles.csv
+    
+    # Tiempos de parqueo
+    USE_REAL_PARKING_TIMES: bool = False
+    REAL_PARKING_TIMES_PATH: Optional[str] = None  # tiempos_parqueo.csv
+    
+    # Demanda con perfiles conductuales
+    USE_REAL_DEMAND_WITH_CLUSTERS: bool = False
+    REAL_DEMAND_CLUSTERS_PATH: Optional[str] = None  # demanda_llegadas_con_perfil_conductual.csv
+    
+    # Estructuras de datos en memoria (se cargan después de leer CSVs)
+    tarifas_by_tipologia: dict[int, dict[str, dict[str, dict[str, float]]]] = field(default_factory=dict)
+    tarifas_agregadas: dict[int, dict[str, dict[str, float]]] = field(default_factory=dict)
+    controles_multa: dict[int, dict[str, dict[str, dict[str, float]]]] = field(default_factory=dict)
+    tiempos_parqueo: dict[int, dict[str, dict[str, dict[str, float]]]] = field(default_factory=dict)
+    demanda_by_zone_tick_cluster: dict[int, dict[int, dict[str, dict[str, int]]]] = field(default_factory=dict)
+    unregulated_equivalents: dict[int, float] = field(default_factory=dict)</code></pre>
+
+            <h3>2.2 Nuevos Campos en Zone</h3>
+            <div class="section">
+                <h4>Campos Adicionales para Zone</h4>
+                <pre class="code-block"><code>@dataclass
+class Zone:
+    # ... campos existentes ...
+    
+    # ===== NUEVOS CAMPOS PARA DATOS REALES =====
+    
+    # Tarifas por tipología y tipo de vehículo (indexadas por franja)
+    # Estructura: {tipologia: {tipo_vehiculo: {franja: tarifa}}}
+    tarifas_by_tipologia: dict[str, dict[str, dict[str, float]]] = field(default_factory=dict)
+    
+    # Tarifa agregada (solo ZER + OffStreet)
+    # Estructura: {tipo_vehiculo: {franja: tarifa}}
+    tarifa_agregada: dict[str, dict[str, float]] = field(default_factory=dict)
+    
+    # Controles de multa
+    # Estructura: {tipo_vehiculo: {franja: {"prob_multa": float, "valor_multa": float}}}
+    controles_multa: dict[str, dict[str, dict[str, float]]] = field(default_factory=dict)
+    
+    # Tiempos de parqueo por tipología
+    # Estructura: {tipologia: {tipo_vehiculo: {franja: tiempo_minutos}}}
+    tiempos_parqueo: dict[str, dict[str, dict[str, float]]] = field(default_factory=dict)</code></pre>
+                <p><strong>Nota:</strong> Estos campos se inicializan vacíos y se llenan durante <code>build_zones</code> si los datos están disponibles.</p></code></pre>
+        </section>
+
+        <section id="main">
+            <h2>3. Cambios en main.py</h2>
+
+            <h3>3.1 Funciones de Carga de Datos</h3>
+            <div class="section">
+                <h4>Nuevas Funciones de Lectura</h4>
+                <p><strong>Estructura sugerida:</strong> Crear funciones de lectura en un módulo separado (ej: <code>inout/data_loaders.py</code>) o directamente en <code>main.py</code>.</p>
+                
+                <pre class="code-block"><code>
+def load_capacity_data(cfg: Config) -> None:
+    """
+    Carga oferta_zer_lote.csv y oferta_via_nr.csv
+    Actualiza cfg.capacity_by_class_type y cfg.unregulated_equivalents
+    """
+    if not cfg.USE_REAL_CAPACITIES:
+        return
+    
+    # Leer oferta_zer_lote.csv
+    if cfg.REAL_CAPACITIES_PATH and os.path.exists(cfg.REAL_CAPACITIES_PATH):
+        df = pd.read_csv(
+            cfg.REAL_CAPACITIES_PATH,
+            dtype={
+                'id_hexagono': 'int16',
+                'tipologia_parqueadero': 'category',
+                'tipo_vehiculo': 'category',
+                'cupos': 'int32'
+            }
+        )
+        
+        # Mapear tipos de vehículo
+        df['tipo_vehiculo'] = df['tipo_vehiculo'].map(VEHICLE_TYPE_MAPPING).fillna(df['tipo_vehiculo'])
+        
+        # Construir estructura: {zona: {tipologia: {tipo_veh: cupos}}}
+        for _, row in df.iterrows():
+            zid = int(row['id_hexagono'])
+            tipologia = str(row['tipologia_parqueadero'])
+            tipo_veh = str(row['tipo_vehiculo'])
+            cupos = int(row['cupos'])
+            
+            if zid not in cfg.capacity_by_class_type:
+                cfg.capacity_by_class_type[zid] = {}
+            if tipologia not in cfg.capacity_by_class_type[zid]:
+                cfg.capacity_by_class_type[zid][tipologia] = {}
+            
+            cfg.capacity_by_class_type[zid][tipologia][tipo_veh] = cupos
+    
+    # Leer oferta_via_nr.csv
+    if cfg.REAL_UNREGULATED_PATH and os.path.exists(cfg.REAL_UNREGULATED_PATH):
+        df = pd.read_csv(
+            cfg.REAL_UNREGULATED_PATH,
+            dtype={'id_hexagono': 'int16', 'vehiculos_equivalentes': 'float32'}
+        )
+        
+        for _, row in df.iterrows():
+            zid = int(row['id_hexagono'])
+            equiv = float(row['vehiculos_equivalentes'])
+            cfg.unregulated_equivalents[zid] = equiv
+
+def load_tariff_data(cfg: Config) -> None:
+    """
+    Carga oferta_tarifas_hexagonos_tipologias.csv y oferta_tarifas_hexagonos.csv
+    Actualiza cfg.tarifas_by_tipologia y cfg.tarifas_agregadas
+    """
+    if not cfg.USE_REAL_TARIFFS:
+        return
+    
+    # Leer tarifas por tipología
+    if cfg.REAL_TARIFFS_TIPOLOGIAS_PATH and os.path.exists(cfg.REAL_TARIFFS_TIPOLOGIAS_PATH):
+        df = pd.read_csv(
+            cfg.REAL_TARIFFS_TIPOLOGIAS_PATH,
+            dtype={
+                'id_hexagono': 'int16',
+                'tipologia_parqueadero': 'category',
+                'tipo_vehiculo': 'category',
+                'franja': 'category',
+                'tarifa_hr': 'float32'
+            }
+        )
+        
+        # Mapear tipos de vehículo
+        df['tipo_vehiculo'] = df['tipo_vehiculo'].map(VEHICLE_TYPE_MAPPING).fillna(df['tipo_vehiculo'])
+        
+        # Construir estructura anidada
+        for _, row in df.iterrows():
+            zid = int(row['id_hexagono'])
+            tipologia = str(row['tipologia_parqueadero'])
+            tipo_veh = str(row['tipo_vehiculo'])
+            franja = str(row['franja']).zfill(4)  # Asegurar formato HHMM
+            tarifa = float(row['tarifa_hr'])
+            
+            if zid not in cfg.tarifas_by_tipologia:
+                cfg.tarifas_by_tipologia[zid] = {}
+            if tipologia not in cfg.tarifas_by_tipologia[zid]:
+                cfg.tarifas_by_tipologia[zid][tipologia] = {}
+            if tipo_veh not in cfg.tarifas_by_tipologia[zid][tipologia]:
+                cfg.tarifas_by_tipologia[zid][tipologia][tipo_veh] = {}
+            
+            cfg.tarifas_by_tipologia[zid][tipologia][tipo_veh][franja] = tarifa
+    
+    # Leer tarifas agregadas
+    if cfg.REAL_TARIFFS_HEXAGONOS_PATH and os.path.exists(cfg.REAL_TARIFFS_HEXAGONOS_PATH):
+        df = pd.read_csv(
+            cfg.REAL_TARIFFS_HEXAGONOS_PATH,
+            dtype={
+                'id_hexagono': 'int16',
+                'tipo_vehiculo': 'category',
+                'franja': 'category',
+                'tarifa_hr': 'float32'
+            }
+        )
+        
+        df['tipo_vehiculo'] = df['tipo_vehiculo'].map(VEHICLE_TYPE_MAPPING).fillna(df['tipo_vehiculo'])
+        
+        for _, row in df.iterrows():
+            zid = int(row['id_hexagono'])
+            tipo_veh = str(row['tipo_vehiculo'])
+            franja = str(row['franja']).zfill(4)
+            tarifa = float(row['tarifa_hr'])
+            
+            if zid not in cfg.tarifas_agregadas:
+                cfg.tarifas_agregadas[zid] = {}
+            if tipo_veh not in cfg.tarifas_agregadas[zid]:
+                cfg.tarifas_agregadas[zid][tipo_veh] = {}
+            
+            cfg.tarifas_agregadas[zid][tipo_veh][franja] = tarifa
+
+def load_enforcement_data(cfg: Config) -> None:
+    """
+    Carga palanca_controles.csv
+    Actualiza cfg.controles_multa
+    """
+    if not cfg.USE_REAL_ENFORCEMENT:
+        return
+    
+    if cfg.REAL_ENFORCEMENT_PATH and os.path.exists(cfg.REAL_ENFORCEMENT_PATH):
+        df = pd.read_csv(
+            cfg.REAL_ENFORCEMENT_PATH,
+            dtype={
+                'id_hexagono': 'int16',
+                'tipo_vehiculo': 'category',
+                'franja': 'category',
+                'prob_multa': 'float32',
+                'valor_multa': 'float32'
+            }
+        )
+        
+        df['tipo_vehiculo'] = df['tipo_vehiculo'].map(VEHICLE_TYPE_MAPPING).fillna(df['tipo_vehiculo'])
+        
+        for _, row in df.iterrows():
+            zid = int(row['id_hexagono'])
+            tipo_veh = str(row['tipo_vehiculo'])
+            franja = str(row['franja']).zfill(4)
+            prob = float(row['prob_multa'])
+            valor = float(row['valor_multa'])
+            
+            if zid not in cfg.controles_multa:
+                cfg.controles_multa[zid] = {}
+            if tipo_veh not in cfg.controles_multa[zid]:
+                cfg.controles_multa[zid][tipo_veh] = {}
+            
+            cfg.controles_multa[zid][tipo_veh][franja] = {
+                'prob_multa': prob,
+                'valor_multa': valor
+            }
+
+def load_parking_times_data(cfg: Config) -> None:
+    """
+    Carga tiempos_parqueo.csv
+    Actualiza cfg.tiempos_parqueo
+    """
+    if not cfg.USE_REAL_PARKING_TIMES:
+        return
+    
+    if cfg.REAL_PARKING_TIMES_PATH and os.path.exists(cfg.REAL_PARKING_TIMES_PATH):
+        df = pd.read_csv(
+            cfg.REAL_PARKING_TIMES_PATH,
+            dtype={
+                'id_hexagono': 'int16',
+                'tipologia_parqueadero': 'category',
+                'tipo_vehiculo': 'category',
+                'franja': 'category',
+                'valor': 'float32'
+            }
+        )
+        
+        df['tipo_vehiculo'] = df['tipo_vehiculo'].map(VEHICLE_TYPE_MAPPING).fillna(df['tipo_vehiculo'])
+        
+        for _, row in df.iterrows():
+            zid = int(row['id_hexagono'])
+            tipologia = str(row['tipologia_parqueadero'])
+            tipo_veh = str(row['tipo_vehiculo'])
+            franja = str(row['franja']).zfill(4)
+            tiempo = float(row['valor'])
+            
+            if zid not in cfg.tiempos_parqueo:
+                cfg.tiempos_parqueo[zid] = {}
+            if tipologia not in cfg.tiempos_parqueo[zid]:
+                cfg.tiempos_parqueo[zid][tipologia] = {}
+            if tipo_veh not in cfg.tiempos_parqueo[zid][tipologia]:
+                cfg.tiempos_parqueo[zid][tipologia][tipo_veh] = {}
+            
+            cfg.tiempos_parqueo[zid][tipologia][tipo_veh][franja] = tiempo
+
+def load_demand_with_clusters_data(cfg: Config) -> None:
+    """
+    Carga demanda_llegadas_con_perfil_conductual.csv
+    Actualiza cfg.demanda_by_zone_tick_cluster
+    
+    Estructura resultante:
+    {zona_id: {minuto: {tipo_vehiculo: {cluster_id: cantidad}}}}
+    """
+    if not cfg.USE_REAL_DEMAND_WITH_CLUSTERS:
+        return
+    
+    if cfg.REAL_DEMAND_CLUSTERS_PATH and os.path.exists(cfg.REAL_DEMAND_CLUSTERS_PATH):
+        df = pd.read_csv(
+            cfg.REAL_DEMAND_CLUSTERS_PATH,
+            dtype={
+                'id_hexagono': 'int16',
+                'tipo_vehiculo': 'category',
+                'franja': 'category',
+                'cluster_id': 'category',
+                'cantidad': 'int16'
+            }
+        )
+        
+        # Filtrar filas con cantidad > 0 para optimizar memoria
+        df = df[df['cantidad'] > 0].copy()
+        
+        # Mapear tipos de vehículo
+        df['tipo_vehiculo'] = df['tipo_vehiculo'].map(VEHICLE_TYPE_MAPPING).fillna(df['tipo_vehiculo'])
+        
+        # Convertir franja HHMM a minutos desde medianoche
+        df['minuto'] = df['franja'].apply(hhmm_to_minutes)
+        
+        # Construir estructura anidada
+        for _, row in df.iterrows():
+            zid = int(row['id_hexagono'])
+            minuto = int(row['minuto'])
+            tipo_veh = str(row['tipo_vehiculo'])
+            cluster_id = str(row['cluster_id'])
+            cantidad = int(row['cantidad'])
+            
+            if zid not in cfg.demanda_by_zone_tick_cluster:
+                cfg.demanda_by_zone_tick_cluster[zid] = {}
+            if minuto not in cfg.demanda_by_zone_tick_cluster[zid]:
+                cfg.demanda_by_zone_tick_cluster[zid][minuto] = {}
+            if tipo_veh not in cfg.demanda_by_zone_tick_cluster[zid][minuto]:
+                cfg.demanda_by_zone_tick_cluster[zid][minuto][tipo_veh] = {}
+            
+            cfg.demanda_by_zone_tick_cluster[zid][minuto][tipo_veh][cluster_id] = cantidad</code></pre>
+
+            <h3>3.2 Orden de Carga en main.py</h3>
+            <div class="section">
+                <p><strong>Secuencia recomendada:</strong></p>
+                <ol>
+                    <li>Cargar capacidades (oferta_zer_lote.csv, oferta_via_nr.csv)</li>
+                    <li>Cargar tarifas (oferta_tarifas_hexagonos_tipologias.csv, oferta_tarifas_hexagonos.csv)</li>
+                    <li>Cargar controles (palanca_controles.csv)</li>
+                    <li>Cargar tiempos (tiempos_parqueo.csv)</li>
+                    <li>Cargar demanda (demanda_llegadas_con_perfil_conductual.csv)</li>
+                </ol>
+                <p><strong>Razón:</strong> Las capacidades se necesitan para construir zonas, las tarifas y controles se inyectan en zonas, y la demanda se usa en el schedule.</p>
+                
+                <pre class="code-block"><code>
+# PROBLEMA: No podemos cargar datos en cfg antes de crear cfg
+# SOLUCIÓN: Crear cfg primero con flags, luego cargar datos
+
+# 1. Crear Config con flags activados
+cfg = Config(
+    SIM_DURATION_MIN=16*60,  # 16 horas
+    TICK_MIN=5,
+    STAY_TIME_DEFAULT=120,
+    # ... otros parámetros existentes ...
+    
+    # Flags para activar carga de datos reales
+    USE_REAL_CAPACITIES=True,
+    REAL_CAPACITIES_PATH="oferta_zer_lote.csv",
+    REAL_UNREGULATED_PATH="oferta_via_nr.csv",
+    
+    USE_REAL_TARIFFS=True,
+    REAL_TARIFFS_TIPOLOGIAS_PATH="oferta_tarifas_hexagonos_tipologias.csv",
+    REAL_TARIFFS_HEXAGONOS_PATH="oferta_tarifas_hexagonos.csv",
+    
+    USE_REAL_ENFORCEMENT=True,
+    REAL_ENFORCEMENT_PATH="palanca_controles.csv",
+    
+    USE_REAL_PARKING_TIMES=True,
+    REAL_PARKING_TIMES_PATH="tiempos_parqueo.csv",
+    
+    USE_REAL_DEMAND_WITH_CLUSTERS=True,
+    REAL_DEMAND_CLUSTERS_PATH="demanda_llegadas_con_perfil_conductual.csv",
+    
+    # ... resto de parámetros ...
+)
+
+# 2. Cargar datos en las estructuras de cfg (ahora que cfg existe)
+if cfg.USE_REAL_CAPACITIES:
+    load_capacity_data(cfg)
+
+if cfg.USE_REAL_TARIFFS:
+    load_tariff_data(cfg)
+
+if cfg.USE_REAL_ENFORCEMENT:
+    load_enforcement_data(cfg)
+
+if cfg.USE_REAL_PARKING_TIMES:
+    load_parking_times_data(cfg)
+
+if cfg.USE_REAL_DEMAND_WITH_CLUSTERS:
+    load_demand_with_clusters_data(cfg)
+
+# 3. Continuar con el resto del código (apply_offstreet_from_csv, etc.)</code></pre>
+            </code></pre>
+        </section>
+
+        <section id="run-simulation">
+            <h2>4. Cambios en run_simulation</h2>
+
+            <div class="section">
+                <h4>Modificaciones Necesarias</h4>
+                <p><strong>Antes:</strong> <code>run_simulation</code> llamaba a <code>build_demand_per_zone_demanda</code> y <code>preload_demand_all_zones</code>.</p>
+                <p><strong>Después:</strong> Debe verificar si hay demanda con clusters cargada y usar esa en lugar de la demanda tradicional.</p>
+                
+                <pre class="code-block"><code>
+def run_simulation(
+    fill_until_end: bool = True,
+    export_csv: bool = False,
+):
+    """Ejecuta una simulación y devuelve dataframes + métricas."""
+    agent_events.clear()
+
+    # ===== NUEVO: Verificar si hay demanda con clusters =====
+    if cfg.USE_REAL_DEMAND_WITH_CLUSTERS and cfg.demanda_by_zone_tick_cluster:
+        # Usar demanda con clusters (ya cargada)
+        print("[DEMAND] Usando demanda con perfiles conductuales")
+        
+        # Convertir estructura con clusters a formato esperado por preload_demand_all_zones
+        # (agregando clusters para obtener total por tipo)
+        demanda_agregada = {}
+        for zid, minutos_dict in cfg.demanda_by_zone_tick_cluster.items():
+            demanda_agregada[zid] = {}
+            for minuto, tipos_dict in minutos_dict.items():
+                demanda_agregada[zid][minuto] = {}
+                for tipo_veh, clusters_dict in tipos_dict.items():
+                    demanda_agregada[zid][minuto][tipo_veh] = sum(clusters_dict.values())
+        
+        # Pasar estructura agregada a preload_demand_all_zones
+        # pero también pasar estructura con clusters para preservarla
+        preload_demand_all_zones(
+            cfg, 
+            demanda_agregada,
+            demanda_clusters=cfg.demanda_by_zone_tick_cluster  # NUEVO parámetro
+        )
+    else:
+        # Código existente para demanda tradicional
+        real_csv = _resolve_real_demand_csv(cfg)
+        if real_csv:
+            per_zone_map = build_demand_per_zone_demanda(
+                real_csv,
+                sep=";",
+                mark="start",
+                tick_min=cfg.TICK_MIN,
+            )
+            preload_demand_all_zones(cfg, per_zone_map)
+        else:
+            global_csv = _resolve_global_demand_csv(cfg)
+            if global_csv:
+                dmap = build_demand(global_csv)
+                preload_demand_all_zones(cfg, dmap)
+            else:
+                print("[DEMAND] No demand CSV found.")
+    
+    # Resto del código sin cambios
+    ...
+
+    # Resto del código sin cambios
+    metrics, summary, ticks = simulate(cfg)
+    ...</code></pre>
+            </code></pre>
+        </section>
+
+        <section id="build-demand">
+            <h2>5. Cambios en build_demand_per_zone_demanda</h2>
+
+            <div class="section">
+                <h4>Adaptación para Demanda con Clusters</h4>
+                <p><strong>Función actual:</strong> Lee CSV con formato <code>ID_hexa;nombre;tick;auto;moto;camion;bus</code></p>
+                <p><strong>Nueva función:</strong> Debe poder procesar también demanda con clusters desde estructura en memoria.</p>
+                
+                <pre class="code-block"><code>
+def build_demand_per_zone_demanda(
+    csv_path: Optional[str] = None,
+    sep: str = ";",
+    mark: str = "start",
+    tick_min: int = 5,
+    demanda_clusters: Optional[dict] = None  # NUEVO: estructura en memoria
+) -> Dict[int, Dict[int, Dict[str, int]]]:
+    """
+    Versión adaptada que puede usar:
+    1. CSV tradicional (csv_path)
+    2. Estructura en memoria con clusters (demanda_clusters)
+    
+    Retorna: {zona_id: {minuto: {tipo_vehiculo: cantidad_total}}}
+    (Agrega todos los clusters para obtener total por tipo)
+    """
+    
+    # Si hay demanda con clusters en memoria, procesarla
+    if demanda_clusters is not None:
+        out: Dict[int, Dict[int, Dict[str, int]]] = {}
+        
+        for zid, minutos_dict in demanda_clusters.items():
+            out[zid] = {}
+            for minuto, tipos_dict in minutos_dict.items():
+                out[zid][minuto] = {}
+                for tipo_veh, clusters_dict in tipos_dict.items():
+                    # Sumar todos los clusters para obtener total
+                    total = sum(clusters_dict.values())
+                    out[zid][minuto][tipo_veh] = total
+        
+        return out
+    
+    # Código existente para CSV tradicional
+    if not csv_path:
+        raise ValueError("build_demand_per_zone_demanda: csv_path is None/empty")
+    ...</code></pre>
+            </code></pre>
+
+            <div class="info">
+                <strong>💡 Nota:</strong> Esta función debe mantener compatibilidad hacia atrás. Si se pasa <code>csv_path</code>, funciona como antes. Si se pasa <code>demanda_clusters</code>, procesa la nueva estructura.</code></pre>
+        </section>
+
+        <section id="build-zones">
+            <h2>6. Cambios en build_zones</h2>
+
+            <div class="section">
+                <h4>Inyección de Datos en Zone</h4>
+                <p><strong>Objetivo:</strong> Inyectar tarifas, controles y tiempos de parqueo en cada <code>Zone</code> durante su construcción.</p>
+                
+                <pre class="code-block"><code>
+def build_zones(cfg: Config) -> dict[int, Zone]:
+    zones: dict[int, Zone] = {}
+    zone_ids = set(cfg.capacity.keys()) | set(cfg.capacity_by_class_type.keys()) | set(cfg.travel_cost.keys())
+    for o, dests in cfg.travel_cost.items():
+        zone_ids.add(o)
+        zone_ids.update(dests.keys())
+    
+    for zid in sorted(zone_ids):
+        z = Zone(
+            id=zid,
+            capacity_by_class_type={
+                cls: dict(cap_by_vt)
+                for cls, cap_by_vt in cfg.capacity_by_class_type.get(zid, {}).items()
+            },
+        )
+        
+        # ===== NUEVO: Inyectar datos reales si están disponibles =====
+        
+        # Inyectar tarifas por tipología
+        if cfg.tarifas_by_tipologia and zid in cfg.tarifas_by_tipologia:
+            z.tarifas_by_tipologia = cfg.tarifas_by_tipologia[zid]
+        
+        # Inyectar tarifa agregada
+        if cfg.tarifas_agregadas and zid in cfg.tarifas_agregadas:
+            z.tarifa_agregada = cfg.tarifas_agregadas[zid]
+        
+        # Inyectar controles de multa
+        if cfg.controles_multa and zid in cfg.controles_multa:
+            z.controles_multa = cfg.controles_multa[zid]
+        
+        # Inyectar tiempos de parqueo
+        if cfg.tiempos_parqueo and zid in cfg.tiempos_parqueo:
+            z.tiempos_parqueo = cfg.tiempos_parqueo[zid]
+        
+        # Resto del código existente (colas, ocupación, etc.)
+        z.queues_by_group = {}
+        for cls, vt_map in z.capacity_by_class_type.items():
+            for vt in vt_map.keys():
+                z.queues_by_group[(cls, vt)] = deque()
+        
+        z.occupied_by_class_type = {cls: {vt: 0 for vt in VEH_TYPES} for cls in PARKING_CLASSES}
+        zones[zid] = z
+    
+    return zones</code></pre>
+            </code></pre>
+
+            <div class="warning">
+                <strong>⚠️ Compatibilidad:</strong> Si los datos no están disponibles, los campos quedan como diccionarios vacíos. El código existente debe manejar esto correctamente (usar <code>.get()</code> con valores por defecto).</code></pre>
+        </section>
+
+        <section id="preload-demand">
+            <h2>7. Cambios en preload_demand_all_zones</h2>
+
+            <div class="section">
+                <h4>Adaptación para Demanda con Clusters</h4>
+                <p><strong>Función actual:</strong> Recibe <code>{zona_id: {minuto: {tipo_vehiculo: cantidad}}}</code></p>
+                <p><strong>Nueva versión:</strong> Debe poder manejar también estructura con clusters y preservarla.</p>
+                
+                <pre class="code-block"><code>
+def preload_demand_all_zones(
+    cfg,
+    demand,
+    demanda_clusters: Optional[dict] = None  # NUEVO: estructura con clusters
+) -> Union[Dict[int, Dict[str, int]], Dict[int, Dict[int, Dict[str, int]]]]:
+    """
+    Versión adaptada que:
+    1. Procesa demanda tradicional (demand)
+    2. Preserva demanda con clusters si se proporciona (demanda_clusters)
+    """
+    
+    # Si hay demanda con clusters, guardarla en cfg
+    if demanda_clusters is not None:
+        setattr(cfg, "demanda_by_zone_tick_cluster", demanda_clusters)
+        # También crear versión agregada para compatibilidad
+        demanda_agregada = {}
+        for zid, minutos_dict in demanda_clusters.items():
+            demanda_agregada[zid] = {}
+            for minuto, tipos_dict in minutos_dict.items():
+                demanda_agregada[zid][minuto] = {}
+                for tipo_veh, clusters_dict in tipos_dict.items():
+                    demanda_agregada[zid][minuto][tipo_veh] = sum(clusters_dict.values())
+        
+        # Usar demanda_agregada como 'demand' para el procesamiento tradicional
+        demand = demanda_agregada
+    
+    # Resto del código existente sin cambios
+    ...</code></pre>
+            </code></pre>
+
+            <div class="info">
+                <strong>💡 Estrategia:</strong> Preservar la estructura con clusters en <code>cfg.demanda_by_zone_tick_cluster</code> para uso futuro, pero también crear versión agregada para compatibilidad con código existente.</code></pre>
+        </section>
+
+        <section id="build-tick">
+            <h2>8. Cambios en build_tick_list</h2>
+
+            <div class="section">
+                <h4>Sin Cambios Necesarios (Por Ahora)</h4>
+                <p><strong>Razón:</strong> <code>build_tick_list</code> genera la lista de minutos basándose en <code>START_TIME_MIN</code>, <code>END_TIME_MIN</code> y <code>TICK_MIN</code>. No necesita cambios para integrar datos reales.</p>
+                <p><strong>Nota futura:</strong> Si se necesita alinear ticks con franjas específicas de los datos, se puede agregar validación aquí.</p></code></pre>
+        </section>
+
+        <section id="conversion-utilidades">
+            <h2>9. Funciones de Utilidad Necesarias</h2>
+
+            <h3>9.1 Conversión de Franjas HHMM a Minutos</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+def hhmm_to_minutes(hhmm: str) -> int:
+    """
+    Convierte franja HHMM (string) a minutos desde medianoche.
+    Ejemplo: "1430" -> 870 (14*60 + 30)
+    Valida que la franja sea múltiplo de 5 minutos.
+    """
+    hhmm = str(hhmm).zfill(4)  # Asegurar formato 4 dígitos
+    h = int(hhmm[:2])
+    m = int(hhmm[2:])
+    
+    # Validar formato
+    if not (0 <= h < 24 and 0 <= m < 60 and m % 5 == 0):
+        raise ValueError(f"Franja inválida: {hhmm}")
+    
+    return h * 60 + m
+
+def minutes_to_hhmm(minutes: int) -> str:
+    """
+    Convierte minutos desde medianoche a franja HHMM.
+    Ejemplo: 870 -> "1430"
+    Maneja wraparound (minutos >= 1440)
+    """
+    minutes = minutes % (24 * 60)  # Normalizar a rango 0-1439
+    h = minutes // 60
+    m = minutes % 60
+    return f"{h:02d}{m:02d}"
+
+def minutes_to_tick_index(minutes: int, tick_min: int = 5) -> int:
+    """
+    Convierte minutos desde medianoche a índice de tick.
+    Ejemplo: 300 (5:00 AM) con tick_min=5 -> tick 60
+    """
+    return minutes // tick_min</code></pre>
+            </code></pre>
+
+            <h3>9.2 Mapeo de Tipos de Vehículo</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+# Mapeo centralizado
+VEHICLE_TYPE_MAPPING = {
+    'Auto': 'Car',
+    'Moto': 'Motorbike',
+    'Camion': 'Truck',
+    'Bus': 'Bus'
+}
+
+def normalize_vehicle_type(tipo: str) -> str:
+    """Normaliza tipo de vehículo del CSV al formato del simulador."""
+    return VEHICLE_TYPE_MAPPING.get(tipo, tipo)</code></pre>
+            </code></pre>
+
+            <h3>9.3 Mapeo de Tipologías</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+# Las tipologías ya están normalizadas en el CSV:
+# "OffStreet", "ZER", "Unregulated"
+# No se necesita mapeo adicional</code></pre>
+            </code></pre>
+        </section>
+
+        <section id="build-schedule">
+            <h2>10. Cambios en _build_vtype_schedule_from_preloaded</h2>
+
+            <div class="section">
+                <h4>Adaptación para Demanda con Clusters</h4>
+                <p><strong>Función actual:</strong> Construye schedule desde <code>cfg.demand_by_zone_tick</code> (estructura: <code>{zona: {minuto: {tipo: cantidad}}}</code>)</p>
+                <p><strong>Nueva versión:</strong> Debe poder usar también <code>cfg.demanda_by_zone_tick_cluster</code> y preservar información de clusters para uso en <code>process_arrivals_for_tick</code>.</p>
+                
+                <pre class="code-block"><code>
+def _build_vtype_schedule_from_preloaded(
+    cfg: Config,
+    zones: Dict[int, Zone],
+    tick_list: List[int]
+) -> Optional[Dict[int, List[Dict[str, int]]]]:
+    """
+    Versión adaptada que:
+    1. Usa demanda tradicional si está disponible
+    2. Usa demanda con clusters si está disponible (agregando clusters)
+    3. Preserva información de clusters en cfg para uso futuro
+    """
+    
+    VEH_ORDER = ("Car", "Motorbike", "Truck", "Bus")
+    zero = {vt: 0 for vt in VEH_ORDER}
+    
+    # Prioridad: demanda con clusters si está disponible
+    demanda_clusters = getattr(cfg, "demanda_by_zone_tick_cluster", None)
+    per_zone = getattr(cfg, "demand_by_zone_tick", None)
+    
+    # Si hay demanda con clusters, usarla (agregando clusters)
+    if demanda_clusters:
+        schedule: Dict[int, List[Dict[str, int]]] = {}
+        zone_keys = sorted(list(zones.keys()))
+        csv_keys = sorted(list(demanda_clusters.keys()))
+        
+        # Mapeo de zonas (similar a código existente)
+        if set(zone_keys) == set(csv_keys):
+            mapping = {zid: zid for zid in zone_keys}
+        elif len(zone_keys) == len(csv_keys) and len(zone_keys) > 0:
+            mapping = {zk: ck for zk, ck in zip(zone_keys, csv_keys)}
+        else:
+            # Fallback: usar promedio de todas las zonas
+            mapping = None
+        
+        for zid in zone_keys:
+            if mapping:
+                src = mapping[zid]
+                zmap = demanda_clusters.get(src, {})
+            else:
+                # Usar promedio si no hay mapeo directo
+                zmap = {}
+            
+            vec: List[Dict[str, int]] = []
+            
+            for tick_min in tick_list:
+                payload = zero.copy()
+                min_data = zmap.get(tick_min, {})
+                
+                for tipo_veh, clusters_dict in min_data.items():
+                    # Agregar todos los clusters para obtener total
+                    total = sum(clusters_dict.values())
+                    if tipo_veh in VEH_ORDER:
+                        payload[tipo_veh] = total
+                
+                vec.append(payload)
+            
+            schedule[zid] = vec
+        
+        # Guardar información de clusters para uso en process_arrivals_for_tick
+        # Estructura: {zona_id: {minuto: {tipo_vehiculo: {cluster_id: cantidad}}}}
+        setattr(cfg, "demand_cluster_info", demanda_clusters)
+        
+        return schedule
+    
+    # Código existente para demanda tradicional (sin cambios)
+    if not per_zone:
+        return None
+    
+    # ... resto del código existente ...</code></pre>
+            </code></pre>
+
+            <div class="info">
+                <strong>💡 Estrategia:</strong> El schedule se construye agregando clusters (para compatibilidad), pero se preserva la información detallada de clusters en <code>cfg.demand_cluster_info</code> para que <code>process_arrivals_for_tick</code> pueda asignar clusters a los agentes.</code></pre>
+        </section>
+
+        <section id="pendientes">
+            <h2>11. Cambios Pendientes (No Implementados en Esta Iteración)</h2>
+
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> Los siguientes cambios son para iteraciones futuras. Esta primera iteración solo establece el esqueleto funcional.</code></pre>
+
+            <h3>11.1 Integración de Fase 2 y Fase 3 (Iteración Futura)</h3>
+            <div class="section">
+                <h4>11.1.1 Asignación de Clusters a Agentes</h4>
+                <p><strong>Estructura necesaria en process_arrivals_for_tick:</strong></p>
+                <pre class="code-block"><code>
+# Cuando se crea un agente en process_arrivals_for_tick:
+
+# 1. Obtener demanda con clusters para este tick y zona
+demanda_clusters = cfg.demand_cluster_info.get(zona_id, {}).get(tick_minutes, {})
+tipo_veh_clusters = demanda_clusters.get(tipo_vehiculo, {})
+
+# 2. Si hay clusters disponibles, muestrear uno proporcionalmente
+if tipo_veh_clusters and sum(tipo_veh_clusters.values()) > 0:
+    clusters = list(tipo_veh_clusters.keys())
+    total = sum(tipo_veh_clusters.values())
+    probabilidades = [tipo_veh_clusters[c] / total for c in clusters]
+    cluster_asignado = np.random.choice(clusters, p=probabilidades)
+    agent.profile_label = cluster_asignado
+    
+    # Decrementar contador de cluster (para no exceder demanda)
+    # Nota: Esto requiere mantener estado de clusters usados
+else:
+    # Fallback: asignar cluster por defecto
+    agent.profile_label = "CLUSTER_0"
+
+# 3. Cargar parámetros del perfil si están disponibles
+if hasattr(cfg, 'profile_params') and cfg.profile_params:
+    agent.profiles = cfg.profile_params.get(agent.profile_label, {})</code></pre>
+
+                <h4>11.1.2 Uso de Datos en Fase 2 y Fase 3</h4>
+                <ul>
+                    <li><strong>Fase 2 (Migración):</strong>
+                        <ul>
+                            <li>Usar <code>zone.tarifa_agregada[tipo_veh][franja]</code> para calcular costos de parqueo en zonas vecinas</li>
+                            <li>Usar <code>zone.controles_multa[tipo_veh][franja]</code> para calcular riesgo de multa</li>
+                            <li>Usar <code>zone.tiempos_parqueo[tipologia][tipo_veh][franja]</code> para estimar duración de estancia</li>
+                        </ul>
+                    </li>
+                    <li><strong>Fase 3 Etapa 1 (Ilegal vs Legal):</strong>
+                        <ul>
+                            <li>Usar <code>zone.controles_multa[tipo_veh][franja]["prob_multa"]</code> y <code>["valor_multa"]</code></li>
+                            <li>Usar <code>zone.tarifas_by_tipologia["Unregulated"][tipo_veh][franja]</code> (siempre 0.0)</li>
+                            <li>Usar <code>zone.tarifa_agregada[tipo_veh][franja]</code> para mejor costo legal</li>
+                        </ul>
+                    </li>
+                    <li><strong>Fase 3 Etapa 2 (ZER vs Lote):</strong>
+                        <ul>
+                            <li>Usar <code>zone.tarifas_by_tipologia["ZER"][tipo_veh][franja]</code></li>
+                            <li>Usar <code>zone.tarifas_by_tipologia["OffStreet"][tipo_veh][franja]</code></li>
+                            <li>Usar <code>zone.tiempos_parqueo[tipologia][tipo_veh][franja]</code> para estimar duración</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h4>11.1.3 Funciones a Modificar en Iteración Futura</h4>
+                <ul>
+                    <li><strong>process_arrivals_for_tick:</strong> Implementar ejecución de Fase 2 y Fase 3 antes de intentar parquear</li>
+                    <li><strong>admit_from_queue:</strong> Implementar re-evaluación de Fase 2 y Fase 3 desde cola</li>
+                    <li><strong>Funciones de decisión:</strong> Crear módulo <code>policies/agent_decision.py</code> con funciones de Fase 2 y Fase 3</li>
+                </ul></code></pre>
+
+            <h3>10.2 Optimizaciones Pendientes</h3>
+            <div class="section">
+                <ul>
+                    <li><strong>Caché de consultas:</strong> Implementar caché para búsquedas frecuentes de tarifas/controles por franja</li>
+                    <li><strong>Validación de datos:</strong> Agregar validaciones exhaustivas al cargar CSVs</li>
+                    <li><strong>Manejo de errores:</strong> Mejorar manejo de datos faltantes o inconsistentes</li>
+                    <li><strong>Logging:</strong> Agregar logging detallado de qué datos se cargaron y cuáles faltan</li>
+                </ul></code></pre>
+
+            <h3>10.3 Refactorizaciones Pendientes</h3>
+            <div class="section">
+                <ul>
+                    <li><strong>Módulo de loaders:</strong> Mover funciones de carga a módulo dedicado (<code>inout/data_loaders.py</code>)</li>
+                    <li><strong>Normalización de tipos:</strong> Crear módulo centralizado para mapeo de tipos de vehículo</li>
+                    <li><strong>Conversión de franjas:</strong> Crear utilidades centralizadas para conversión HHMM ↔ minutos</li>
+                </ul></code></pre>
+        </section>
+
+        <section id="compatibilidad">
+            <h2>12. Garantías de Compatibilidad</h2>
+
+            <div class="success">
+                <h3>✅ Estrategias para No Romper el Simulador</h3></code></pre>
+
+            <h3>12.1 Campos Opcionales</h3>
+            <div class="section">
+                <ul>
+                    <li>Todos los nuevos campos en <code>Config</code> tienen valores por defecto (<code>False</code>, <code>None</code>, o <code>default_factory=dict</code>)</li>
+                    <li>Si los flags están en <code>False</code>, el código funciona como antes</li>
+                    <li>Los diccionarios vacíos no causan errores si se accede con <code>.get()</code></li>
+                </ul></code></pre>
+
+            <h3>12.2 Compatibilidad Hacia Atrás</h3>
+            <div class="section">
+                <ul>
+                    <li><strong>build_demand_per_zone_demanda:</strong> Mantiene parámetro <code>csv_path</code> como antes, agrega parámetro opcional <code>demanda_clusters</code></li>
+                    <li><strong>preload_demand_all_zones:</strong> Mantiene comportamiento existente, agrega procesamiento opcional de clusters</li>
+                    <li><strong>build_zones:</strong> Inyecta datos solo si están disponibles, no falla si faltan</li>
+                    <li><strong>_build_vtype_schedule_from_preloaded:</strong> Usa demanda tradicional si clusters no están disponibles</li>
+                </ul></code></pre>
+
+            <h3>12.3 Validaciones Defensivas</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+# Ejemplo de validación defensiva al acceder a datos
+
+def get_tarifa(zona: Zone, tipologia: str, tipo_veh: str, franja: str) -> float:
+    """Obtiene tarifa con valores por defecto seguros."""
+    # Intentar tarifa por tipología
+    tarifa = (
+        zona.tarifas_by_tipologia
+        .get(tipologia, {})
+        .get(tipo_veh, {})
+        .get(franja, None)
+    )
+    
+    if tarifa is not None:
+        return tarifa
+    
+    # Fallback: tarifa agregada
+    tarifa = (
+        zona.tarifa_agregada
+        .get(tipo_veh, {})
+        .get(franja, None)
+    )
+    
+    if tarifa is not None:
+        return tarifa
+    
+    # Fallback final: 0.0 (para Unregulated o datos faltantes)
+    return 0.0</code></pre>
+            </code></pre>
+
+            <h3>12.4 Testing Gradual</h3>
+            <div class="section">
+                <p><strong>Estrategia recomendada:</strong></p>
+                <ol>
+                    <li><strong>Fase 1:</strong> Cargar datos pero no usarlos (flags en <code>False</code>)</li>
+                    <li><strong>Fase 2:</strong> Activar carga de datos uno por uno y verificar que no hay errores</li>
+                    <li><strong>Fase 3:</strong> Inyectar datos en zonas y verificar acceso</li>
+                    <li><strong>Fase 4:</strong> Usar datos en cálculos (Fase 2 y Fase 3) gradualmente</li>
+                </ol></code></pre>
+
+            <h3>12.5 Manejo de Datos Faltantes</h3>
+            <div class="section">
+                <ul>
+                    <li>Si un archivo CSV no existe, la función de carga retorna sin error (solo log)</li>
+                    <li>Si una zona no tiene datos, los diccionarios quedan vacíos</li>
+                    <li>El código debe usar <code>.get()</code> con valores por defecto al acceder a datos</li>
+                    <li>Valores por defecto razonables:
+                        <ul>
+                            <li>Tarifas: <code>0.0</code> (especialmente para Unregulated)</li>
+                            <li>Controles: <code>prob_multa=0.03</code>, <code>valor_multa=700000.0</code></li>
+                            <li>Tiempos: <code>STAY_TIME_DEFAULT</code> de Config</li>
+                            <li>Capacidades: <code>0</code> (zona sin oferta)</li>
+                        </ul>
+                    </li>
+                </ul></code></pre>
+        </section>
+
+        <section id="ejemplos-acceso">
+            <h2>13. Ejemplos de Acceso a Datos</h2>
+
+            <h3>13.1 Acceso a Tarifas desde Zone</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+def get_tarifa_por_tipologia(
+    zone: Zone, 
+    tipologia: str, 
+    tipo_veh: str, 
+    franja: str
+) -> float:
+    """
+    Obtiene tarifa por tipología con fallbacks seguros.
+    """
+    # Intentar tarifa específica por tipología
+    tarifa = (
+        zone.tarifas_by_tipologia
+        .get(tipologia, {})
+        .get(tipo_veh, {})
+        .get(franja, None)
+    )
+    
+    if tarifa is not None:
+        return tarifa
+    
+    # Fallback: tarifa agregada (solo ZER + OffStreet)
+    if tipologia in ["ZER", "OffStreet"]:
+        tarifa = (
+            zone.tarifa_agregada
+            .get(tipo_veh, {})
+            .get(franja, None)
+        )
+        if tarifa is not None:
+            return tarifa
+    
+    # Fallback final: 0.0 (para Unregulated o datos faltantes)
+    return 0.0</code></pre>
+            </code></pre>
+
+            <h3>13.2 Acceso a Controles de Multa</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+def get_control_multa(
+    zone: Zone,
+    tipo_veh: str,
+    franja: str
+) -> dict[str, float]:
+    """
+    Obtiene controles de multa con valores por defecto.
+    """
+    control = (
+        zone.controles_multa
+        .get(tipo_veh, {})
+        .get(franja, None)
+    )
+    
+    if control:
+        return control
+    
+    # Valores por defecto
+    return {
+        "prob_multa": 0.03,
+        "valor_multa": 700000.0
+    }</code></pre>
+            </code></pre>
+
+            <h3>13.3 Acceso a Tiempos de Parqueo</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+def get_tiempo_parqueo(
+    zone: Zone,
+    tipologia: str,
+    tipo_veh: str,
+    franja: str,
+    default: float = 120.0  # STAY_TIME_DEFAULT
+) -> float:
+    """
+    Obtiene tiempo de parqueo con valor por defecto.
+    """
+    tiempo = (
+        zone.tiempos_parqueo
+        .get(tipologia, {})
+        .get(tipo_veh, {})
+        .get(franja, None)
+    )
+    
+    if tiempo is not None and not np.isnan(tiempo):
+        return tiempo
+    
+    return default</code></pre>
+            </code></pre>
+
+            <h3>13.4 Acceso a Demanda con Clusters</h3>
+            <div class="section">
+                <pre class="code-block"><code>
+def get_demanda_clusters(
+    cfg: Config,
+    zona_id: int,
+    minuto: int,
+    tipo_veh: str
+) -> dict[str, int]:
+    """
+    Obtiene distribución de clusters para un tick específico.
+    Retorna: {cluster_id: cantidad}
+    """
+    demanda_clusters = getattr(cfg, "demand_cluster_info", None)
+    if not demanda_clusters:
+        return {}
+    
+    return (
+        demanda_clusters
+        .get(zona_id, {})
+        .get(minuto, {})
+        .get(tipo_veh, {})
+    )</code></pre>
+            </code></pre>
+        </section>
+
+        <section id="resumen">
+            <h2>14. Resumen de Orden de Implementación</h2>
+
+            <div class="section">
+                <h3>14.1 Orden de Ejecución de Cambios</h3>
+                <ol>
+                    <li><span class="step-number">1</span> <strong>config.py:</strong> Agregar nuevos campos opcionales a <code>Config</code> y <code>Zone</code></li>
+                    <li><span class="step-number">2</span> <strong>main.py:</strong> Crear funciones de carga de datos (no llamarlas aún)</li>
+                    <li><span class="step-number">3</span> <strong>main.py:</strong> Llamar funciones de carga antes de crear <code>Config</code></li>
+                    <li><span class="step-number">4</span> <strong>run_simulation:</strong> Agregar lógica condicional para usar demanda con clusters</li>
+                    <li><span class="step-number">5</span> <strong>build_demand_per_zone_demanda:</strong> Agregar parámetro opcional para clusters</li>
+                    <li><span class="step-number">6</span> <strong>build_zones:</strong> Inyectar datos en <code>Zone</code> si están disponibles</li>
+                    <li><span class="step-number">7</span> <strong>preload_demand_all_zones:</strong> Agregar procesamiento de clusters</li>
+                    <li><span class="step-number">8</span> <strong>_build_vtype_schedule_from_preloaded:</strong> Adaptar para usar clusters</li>
+                    <li><span class="step-number">9</span> <strong>Testing:</strong> Verificar que el simulador funciona con flags en <code>False</code></li>
+                    <li><span class="step-number">10</span> <strong>Testing:</strong> Activar flags uno por uno y verificar</li>
+                </ol></code></pre>
+
+            <h3>14.2 Estado Esperado al Final de Esta Iteración</h3>
+            <div class="success">
+                <h4>✅ Checklist de Completitud</h4>
+                <ul>
+                    <li>✅ Todos los datos se cargan correctamente en estructuras optimizadas</li>
+                    <li>✅ Los datos se inyectan en <code>Zone</code> durante <code>build_zones</code></li>
+                    <li>✅ La demanda con clusters se preserva y está disponible para uso futuro</li>
+                    <li>✅ El simulador funciona normalmente (aunque aún no use los datos en decisiones)</li>
+                    <li>✅ El código es compatible hacia atrás (funciona con o sin datos reales)</li>
+                    <li>⏳ Fase 2 y Fase 3 se implementarán en iteraciones futuras</li>
+                </ul></code></pre>
+        </section>
+
+        <section id="checklist">
+            <h2>15. Checklist de Verificación</h2>
+
+            <div class="section">
+                <h3>15.1 Verificación de Carga de Datos</h3>
+                <ul>
+                    <li>✅ Verificar que todos los archivos CSV existen antes de cargar</li>
+                    <li>✅ Verificar que las estructuras de datos se crean correctamente</li>
+                    <li>✅ Verificar que los mapeos de tipos de vehículo funcionan</li>
+                    <li>✅ Verificar que las conversiones de franjas HHMM → minutos funcionan</li>
+                    <li>✅ Verificar que los diccionarios anidados tienen la estructura correcta</li>
+                    <li>✅ Verificar que no hay errores al acceder a datos faltantes</li>
+                </ul>
+
+                <h3>15.2 Verificación de Inyección en Zone</h3>
+                <ul>
+                    <li>✅ Verificar que <code>build_zones</code> inyecta datos si están disponibles</li>
+                    <li>✅ Verificar que las zonas tienen campos vacíos si no hay datos</li>
+                    <li>✅ Verificar que el acceso a datos con <code>.get()</code> funciona correctamente</li>
+                    <li>✅ Verificar que las colas se crean correctamente para todas las combinaciones</li>
+                </ul>
+
+                <h3>15.3 Verificación de Compatibilidad</h3>
+                <ul>
+                    <li>✅ Verificar que el simulador funciona con todos los flags en <code>False</code></li>
+                    <li>✅ Verificar que el simulador funciona con flags activados pero archivos faltantes</li>
+                    <li>✅ Verificar que el simulador funciona con datos parciales (solo algunos archivos)</li>
+                    <li>✅ Verificar que no hay errores de tipo al acceder a datos</li>
+                </ul>
+
+                <h3>15.4 Verificación de Demanda con Clusters</h3>
+                <ul>
+                    <li>✅ Verificar que <code>cfg.demanda_by_zone_tick_cluster</code> se carga correctamente</li>
+                    <li>✅ Verificar que <code>preload_demand_all_zones</code> preserva información de clusters</li>
+                    <li>✅ Verificar que <code>_build_vtype_schedule_from_preloaded</code> agrega clusters correctamente</li>
+                    <li>✅ Verificar que <code>cfg.demand_cluster_info</code> está disponible para uso futuro</li>
+                    <li>✅ Verificar que la suma de clusters coincide con demanda total</li>
+                </ul></code></pre>
+        </section>
+
+        <section id="notas-finales">
+            <h2>16. Notas Finales</h2>
+
+            <div class="info">
+                <h3>📌 Puntos Clave de Esta Iteración</h3>
+                <ul>
+                    <li><strong>No se implementa Fase 2 ni Fase 3:</strong> Solo se prepara la infraestructura de datos</li>
+                    <li><strong>Compatibilidad total:</strong> El simulador debe funcionar exactamente como antes si los flags están en <code>False</code></li>
+                    <li><strong>Datos disponibles pero no usados:</strong> Los datos se cargan e inyectan, pero aún no se usan en decisiones</li>
+                    <li><strong>Estructura preparada:</strong> La información de clusters está disponible para asignación futura de agentes</li>
+                </ul></code></pre>
+
+            <div class="warning">
+                <h3>⚠️ Advertencias Importantes</h3>
+                <ul>
+                    <li><strong>No modificar lógica existente:</strong> Solo agregar código nuevo, no cambiar el existente</li>
+                    <li><strong>Validar cada paso:</strong> Probar después de cada cambio para asegurar que no se rompe nada</li>
+                    <li><strong>Manejar datos faltantes:</strong> Siempre usar <code>.get()</code> con valores por defecto</li>
+                    <li><strong>Logging:</strong> Agregar prints/logs para verificar qué datos se cargaron exitosamente</li>
+                </ul></code></pre>
+
+            <div class="success">
+                <h3>✅ Siguiente Iteración</h3>
+                <p>Una vez que esta iteración esté completa y verificada, la siguiente iteración implementará:</p>
+                <ol>
+                    <li>Asignación de clusters a agentes en <code>process_arrivals_for_tick</code></li>
+                    <li>Ejecución de Fase 2 (migración/permanencia) antes de intentar parquear</li>
+                    <li>Ejecución de Fase 3 Etapa 1 (ilegal/legal) si el agente permanece</li>
+                    <li>Ejecución de Fase 3 Etapa 2 (ZER/Lote) si el agente elige legal</li>
+                    <li>Re-evaluación de decisiones desde cola en <code>admit_from_queue</code></li>
+                </ol></code></pre>
+        </section>
+
+        <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #ddd; text-align: center; color: #666;">
+            <p>Documentación generada para el proyecto TCONSIM - Simulador de Estacionamiento</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Versión: Esqueleto Funcional - Iteración 1</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Última actualización: 2024</p>
+        </footer></code></pre>
+</body>
+</html>
+
+

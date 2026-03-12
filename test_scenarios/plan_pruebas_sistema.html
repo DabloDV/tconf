@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Pruebas del Sistema - Simulador de Estacionamiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .metadata {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .metadata-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metadata-item strong {
+            color: #667eea;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #555;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            border: none;
+        }
+
+        .summary-card .number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 10px 0;
+        }
+
+        .summary-card .label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .test-case {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.8;
+        }
+
+        .test-case p {
+            margin: 12px 0;
+            line-height: 1.8;
+        }
+
+        .test-case h4 {
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .test-case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .test-case-id {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .badge-critical { background: #dc3545; color: white; }
+        .badge-high { background: #fd7e14; color: white; }
+        .badge-medium { background: #ffc107; color: #333; }
+        .badge-low { background: #28a745; color: white; }
+
+        .verification-list {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .verification-list h4 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .verification-list ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 10px 0;
+        }
+
+        .verification-list li {
+            padding: 12px;
+            margin: 8px 0;
+            border-left: 3px solid #28a745;
+            background: #f0f9ff;
+            line-height: 1.8;
+        }
+
+        .verification-list li::before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .actionable-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        .actionable-box h4 {
+            color: #856404;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .actionable-box p {
+            margin: 10px 0;
+            line-height: 1.8;
+        }
+
+        .actionable-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .actionable-box li {
+            margin: 10px 0;
+            color: #856404;
+            line-height: 1.8;
+        }
+
+        .actionable-box ol {
+            margin-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .actionable-box ol li {
+            margin: 10px 0;
+            color: #856404;
+            line-height: 1.8;
+        }
+
+        .feedback-section {
+            background: #e7f3ff;
+            border-left: 5px solid #0066cc;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .feedback-section h3 {
+            color: #0066cc;
+            margin-top: 0;
+        }
+
+        .feedback-item {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 3px solid #0066cc;
+            line-height: 1.8;
+        }
+
+        .feedback-item strong {
+            color: #0066cc;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .feedback-item p {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.6;
+        }
+
+        .code-block code {
+            color: #f8f8f2;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            display: block;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .advantage-card {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #0284c7;
+        }
+
+        .advantage-card h4 {
+            color: #0284c7;
+            margin-top: 0;
+        }
+
+        .scope-section {
+            background: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .scope-section h3 {
+            color: #22c55e;
+            margin-top: 0;
+        }
+
+        .scope-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .scope-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 3px solid #22c55e;
+        }
+
+        .scope-item strong {
+            color: #22c55e;
+        }
+
+        .toc {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .toc h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-implemented { background: #28a745; }
+        .status-pending { background: #ffc107; }
+        .status-planned { background: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Plan de Pruebas del Sistema</h1>
+            <p>Simulador de Estacionamiento Basado en Agentes</p>
+        </header>
+
+        <div class="metadata">
+            <div class="metadata-item">
+                <strong>Versión del Plan:</strong> 1.0
+            </div>
+            <div class="metadata-item">
+                <strong>Fecha de Creación:</strong> 2025-12-17
+            </div>
+            <div class="metadata-item">
+                <strong>Estado:</strong> <span class="status-indicator status-pending"></span> En Implementación
+            </div>
+            <div class="metadata-item">
+                <strong>Última Actualización:</strong> 2025-12-17
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Tabla de Contenidos -->
+            <section id="toc">
+                <div class="toc">
+                    <h3>📑 Tabla de Contenidos</h3>
+                    <ul>
+                        <li><a href="#resumen-ejecutivo">1. Resumen Ejecutivo</a></li>
+                        <li><a href="#alcance">2. Alcance del Plan de Pruebas</a></li>
+                        <li><a href="#ventajas">3. Ventajas del Sistema de Pruebas</a></li>
+                        <li><a href="#casos-prueba">4. Casos de Prueba Detallados</a></li>
+                        <li><a href="#validacion">5. Sistema de Validación Automática</a></li>
+                        <li><a href="#feedback">6. Feedback y Accionables para Desarrolladores</a></li>
+                        <li><a href="#implementacion">7. Plan de Implementación</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Resumen Ejecutivo -->
+            <section id="resumen-ejecutivo">
+                <h2>1. Resumen Ejecutivo</h2>
+                
+                <p style="font-size: 1.1rem; margin-bottom: 30px;">
+                    Este plan de pruebas establece un sistema completo de validación automática para el simulador de estacionamiento basado en agentes. El objetivo es garantizar que todos los flujos críticos del sistema funcionen correctamente mediante pruebas automatizadas con datos sintéticos y validación de resultados esperados.
+                </p>
+
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>Casos de Prueba</h3>
+                        <div class="number">17</div>
+                        <div class="label">Casos definidos</div>
+                    </div>
+                    <div class="summary-card" style="background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);">
+                        <h3>Probados y Validados</h3>
+                        <div class="number">1</div>
+                        <div class="label">Caso 1 (5.9%)</div>
+                    </div>
+                    <div class="summary-card" style="background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);">
+                        <h3>Datos Generados</h3>
+                        <div class="number">10</div>
+                        <div class="label">Casos 1-10 (58.8%)</div>
+                        <div style="font-size: 0.85rem; color: #856404; margin-top: 10px;">
+                            ⚠️ Solo Caso 1 probado
+                        </div>
+                    </div>
+                    <div class="summary-card" style="background: linear-gradient(135deg, #e6f3ff 0%, #cce6ff 100%);">
+                        <h3>Validación Automática</h3>
+                        <div class="number">0</div>
+                        <div class="label">Validadores (0%)</div>
+                        <div style="font-size: 0.85rem; color: #0066cc; margin-top: 10px;">
+                            🎯 Objetivo: Fase 1
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actionable-box">
+                    <h4>🎯 Objetivo Principal</h4>
+                    <p>Detectar automáticamente regresiones, bugs y comportamientos inesperados en el simulador mediante validación exhaustiva de estados, eventos y secuencias esperadas.</p>
+                </div>
+
+                <div class="actionable-box" style="background: #ffe6e6; border-left-color: #dc3545;">
+                    <h4>⚠️ Estado Real del Plan de Pruebas</h4>
+                    <p><strong>Importante:</strong> Este plan refleja el estado REAL del proyecto según el reporte de incidentes:</p>
+                    <ul>
+                        <li><strong>✅ Caso 1 (Migración Inmediata):</strong> Probado manualmente y validado. Se identificaron y corrigieron 2 incidentes críticos (INCIDENTE #001 y #002). Estado: <strong>RESUELTO Y VALIDADO</strong>.</li>
+                        <li><strong>⏳ Casos 2-10:</strong> Datos sintéticos generados pero <strong>NO probados</strong>. Requieren ejecución y validación manual o automática. Estado: <strong>DATOS DISPONIBLES, PRUEBAS PENDIENTES</strong>.</li>
+                        <li><strong>📋 Casos 11-17:</strong> Definidos en el plan pero <strong>NO implementados</strong> (sin datos sintéticos ni pruebas). Estado: <strong>PLANIFICADOS, NO IMPLEMENTADOS</strong>.</li>
+                        <li><strong>🔧 Validación Automática:</strong> <strong>NO implementada</strong>. Actualmente las pruebas requieren revisión manual de logs y eventos. Estado: <strong>FASE 1 PENDIENTE</strong>.</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Impacto en el Balance Inicial:</strong> Solo el <strong>5.9% (1/17)</strong> de los casos definidos han sido probados y validados. El sistema de validación automática es crítico para escalar las pruebas a los casos restantes.</p>
+                </div>
+            </section>
+
+            <!-- Alcance -->
+            <section id="alcance">
+                <h2>2. Alcance del Plan de Pruebas</h2>
+
+                <div class="scope-section">
+                    <h3>✅ Qué se Prueba</h3>
+                    <div class="scope-list">
+                        <div class="scope-item">
+                            <strong>Flujos de Llegada:</strong> Verificación de que agentes llegan correctamente y toman decisiones apropiadas según capacidad disponible.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Migración Inmediata:</strong> Validación de que agentes migran cuando llegan a zonas sin capacidad.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Gestión de Colas:</strong> Verificación de entrada, espera y admisión desde colas.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Re-evaluación:</strong> Validación de que agentes en cola re-evalúan decisiones correctamente.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Cambios de Clase:</strong> Verificación de reclasificación y cambio de tipología.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Migración desde Cola:</strong> Validación de Fase 2 (migración) desde cola.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Decisión Ilegal/Legal:</strong> Verificación de Fase 3 (elección entre opciones legales e ilegales).
+                        </div>
+                        <div class="scope-item">
+                            <strong>Salida del Sistema:</strong> Validación de que agentes salen cuando no hay opciones.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Estados de Agente:</strong> Verificación de transiciones correctas entre estados.
+                        </div>
+                        <div class="scope-item">
+                            <strong>Eventos Registrados:</strong> Validación de que eventos se registran en orden correcto.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actionable-box" style="background: #ffe6e6; border-left-color: #dc3545;">
+                    <h4>❌ Qué NO se Prueba (Fuera de Alcance)</h4>
+                    <ul>
+                        <li><strong>Rendimiento:</strong> Tiempos de ejecución y optimización (pruebas de rendimiento separadas)</li>
+                        <li><strong>Escalabilidad:</strong> Comportamiento con millones de agentes (pruebas de carga separadas)</li>
+                        <li><strong>Interfaz de Usuario:</strong> Componentes de UI (si existen)</li>
+                        <li><strong>Integración Externa:</strong> APIs o servicios externos</li>
+                        <li><strong>Datos Reales:</strong> Validación con datos de producción (pruebas de aceptación separadas)</li>
+                    </ul>
+                </div>
+
+                <h3>Casos de Prueba por Categoría</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Casos</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Migración Inmediata</strong></td>
+                            <td>Caso 1</td>
+                            <td><span class="badge badge-critical">CRÍTICA</span></td>
+                            <td><span class="status-indicator status-implemented"></span> ✅ Probado y Validado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Salida del Sistema</strong></td>
+                            <td>Caso 2</td>
+                            <td><span class="badge badge-critical">CRÍTICA</span></td>
+                            <td><span class="status-indicator" style="background: #ffc107;"></span> ⏳ Datos generados, NO probado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Parqueo Directo</strong></td>
+                            <td>Caso 3</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                            <td><span class="status-indicator" style="background: #ffc107;"></span> ⏳ Datos generados, NO probado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gestión de Colas</strong></td>
+                            <td>Casos 4, 8</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                            <td><span class="status-indicator" style="background: #ffc107;"></span> ⏳ Datos generados, NO probado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Re-evaluación y Migración</strong></td>
+                            <td>Casos 5, 6, 7</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                            <td><span class="status-indicator" style="background: #ffc107;"></span> ⏳ Datos generados, NO probado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Casos Especiales</strong></td>
+                            <td>Casos 9, 10</td>
+                            <td><span class="badge badge-medium">MEDIA</span></td>
+                            <td><span class="status-indicator" style="background: #ffc107;"></span> ⏳ Datos generados, NO probado</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Reclasificación</strong></td>
+                            <td>Caso 11</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Múltiples Tipos</strong></td>
+                            <td>Casos 12, 13</td>
+                            <td><span class="badge badge-medium">MEDIA</span></td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Salida de Agentes</strong></td>
+                            <td>Caso 14</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Migración Múltiple</strong></td>
+                            <td>Caso 15</td>
+                            <td><span class="badge badge-medium">MEDIA</span></td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alternativa 4</strong></td>
+                            <td>Casos 16, 17</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Ventajas -->
+            <section id="ventajas">
+                <h2>3. Ventajas del Sistema de Pruebas</h2>
+
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <h4>🔍 Detección Temprana de Bugs</h4>
+                        <p>Los validadores automáticos detectan problemas inmediatamente después de cambios en el código, antes de que lleguen a producción.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4>⚡ Ejecución Rápida</h4>
+                        <p>Pruebas con datos sintéticos mínimos se ejecutan en segundos, permitiendo validación frecuente durante desarrollo.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4>📊 Reportes Automáticos</h4>
+                        <p>Generación automática de reportes HTML con resultados detallados, facilitando identificación de problemas.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4>🔄 Prevención de Regresiones</h4>
+                        <p>Validación exhaustiva previene que cambios nuevos rompan funcionalidad existente.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4>📝 Documentación Viva</h4>
+                        <p>Los casos de prueba sirven como documentación ejecutable del comportamiento esperado del sistema.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4>🎯 Cobertura Completa</h4>
+                        <p>Cubre todos los flujos críticos: llegadas, migraciones, colas, re-evaluaciones y decisiones.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4>🧪 Aislamiento de Problemas</h4>
+                        <p>Cada caso prueba un aspecto específico, facilitando identificación de la causa raíz de fallos.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h4>🚀 Integración Continua</h4>
+                        <p>Puede integrarse en pipelines CI/CD para validación automática en cada commit.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Casos de Prueba Detallados -->
+            <section id="casos-prueba">
+                <h2>4. Casos de Prueba Detallados</h2>
+
+                <!-- Caso 1 -->
+                <div class="test-case" style="border-left-color: #28a745;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 1: Migración Inmediata</span>
+                            <span class="badge badge-critical">CRÍTICA</span>
+                            <span class="status-indicator status-implemented"></span>
+                            <span style="background: #28a745; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">✅ PROBADO Y VALIDADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #d4edda; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #28a745;">
+                        <strong>Estado de Validación:</strong> Este caso ha sido probado manualmente y validado. Se identificaron y corrigieron 2 incidentes críticos:
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li><strong>INCIDENTE #001:</strong> Corrección de detección de capacidad (RESUELTO)</li>
+                            <li><strong>INCIDENTE #002:</strong> Corrección de orden de ejecución para migración inmediata (RESUELTO)</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Evidencia:</strong> Reporte de incidentes confirma que el caso funciona correctamente después de las correcciones.</p>
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que un agente que llega a una zona sin capacidad migra inmediatamente a una zona vecina con capacidad.</p>
+                    <p><strong>Configuración:</strong> Zona 9999 sin capacidad, Zona 9994 vecina con capacidad, 1 agente Auto en zona 9999.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Automáticas:</h4>
+                        <ul>
+                            <li>Agente tiene <code>state == "migrating"</code> en el tick de llegada</li>
+                            <li>Evento <code>MIGRATE_IMMEDIATE</code> registrado en <code>agent_events</code></li>
+                            <li><code>scheduled_relocs</code> contiene migración con destino zona 9994</li>
+                            <li><strong>NO</strong> hay eventos <code>QUEUE</code> o <code>ENTER</code> antes de <code>MIGRATE_IMMEDIATE</code></li>
+                            <li>El agente <strong>NO</strong> entra en cola antes de migrar</li>
+                        </ul>
+                    </div>
+                    <div class="actionable-box">
+                        <h4>🔧 Accionable para Desarrollador si Falla:</h4>
+                        <ul>
+                            <li><strong>Si falta evento MIGRATE_IMMEDIATE:</strong> Revisar <code>process_arrivals_for_tick()</code> en <code>core/engine.py</code>, verificar que la lógica de migración inmediata se ejecuta ANTES de reclasificación.</li>
+                            <li><strong>Si agente entra en cola:</strong> Verificar <code>check_zone_has_capacity_for_vehicle_type()</code> en <code>policies/relocation.py</code>, asegurar que retorna <code>False</code> correctamente para zonas sin capacidad.</li>
+                            <li><strong>Si no hay scheduled_relocs:</strong> Revisar <code>get_valid_neighbors_with_capacity()</code> y verificar que encuentra vecinos válidos.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso 2 -->
+                <div class="test-case" style="border-left-color: #ffc107;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 2: Salida del Sistema</span>
+                            <span class="badge badge-critical">CRÍTICA</span>
+                            <span class="status-indicator" style="background: #ffc107;"></span>
+                            <span style="background: #ffc107; color: #333; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">⏳ DATOS GENERADOS - NO PROBADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #ffc107;">
+                        <strong>Estado:</strong> Los datos sintéticos están generados en <code>test_scenarios/scenarios/caso2_salida_sistema/</code>, pero el caso <strong>NO ha sido ejecutado ni validado</strong>. Requiere prueba manual o validación automática.
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que un agente sin opciones de migración se marca correctamente para salir del sistema.</p>
+                    <p><strong>Configuración:</strong> Zona 9998 sin capacidad y aislada (sin vecinos con capacidad), 1 agente Auto.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Automáticas:</h4>
+                        <ul>
+                            <li>Agente tiene <code>state == "exiting"</code></li>
+                            <li><code>agent.exit_reason == "no_valid_neighbors_with_capacity"</code></li>
+                            <li>Evento <code>EXIT</code> registrado en <code>agent_events</code></li>
+                            <li>Agente programado en <code>departures_at</code> para salir</li>
+                            <li><strong>NO</strong> hay eventos de migración o parqueo</li>
+                        </ul>
+                    </div>
+                    <div class="actionable-box">
+                        <h4>🔧 Accionable para Desarrollador si Falla:</h4>
+                        <ul>
+                            <li><strong>Si agente no sale:</strong> Verificar lógica en <code>process_arrivals_for_tick()</code> cuando <code>get_valid_neighbors_with_capacity()</code> retorna lista vacía.</li>
+                            <li><strong>Si falta exit_reason:</strong> Asegurar que se asigna <code>exit_reason</code> antes de cambiar estado a "exiting".</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso 3 -->
+                <div class="test-case" style="border-left-color: #ffc107;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 3: Parqueo Directo</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator" style="background: #ffc107;"></span>
+                            <span style="background: #ffc107; color: #333; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">⏳ DATOS GENERADOS - NO PROBADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #ffc107;">
+                        <strong>Estado:</strong> Datos sintéticos generados pero <strong>NO probado</strong>.
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que un agente con capacidad disponible se parquea directamente sin entrar en cola.</p>
+                    <p><strong>Configuración:</strong> Zona 9997 con capacidad suficiente (10 cupos ZER, 10 OffStreet), 1 agente Auto.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Automáticas:</h4>
+                        <ul>
+                            <li>Agente tiene <code>state == "parked"</code> inmediatamente</li>
+                            <li>Evento <code>ENTER</code> registrado</li>
+                            <li><strong>NO</strong> hay eventos <code>QUEUE</code></li>
+                            <li>Agente <strong>NO</strong> está en cola de la zona</li>
+                            <li>Ocupación de la zona incrementada correctamente</li>
+                        </ul>
+                    </div>
+                    <div class="actionable-box">
+                        <h4>🔧 Accionable para Desarrollador si Falla:</h4>
+                        <ul>
+                            <li><strong>Si agente entra en cola:</strong> Revisar función <code>park()</code> en <code>policies/admission.py</code>, verificar que detecta capacidad disponible correctamente.</li>
+                            <li><strong>Si no hay evento ENTER:</strong> Verificar que <code>log_agent_event()</code> se llama después de parquear exitosamente.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso 4 -->
+                <div class="test-case" style="border-left-color: #ffc107;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 4: Entrada en Cola</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator" style="background: #ffc107;"></span>
+                            <span style="background: #ffc107; color: #333; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">⏳ DATOS GENERADOS - NO PROBADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #ffc107;">
+                        <strong>Estado:</strong> Datos sintéticos generados pero <strong>NO probado</strong>.
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que agentes que no pueden parquear inmediatamente entran correctamente en cola.</p>
+                    <p><strong>Configuración:</strong> Zona 9996 con capacidad limitada (2 cupos ZER), 5 agentes Auto.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Automáticas:</h4>
+                        <ul>
+                            <li>Primeros 2 agentes: <code>state == "parked"</code></li>
+                            <li>Agentes 3-5: <code>state == "waiting"</code></li>
+                            <li>Agentes 3-5 tienen eventos <code>QUEUE</code> registrados</li>
+                            <li>Agentes 3-5 están en <code>zone.queue</code></li>
+                            <li>Orden de cola es FIFO (primero en llegar, primero en cola)</li>
+                        </ul>
+                    </div>
+                    <div class="actionable-box">
+                        <h4>🔧 Accionable para Desarrollador si Falla:</h4>
+                        <ul>
+                            <li><strong>Si todos parquean:</strong> Verificar que capacidad se actualiza correctamente después de cada parqueo.</li>
+                            <li><strong>Si orden incorrecto:</strong> Revisar que <code>zone.queue</code> es un <code>deque</code> y se usa <code>append()</code> para agregar.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso 5 -->
+                <div class="test-case" style="border-left-color: #ffc107;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 5: Migración desde Cola</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator" style="background: #ffc107;"></span>
+                            <span style="background: #ffc107; color: #333; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">⏳ DATOS GENERADOS - NO PROBADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #ffc107;">
+                        <strong>Estado:</strong> Datos sintéticos generados pero <strong>NO probado</strong>.
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que un agente en cola re-evalúa y decide migrar (Fase 2).</p>
+                    <p><strong>Configuración:</strong> Zona 9995 sin cupos y tarifas altas, Zona 9994 vecina con cupos y tarifas bajas.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Automáticas:</h4>
+                        <ul>
+                            <li>Agente entra en cola inicialmente</li>
+                            <li>Después de re-evaluación, decide migrar</li>
+                            <li><code>outcome.migrated == True</code> (si se usa árbol de decisión)</li>
+                            <li>Destino es zona 9994</li>
+                            <li>Evento <code>RELOCATE</code> o <code>MIGRATE</code> registrado</li>
+                            <li>Agente sale de cola antes de migrar</li>
+                        </ul>
+                    </div>
+                    <div class="actionable-box">
+                        <h4>🔧 Accionable para Desarrollador si Falla:</h4>
+                        <ul>
+                            <li><strong>Si no re-evalúa:</strong> Verificar <code>_should_reevaluate_agent()</code> en <code>policies/admission.py</code>.</li>
+                            <li><strong>Si no migra:</strong> Revisar <code>_reevaluate_queue_decisions()</code> y verificar que Fase 2 se ejecuta correctamente.</li>
+                            <li><strong>Si destino incorrecto:</strong> Verificar <code>choose_zone_weighted()</code> y pesos de atracción.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso 6 -->
+                <div class="test-case" style="border-left-color: #ffc107;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 6: Cambio a Ilegal</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator" style="background: #ffc107;"></span>
+                            <span style="background: #ffc107; color: #333; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">⏳ DATOS GENERADOS - NO PROBADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #ffc107;">
+                        <strong>Estado:</strong> Datos sintéticos generados pero <strong>NO probado</strong>.
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que un agente en cola re-evalúa y elige parqueo ilegal (Fase 3 Etapa 1).</p>
+                    <p><strong>Configuración:</strong> Zona 9993 sin cupos legales, con capacidad ilegal, control bajo, multa baja, tarifas altas.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Automáticas:</h4>
+                        <ul>
+                            <li>Agente entra en cola inicialmente</li>
+                            <li>Después de re-evaluación, elige ilegal</li>
+                            <li><code>parking_class == "Unregulated"</code></li>
+                            <li>Evento <code>RECLASS</code> o similar registrado</li>
+                            <li>Agente puede parquear ilegalmente</li>
+                        </ul>
+                    </div>
+                    <div class="actionable-box">
+                        <h4>🔧 Accionable para Desarrollador si Falla:</h4>
+                        <ul>
+                            <li><strong>Si no elige ilegal:</strong> Revisar <code>phase3_stage1_choose_illegal()</code> en <code>policies/agent_decision.py</code>, verificar cálculo de probabilidad.</li>
+                            <li><strong>Si no puede parquear:</strong> Verificar que capacidad ilegal se calcula correctamente usando <code>cfg.unregulated_equivalents</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Caso 7 -->
+                <div class="test-case" style="border-left-color: #ffc107;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 7: Cambio de Tipología</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator" style="background: #ffc107;"></span>
+                            <span style="background: #ffc107; color: #333; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">⏳ DATOS GENERADOS - NO PROBADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #ffc107;">
+                        <strong>Estado:</strong> Datos sintéticos generados pero <strong>NO probado</strong>.
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que un agente en cola re-evalúa y cambia de ZER a OffStreet (Fase 3 Etapa 2).</p>
+                    <p><strong>Configuración:</strong> Zona 9992 con cupos en ambas tipologías, ZER caro (8000), OffStreet barato (2000).</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Automáticas:</h4>
+                        <ul>
+                            <li>Agente entra en cola con tipología inicial (ZER)</li>
+                            <li>Después de re-evaluación, cambia de tipología</li>
+                            <li><code>parking_class == "OffStreet"</code></li>
+                            <li>Evento <code>RECLASS</code> registrado</li>
+                            <li>Agente puede parquear en nueva tipología</li>
+                        </ul>
+                    </div>
+                    <div class="actionable-box">
+                        <h4>🔧 Accionable para Desarrollador si Falla:</h4>
+                        <ul>
+                            <li><strong>Si no cambia:</strong> Revisar <code>phase3_stage2_choose_legal_typology()</code>, verificar cálculo de utilidades y softmax.</li>
+                            <li><strong>Si elige incorrectamente:</strong> Verificar que tarifas se leen correctamente y se usan en cálculo de utilidad.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Casos 8-10 (resumidos) -->
+                <div class="test-case" style="border-left-color: #ffc107;">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Casos 8-10: Casos Especiales</span>
+                            <span class="badge badge-medium">MEDIA</span>
+                            <span class="status-indicator" style="background: #ffc107;"></span>
+                            <span style="background: #ffc107; color: #333; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-left: 10px;">⏳ DATOS GENERADOS - NO PROBADO</span>
+                        </div>
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 15px; border-left: 3px solid #ffc107;">
+                        <strong>Estado:</strong> Datos sintéticos generados para todos los casos pero <strong>NO probados</strong>.
+                    </div>
+                    <p><strong>Caso 8:</strong> Zona saturada (100% ocupación) - Verificar que segundo agente entra en cola.</p>
+                    <p><strong>Caso 9:</strong> Solo capacidad ilegal - Verificar que agente puede elegir ilegal cuando no hay opciones legales.</p>
+                    <p><strong>Caso 10:</strong> Solo una tipología - Verificar que agente solo puede elegir ZER cuando es la única opción.</p>
+                </div>
+
+                <!-- Casos Pendientes -->
+                <h3>Casos Pendientes de Implementación</h3>
+                
+                <div class="test-case">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 11: Reclasificación en Misma Zona</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator status-pending"></span>
+                        </div>
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que <code>INTRA_RECLASS_PROB</code> funciona correctamente.</p>
+                    <p><strong>Configuración:</strong> Zona con capacidad en múltiples clases, <code>INTRA_RECLASS_PROB = 1.0</code>.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Esperadas:</h4>
+                        <ul>
+                            <li>Agente cambia de clase con probabilidad <code>INTRA_RECLASS_PROB</code></li>
+                            <li>Evento <code>RECLASS</code> registrado</li>
+                            <li><code>reclass_attempts</code> incrementado</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="test-case">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Caso 14: Salida de Agentes</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator status-pending"></span>
+                        </div>
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar que agentes salen correctamente cuando terminan de parquear.</p>
+                    <p><strong>Configuración:</strong> Agente con <code>stay_time = 5 minutos</code>.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Esperadas:</h4>
+                        <ul>
+                            <li>Agente sale en tick correcto (<code>enter_time + stay_time</code>)</li>
+                            <li>Evento <code>LEAVE</code> registrado</li>
+                            <li>Cupo se libera correctamente</li>
+                            <li><code>state == "done"</code> después de salir</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="test-case">
+                    <div class="test-case-header">
+                        <div>
+                            <span class="test-case-id">Casos 16-17: Alternativa 4</span>
+                            <span class="badge badge-high">ALTA</span>
+                            <span class="status-indicator status-pending"></span>
+                        </div>
+                    </div>
+                    <p><strong>Objetivo:</strong> Verificar comportamiento con <code>USE_ALTERNATIVE_4_ARRIVAL</code> activado vs. desactivado.</p>
+                    <p><strong>Configuración:</strong> Misma zona, comparar flujo tradicional vs. Alternativa 4.</p>
+                    <div class="verification-list">
+                        <h4>Verificaciones Esperadas:</h4>
+                        <ul>
+                            <li>Con Alternativa 4: Agente NO tiene <code>parking_class</code> inicial</li>
+                            <li>Con Alternativa 4: <code>decision_tree_tick_optimized</code> se ejecuta inmediatamente</li>
+                            <li>Comparar resultados entre ambos modos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sistema de Validación -->
+            <section id="validacion">
+                <h2>5. Sistema de Validación Automática</h2>
+
+                <h3>Arquitectura de Validación</h3>
+                <p>El sistema de validación está diseñado para <strong>NO contaminar el código de producción</strong>:</p>
+
+                <div class="code-block"><code>┌─────────────────────────────────────┐
+│   CÓDIGO DE PRODUCCIÓN                │
+│   (main.py, core/, policies/, etc.)   │
+│                                       │
+│   ✓ Ejecuta simulación                │
+│   ✓ Genera agent_events               │
+│   ✓ Exporta resultados (TEST_MODE=1)  │
+└─────────────────────────────────────┘
+                │
+                │ (lee resultados)
+                ▼
+┌─────────────────────────────────────┐
+│   CÓDIGO DE PRUEBAS                  │
+│   (test_scenarios/)                  │
+│                                       │
+│   ✓ test_validators.py               │
+│   ✓ Solo lee, nunca modifica        │
+└─────────────────────────────────────┘</code></div>
+
+                <h3>Flujo de Validación</h3>
+                <ol style="margin-left: 20px; margin-top: 15px;">
+                    <li><strong>Ejecución:</strong> <code>test_all_scenarios.py</code> ejecuta <code>main.py</code> con <code>TEST_MODE=1</code></li>
+                    <li><strong>Exportación:</strong> <code>main.py</code> exporta resultados a archivo temporal (solo si <code>TEST_MODE=1</code>)</li>
+                    <li><strong>Validación:</strong> <code>test_validators.py</code> lee archivo y valida resultados</li>
+                    <li><strong>Reporte:</strong> Se genera reporte HTML con resultados de validación</li>
+                </ol>
+
+                <h3>Tipos de Validación</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Validación de Estado</strong></td>
+                            <td>Verifica que agentes tienen estados correctos</td>
+                            <td><code>agent.state == "migrating"</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Validación de Eventos</strong></td>
+                            <td>Verifica que eventos esperados ocurren</td>
+                            <td>Evento <code>MIGRATE_IMMEDIATE</code> existe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Validación de Secuencia</strong></td>
+                            <td>Verifica orden correcto de eventos</td>
+                            <td><code>ARRIVE</code> antes de <code>MIGRATE_IMMEDIATE</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Validación de Ausencia</strong></td>
+                            <td>Verifica que eventos NO esperados no ocurren</td>
+                            <td>NO hay <code>QUEUE</code> antes de migrar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Validación de Datos</strong></td>
+                            <td>Verifica valores específicos</td>
+                            <td><code>scheduled_relocs</code> contiene destino correcto</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Feedback y Accionables -->
+            <section id="feedback">
+                <h2>6. Feedback y Accionables para Desarrolladores</h2>
+
+                <div class="feedback-section">
+                    <h3>📋 Estructura de Feedback</h3>
+                    <p>Cuando una prueba falla, el sistema proporciona feedback estructurado con accionables claros:</p>
+
+                    <div class="feedback-item">
+                        <strong>1. Identificación del Problema:</strong>
+                        <p>Qué validación falló y por qué.</p>
+                    </div>
+                    <div class="feedback-item">
+                        <strong>2. Ubicación del Código:</strong>
+                        <p>Archivo y función donde probablemente está el problema.</p>
+                    </div>
+                    <div class="feedback-item">
+                        <strong>3. Acción Recomendada:</strong>
+                        <p>Pasos específicos para corregir el problema.</p>
+                    </div>
+                    <div class="feedback-item">
+                        <strong>4. Contexto Adicional:</strong>
+                        <p>Valores observados vs. esperados, eventos relacionados, etc.</p>
+                    </div>
+                </div>
+
+                <h3>Ejemplos de Feedback por Tipo de Falla</h3>
+
+                <div class="test-case">
+                    <h4>Ejemplo 1: Falla en Migración Inmediata</h4>
+                    <div class="code-block"><code>❌ VALIDACIÓN FALLIDA: Caso 1 - Migración Inmediata
+
+Problema: Agente NO migró inmediatamente
+  - Agente ID: 0
+  - Zona: 9999
+  - Estado observado: "waiting" (esperado: "migrating")
+  - Eventos observados: ARRIVE, QUEUE
+  - Eventos esperados: ARRIVE, MIGRATE_IMMEDIATE
+
+🔧 ACCIONABLE:
+1. Revisar process_arrivals_for_tick() en core/engine.py línea ~600
+2. Verificar que verificación de capacidad se ejecuta ANTES de reclasificación
+3. Verificar check_zone_has_capacity_for_vehicle_type() retorna False
+4. Verificar get_valid_neighbors_with_capacity() encuentra vecinos válidos
+
+📁 Archivos a revisar:
+  - core/engine.py (líneas 600-625)
+  - policies/relocation.py (función check_zone_has_capacity_for_vehicle_type)</code></div>
+                </div>
+
+                <div class="test-case">
+                    <h4>Ejemplo 2: Falla en Validación de Eventos</h4>
+                    <div class="code-block"><code>❌ VALIDACIÓN FALLIDA: Caso 3 - Parqueo Directo
+
+Problema: Evento ENTER no registrado
+  - Agente ID: 0
+  - Estado: "parked" ✓
+  - Evento ENTER: ❌ NO encontrado
+  - Eventos encontrados: ARRIVE
+
+🔧 ACCIONABLE:
+1. Revisar función park() en policies/admission.py
+2. Verificar que log_agent_event() se llama después de parquear exitosamente
+3. Verificar que evento se registra con event="ENTER"
+
+📁 Archivos a revisar:
+  - policies/admission.py (función park())
+  - log/events.py (función log_agent_event())</code></div>
+                </div>
+
+                <div class="test-case">
+                    <h4>Ejemplo 3: Falla en Secuencia de Eventos</h4>
+                    <div class="code-block"><code>❌ VALIDACIÓN FALLIDA: Caso 5 - Migración desde Cola
+
+Problema: Secuencia de eventos incorrecta
+  - Orden observado: ARRIVE, QUEUE, ENTER
+  - Orden esperado: ARRIVE, QUEUE, RELOCATE
+  - Evento RELOCATE no encontrado
+
+🔧 ACCIONABLE:
+1. Revisar _reevaluate_queue_decisions() en policies/admission.py
+2. Verificar que Fase 2 (migración) se ejecuta cuando corresponde
+3. Verificar que outcome.migrated == True cuando hay migración
+4. Verificar que log_agent_event() se llama con event="RELOCATE"
+
+📁 Archivos a revisar:
+  - policies/admission.py (_reevaluate_queue_decisions)
+  - policies/agent_decision.py (decision_tree_tick)</code></div>
+                </div>
+
+                <h3>Formato de Reporte de Validación</h3>
+                <p>El reporte HTML generado incluye:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Resumen Ejecutivo:</strong> Total de casos, exitosos, fallidos</li>
+                    <li><strong>Detalle por Caso:</strong> Estado, verificaciones pasadas/fallidas, eventos registrados</li>
+                    <li><strong>Feedback Estructurado:</strong> Para cada falla, accionables claros con ubicación de código</li>
+                    <li><strong>Métricas:</strong> Tiempo de ejecución, número de agentes, eventos registrados</li>
+                    <li><strong>Comparación:</strong> Con ejecuciones anteriores (si disponible)</li>
+                </ul>
+            </section>
+
+            <!-- Plan de Implementación -->
+            <section id="implementacion">
+                <h2>7. Plan de Implementación</h2>
+
+                <h3>Fase 1: Validación Básica (Prioridad Alta) ⏳</h3>
+                <div class="test-case">
+                    <p style="background: #ffe6e6; padding: 15px; border-radius: 5px; border-left: 3px solid #dc3545; margin-bottom: 15px;">
+                        <strong>⚠️ Estado Real:</strong> Esta fase <strong>NO está implementada</strong>. Es el siguiente paso crítico para escalar las pruebas.
+                    </p>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Crear test_validators.py:</strong> Validadores para casos 1-10 (empezar con Caso 1 que ya está probado)</li>
+                        <li><strong>Modificar main.py:</strong> Exportación condicional con TEST_MODE=1 (cambio mínimo, no contamina código)</li>
+                        <li><strong>Integrar en test_all_scenarios.py:</strong> Ejecutar validación después de cada simulación</li>
+                        <li><strong>Generar reportes básicos:</strong> HTML con resultados de validación</li>
+                    </ol>
+                    <p style="margin-top: 15px; padding: 15px; background: #e7f3ff; border-radius: 5px; border-left: 3px solid #0066cc;">
+                        <strong>💡 Estrategia Recomendada:</strong> Implementar validadores empezando por el Caso 1 (ya probado) para establecer el patrón, luego extender a casos 2-10 usando los datos sintéticos ya generados.
+                    </p>
+                </div>
+
+                <h3>Fase 2: Casos Adicionales (Prioridad Media) ⏳</h3>
+                <div class="test-case">
+                    <p style="background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 3px solid #ffc107; margin-bottom: 15px;">
+                        <strong>📋 Estado:</strong> Casos 11-17 están definidos en el plan pero <strong>NO tienen datos sintéticos generados</strong>.
+                    </p>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Agregar casos 11-17:</strong> A generate_test_scenarios.py (generar datos sintéticos)</li>
+                        <li><strong>Probar casos nuevos:</strong> Ejecutar y validar manualmente o con validadores automáticos</li>
+                        <li><strong>Crear validadores:</strong> Para casos nuevos</li>
+                        <li><strong>Actualizar documentación:</strong> README y este plan</li>
+                    </ol>
+                </div>
+
+                <h3>Fase 3: Reportes Avanzados (Prioridad Media) ⏳</h3>
+                <div class="test-case">
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Generador de reportes HTML:</strong> Detallado con gráficos</li>
+                        <li><strong>Comparación histórica:</strong> Con ejecuciones anteriores</li>
+                        <li><strong>Métricas de cobertura:</strong> Estados, eventos, código</li>
+                    </ol>
+                </div>
+
+                <h3>Checklist de Implementación</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tarea</th>
+                            <th>Estado</th>
+                            <th>Prioridad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Validadores para casos 1-10</td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                            <td><span class="badge badge-critical">CRÍTICA</span></td>
+                        </tr>
+                        <tr>
+                            <td>Exportación condicional en main.py</td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                            <td><span class="badge badge-critical">CRÍTICA</span></td>
+                        </tr>
+                        <tr>
+                            <td>Integración en test_all_scenarios.py</td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                            <td><span class="badge badge-critical">CRÍTICA</span></td>
+                        </tr>
+                        <tr>
+                            <td>Probar casos 2-10 manualmente (validación inicial)</td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                        </tr>
+                        <tr>
+                            <td>Generador de reportes HTML</td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                        </tr>
+                        <tr>
+                            <td>Casos 11-17 implementados</td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                            <td><span class="badge badge-high">ALTA</span></td>
+                        </tr>
+                        <tr>
+                            <td>Métricas de cobertura</td>
+                            <td><span class="status-indicator status-pending"></span> Pendiente</td>
+                            <td><span class="badge badge-medium">MEDIA</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Conclusión -->
+            <section>
+                <h2>8. Conclusión</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 20px;">
+                    Este plan de pruebas establece un sistema robusto de validación automática que garantiza la calidad del simulador sin contaminar el código de producción. Los validadores proporcionan feedback claro y accionable para facilitar la corrección de problemas.
+                </p>
+                <div class="actionable-box">
+                    <h4>🎯 Próximos Pasos Inmediatos</h4>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Implementar validadores básicos:</strong> Empezar con Caso 1 (ya probado) para establecer el patrón</li>
+                        <li><strong>Agregar exportación condicional:</strong> En main.py con TEST_MODE=1 (cambio mínimo)</li>
+                        <li><strong>Integrar validación:</strong> En test_all_scenarios.py para ejecutar automáticamente</li>
+                        <li><strong>Probar casos 2-10:</strong> Usar validadores automáticos con datos sintéticos ya generados</li>
+                        <li><strong>Generar primer reporte:</strong> HTML con resultados de validación para todos los casos probados</li>
+                    </ol>
+                </div>
+
+                <div class="actionable-box" style="background: #e7f3ff; border-left-color: #0066cc;">
+                    <h4>📊 Balance Inicial Actualizado</h4>
+                    <table style="width: 100%; margin-top: 15px;">
+                        <thead>
+                            <tr style="background: #0066cc; color: white;">
+                                <th style="padding: 10px;">Categoría</th>
+                                <th style="padding: 10px;">Cantidad</th>
+                                <th style="padding: 10px;">Porcentaje</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Casos Probados y Validados</strong></td>
+                                <td style="padding: 10px; text-align: center;"><strong>1</strong></td>
+                                <td style="padding: 10px; text-align: center;">5.9%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Casos con Datos Generados (NO probados)</strong></td>
+                                <td style="padding: 10px; text-align: center;"><strong>9</strong> (Casos 2-10)</td>
+                                <td style="padding: 10px; text-align: center;">52.9%</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>Casos Definidos (NO implementados)</strong></td>
+                                <td style="padding: 10px; text-align: center;"><strong>7</strong> (Casos 11-17)</td>
+                                <td style="padding: 10px; text-align: center;">41.2%</td>
+                            </tr>
+                            <tr style="background: #f0f0f0; font-weight: bold;">
+                                <td style="padding: 10px;"><strong>TOTAL</strong></td>
+                                <td style="padding: 10px; text-align: center;"><strong>17</strong></td>
+                                <td style="padding: 10px; text-align: center;"><strong>100%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 15px;"><strong>Conclusión:</strong> El sistema de validación automática es crítico para escalar de 1 caso probado a los 17 casos definidos. Sin validación automática, probar los casos restantes manualmente sería extremadamente lento y propenso a errores.</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>Plan de Pruebas del Sistema - Simulador de Estacionamiento</strong></p>
+            <p>Versión 1.0 | Última actualización: 2025-12-17</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Este documento es un plan vivo y se actualizará conforme se implementen las pruebas.</p>
+        </footer>
+    </div>
+</body>
+</html>
+

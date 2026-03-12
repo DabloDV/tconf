@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambio de Paradigma: Flujo de Decisiones del Agente</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+        h1 { border-bottom: 2px solid #333; padding-bottom: 10px; }
+        h2 { color: #0056b3; margin-top: 30px; }
+        h3 { color: #333; border-left: 5px solid #0056b3; padding-left: 10px; }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 20px 0; }
+        code { background-color: #f4f4f4; padding: 2px 5px; border-radius: 4px; color: #d63384; }
+        pre { background-color: #f4f4f4; padding: 10px; border-radius: 5px; overflow-x: auto; }
+        .checkmark { color: green; font-weight: bold; }
+        .xmark { color: red; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+    <h1>Cambio de Paradigma: Flujo de Decisiones del Agente</h1>
+
+    <h2>📋 Resumen Ejecutivo</h2>
+    <p><strong>Sí, tienes razón:</strong> <code>process_arrivals_for_tick</code> y <code>admit_from_queue</code> son las funciones principales que deben modificarse para implementar el modelo teórico de Fase 2 y Fase 3.</p>
+
+    <p><strong>Sobre las colas:</strong> El modelo teórico no las trata explícitamente. Son una <strong>consecuencia implícita</strong> del sistema: cuando un agente decide una tipología pero no hay cupo disponible, debe esperar en cola.</p>
+
+    <p><strong>Cambio de paradigma:</strong> Pasamos de una <strong>asignación aleatoria</strong> a un <strong>modelo jerárquico de decisión</strong> que respeta el orden: Fase 2 → Fase 3 Etapa 1 → Fase 3 Etapa 2.</p>
+
+    <hr>
+
+    <h2>🎯 Funciones Clave a Modificar</h2>
+
+    <h3>1. <code>process_arrivals_for_tick</code> (core/engine.py)</h3>
+
+    <p><strong>¿Por qué es clave?</strong></p>
+    <ul>
+        <li>Es donde los agentes <strong>nacen</strong> en el sistema</li>
+        <li>Actualmente asigna clase aleatoriamente y intenta parquear</li>
+        <li>Debe ejecutar <strong>Fase 2</strong> y <strong>Fase 3</strong> antes de intentar parquear</li>
+    </ul>
+
+    <p><strong>¿Qué cambia?</strong></p>
+    <ul>
+        <li><span class="xmark">❌</span> <strong>Eliminar:</strong> Asignación aleatoria de <code>parking_class</code></li>
+        <li><span class="checkmark">✅</span> <strong>Agregar:</strong> Ejecución de Fase 2 (migrar/permanecer)</li>
+        <li><span class="checkmark">✅</span> <strong>Agregar:</strong> Si permanece, ejecución de Fase 3 Etapa 1 (ilegal/legal)</li>
+        <li><span class="checkmark">✅</span> <strong>Agregar:</strong> Si elige legal, ejecución de Fase 3 Etapa 2 (ZER/Lote)</li>
+        <li><span class="checkmark">✅</span> <strong>Mantener:</strong> Intento de parqueo y manejo de colas si no hay cupo</li>
+    </ul>
+
+    <h3>2. <code>admit_from_queue</code> (policies/admission.py)</h3>
+
+    <p><strong>¿Por qué es clave?</strong></p>
+    <ul>
+        <li>Es donde los agentes <strong>esperan</strong> cuando no hay cupo</li>
+        <li>Actualmente solo intenta parquear en la clase asignada</li>
+        <li>Debe <strong>re-ejecutar</strong> Fase 2 y Fase 3 si cambia el contexto (ocupación, tarifas)</li>
+    </ul>
+
+    <p><strong>¿Qué cambia?</strong></p>
+    <ul>
+        <li><span class="checkmark">✅</span> <strong>Mantener:</strong> Admisión directa si hay cupo</li>
+        <li><span class="checkmark">✅</span> <strong>Agregar:</strong> Re-ejecución de Fase 2 si el agente decide migrar desde cola</li>
+        <li><span class="checkmark">✅</span> <strong>Agregar:</strong> Re-ejecución de Fase 3 si el agente permanece pero cambia decisión</li>
+        <li><span class="checkmark">✅</span> <strong>Mantener:</strong> Lógica de reclass/relocate como fallback</li>
+    </ul>
+
+    <hr>
+
+    <h2>🔄 Tratamiento de Colas en el Modelo Teórico</h2>
+
+    <h3>¿Las colas están explícitas en el modelo teórico?</h3>
+
+    <p><strong>No.</strong> El modelo teórico no menciona colas explícitamente. Las colas son una <strong>consecuencia implícita</strong> del sistema:</p>
+
+    <ol>
+        <li><strong>El modelo teórico asume que el agente puede elegir:</strong>
+            <ul>
+                <li>Fase 2: Elige migrar o permanecer</li>
+                <li>Fase 3 Etapa 1: Elige ilegal o legal</li>
+                <li>Fase 3 Etapa 2: Elige ZER o Lote</li>
+            </ul>
+        </li>
+        <li><strong>Pero no garantiza que haya cupo disponible:</strong>
+            <ul>
+                <li>Si el agente elige "ZER" pero no hay cupos en ZER → debe esperar</li>
+                <li>Si el agente elige "Lote" pero no hay cupos en Lote → debe esperar</li>
+                <li>Si el agente elige "Ilegal" pero no hay capacidad ilegal → debe esperar o reconsiderar</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>¿Cómo se manejan las colas?</h3>
+
+    <p><strong>Las colas se manejan de forma implícita:</strong></p>
+
+    <ol>
+        <li><strong>Cuando un agente decide una tipología:</strong>
+            <ul>
+                <li>Intenta parquear en esa tipología</li>
+                <li>Si hay cupo → parquea inmediatamente</li>
+                <li>Si no hay cupo → entra a cola con <code>state = "waiting"</code></li>
+            </ul>
+        </li>
+        <li><strong>Cuando un agente está en cola:</strong>
+            <ul>
+                <li>En cada tick, <code>admit_from_queue</code> intenta parquearlo</li>
+                <li>Si sigue sin cupo, el agente puede:
+                    <ul>
+                        <li><strong>Esperar</strong> (permanecer en cola)</li>
+                        <li><strong>Re-evaluar</strong> (re-ejecutar Fase 2 y Fase 3 si cambia el contexto)</li>
+                        <li><strong>Migrar</strong> (si Fase 2 indica que debe migrar)</li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><strong>La cola es por (clase, tipo_vehículo):</strong>
+            <ul>
+                <li><code>queues_by_group[(cls, vt)]</code>: Cola FIFO por clase y tipo de vehículo</li>
+                <li>Cuando hay cupo disponible, se admite en orden FIFO</li>
+                <li>Si el agente cambia decisión, puede cambiar de cola</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>¿Cuándo se re-evalúa la decisión desde cola?</h3>
+
+    <p><strong>El modelo teórico no especifica esto explícitamente</strong>, pero podemos inferir:</p>
+
+    <ol>
+        <li><strong>Re-evaluación periódica:</strong>
+            <ul>
+                <li>Cada tick, el agente puede re-evaluar si las condiciones cambiaron</li>
+                <li>Si la ocupación bajó, puede intentar parquear</li>
+                <li>Si la ocupación subió, puede decidir migrar</li>
+            </ul>
+        </li>
+        <li><strong>Re-evaluación por cambio de contexto:</strong>
+            <ul>
+                <li>Si cambia la tarifa promedio → puede cambiar decisión</li>
+                <li>Si cambia la ocupación → puede cambiar decisión</li>
+                <li>Si cambia la probabilidad de control → puede cambiar decisión</li>
+            </ul>
+        </li>
+        <li><strong>Límites de espera:</strong>
+            <ul>
+                <li>El modelo actual tiene <code>MAX_WAIT_MIN</code> (no usado actualmente)</li>
+                <li>Podríamos agregar: si espera demasiado, fuerza migración o reconsideración</li>
+            </ul>
+        </li>
+    </ol>
+
+    <hr>
+
+    <h2>🔀 Cambio de Paradigma: Flujo de Decisiones</h2>
+
+    <h3>Paradigma Actual (Antes de Fase 3)</h3>
+
+    <pre>
+┌─────────────────────────────────────────────────────────┐
+│ 1. Agente llega                                          │
+│    - Se asigna clase ALEATORIAMENTE                     │
+│    - Se asigna tipo de vehículo                         │
+└─────────────────────────────────────────────────────────┘
+                    ↓
+┌─────────────────────────────────────────────────────────┐
+│ 2. Intento de parqueo inmediato                         │
+│    - Intenta parquear en clase asignada                  │
+│    - Si hay cupo → PARQUEA                              │
+│    - Si no hay cupo → COLA                              │
+└─────────────────────────────────────────────────────────┘
+                    ↓
+┌─────────────────────────────────────────────────────────┐
+│ 3. Desde cola (admit_from_queue)                        │
+│    - Intenta parquear en clase asignada                  │
+│    - Si hay cupo → PARQUEA                              │
+│    - Si no hay cupo:                                     │
+│      • Reclasificación (cambiar clase en misma zona)    │
+│      • Relocalización (migrar a otra zona)              │
+│        - Si tiene perfil: Usa Fase 2                    │
+│        - Si no tiene perfil: Elige zona más cercana     │
+└─────────────────────────────────────────────────────────┘
+</pre>
+
+    <p><strong>Características:</strong></p>
+    <ul>
+        <li><span class="xmark">❌</span> Asignación aleatoria de clase</li>
+        <li><span class="xmark">❌</span> No ejecuta Fase 2 al llegar</li>
+        <li><span class="xmark">❌</span> No ejecuta Fase 3</li>
+        <li><span class="checkmark">✅</span> Fase 2 solo desde cola (si tiene perfil)</li>
+        <li><span class="checkmark">✅</span> Intento de parqueo inmediato</li>
+    </ul>
+
+    <h3>Paradigma Nuevo (Con Fase 2 y Fase 3)</h3>
+
+    <pre>
+┌─────────────────────────────────────────────────────────┐
+│ 1. Agente llega                                          │
+│    - Se asigna tipo de vehículo                          │
+│    - Se asigna perfil conductual (cluster)              │
+│    - NO se asigna clase (se decide en Fase 3)           │
+└─────────────────────────────────────────────────────────┘
+                    ↓
+┌─────────────────────────────────────────────────────────┐
+│ 2. FASE 2: Decisión de migrar/permanecer                │
+│    - Calcula q_i^(k) = prob_migrar(agente, zona_actual) │
+│    - Si decide MIGRAR:                                   │
+│      • Calcula pesos de atracción w_ij                   │
+│      • Elige destino (muestreo multinomial)             │
+│      • Programa viaje (tiempo de desplazamiento)         │
+│      • Estado: "moving"                                  │
+│    - Si decide PERMANECER:                               │
+│      • Continúa a Fase 3                                 │
+└─────────────────────────────────────────────────────────┘
+                    ↓ (solo si permanece)
+┌─────────────────────────────────────────────────────────┐
+│ 3. FASE 3 ETAPA 1: Decisión ilegal vs legal             │
+│    - Calcula V_ilegal (utilidad de opción ilegal)       │
+│    - Calcula P_ilegal (probabilidad de elegir ilegal)   │
+│    - Si decide ILEGAL:                                  │
+│      • Intenta parquear en "Unregulated"                │
+│      • Si hay cupo → PARQUEA                            │
+│      • Si no hay cupo → COLA                            │
+│    - Si decide LEGAL:                                   │
+│      • Continúa a Fase 3 Etapa 2                        │
+└─────────────────────────────────────────────────────────┘
+                    ↓ (solo si elige legal)
+┌─────────────────────────────────────────────────────────┐
+│ 4. FASE 3 ETAPA 2: Decisión ZER vs Lote                 │
+│    - Calcula U_zer y U_lote (utilidades)                │
+│    - Calcula P_zer y P_lote (probabilidades)            │
+│    - Elige tipología (muestreo multinomial)             │
+│    - Intenta parquear en tipología elegida               │
+│    - Si hay cupo → PARQUEA                              │
+│    - Si no hay cupo → COLA                              │
+└─────────────────────────────────────────────────────────┘
+                    ↓ (solo si no hay cupo)
+┌─────────────────────────────────────────────────────────┐
+│ 5. Desde cola (admit_from_queue)                         │
+│    - Intenta parquear en tipología decidida              │
+│    - Si hay cupo → PARQUEA                              │
+│    - Si no hay cupo:                                     │
+│      • Re-evaluar Fase 2 (¿debo migrar?)                │
+│      • Re-evaluar Fase 3 (¿cambió mi decisión?)         │
+│      • Si cambia decisión: Actualizar tipología         │
+│      • Si no cambia: Esperar en cola                     │
+└─────────────────────────────────────────────────────────┘
+</pre>
+
+    <p><strong>Características:</strong></p>
+    <ul>
+        <li><span class="checkmark">✅</span> Ejecuta Fase 2 al llegar</li>
+        <li><span class="checkmark">✅</span> Ejecuta Fase 3 Etapa 1 si permanece</li>
+        <li><span class="checkmark">✅</span> Ejecuta Fase 3 Etapa 2 si elige legal</li>
+        <li><span class="checkmark">✅</span> Decisión basada en modelo teórico (no aleatoria)</li>
+        <li><span class="checkmark">✅</span> Re-evaluación desde cola si cambia contexto</li>
+    </ul>
+
+    <hr>
+
+    <h2>🔍 Diferencias Clave: Alto Nivel</h2>
+
+    <h3>1. Momento de Decisión</h3>
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Actual</th>
+                <th>Nuevo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Decisión de clase</strong></td>
+                <td>Al crear el agente (aleatoria)</td>
+                <td>Después de Fase 2 (Fase 3)</td>
+            </tr>
+            <tr>
+                <td><strong>Decisión de migración</strong></td>
+                <td>Solo desde cola (si tiene perfil)</td>
+                <td>Al llegar (Fase 2)</td>
+            </tr>
+            <tr>
+                <td><strong>Re-evaluación</strong></td>
+                <td>No estructurada</td>
+                <td>Desde cola si cambia contexto</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2. Orden de Decisiones</h3>
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Actual</th>
+                <th>Nuevo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Orden</strong></td>
+                <td>
+                    <ol>
+                        <li>Asignar clase aleatoriamente</li>
+                        <li>Intentar parquear</li>
+                        <li>Si no hay cupo, considerar migración</li>
+                    </ol>
+                </td>
+                <td>
+                    <ol>
+                        <li>Decidir migrar/permanecer (Fase 2)</li>
+                        <li>Si permanece, decidir ilegal/legal (Fase 3 Etapa 1)</li>
+                        <li>Si elige legal, decidir ZER/Lote (Fase 3 Etapa 2)</li>
+                        <li>Intentar parquear en tipología decidida</li>
+                        <li>Si no hay cupo, re-evaluar decisiones</li>
+                    </ol>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3. Información Utilizada</h3>
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Actual</th>
+                <th>Nuevo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Fase 2</strong></td>
+                <td>Capacidad, Distancia</td>
+                <td>Ocupación, Tarifa, Distancia a vecinos, Parámetros del modelo</td>
+            </tr>
+            <tr>
+                <td><strong>Fase 3</strong></td>
+                <td>N/A</td>
+                <td>Probabilidad de control, Valor de multa, Mejor costo legal, Duración esperada, Tarifa y Ocupación por tipología, Parámetros del modelo</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4. Estados del Agente</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Estado</th>
+                <th>Actual</th>
+                <th>Nuevo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Llegada</strong></td>
+                <td><code>"searching"</code></td>
+                <td><code>"searching"</code> / <code>"evaluating_migration"</code></td>
+            </tr>
+            <tr>
+                <td><strong>Tránsito</strong></td>
+                <td><code>"moving"</code> (solo desde cola)</td>
+                <td><code>"migrating"</code></td>
+            </tr>
+            <tr>
+                <td><strong>Decisión</strong></td>
+                <td>N/A</td>
+                <td><code>"evaluating_illegal"</code>, <code>"evaluating_legal_type"</code></td>
+            </tr>
+            <tr>
+                <td><strong>Espera</strong></td>
+                <td><code>"waiting"</code></td>
+                <td><code>"waiting"</code> (esperando cupo)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>🔍 Diferencias Clave: Bajo Nivel</h2>
+
+    <h3>En <code>process_arrivals_for_tick</code></h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Código Actual (Conceptual)</th>
+                <th>Código Nuevo (Conceptual)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Asignación</strong></td>
+                <td><code>pcls = sample_parking_class(z)</code> (<span class="xmark">❌</span> <strong>ALEATORIO</strong>)</td>
+                <td><code>dest_zone, migrated = phase2_migration(...)</code></td>
+            </tr>
+            <tr>
+                <td><strong>Clase</strong></td>
+                <td>Asigna <code>pcls</code> y usa <code>park()</code></td>
+                <td>Decide <code>parking_class</code> con Fase 3 y usa <code>park()</code></td>
+            </tr>
+            <tr>
+                <td><strong>Migración</strong></td>
+                <td>Solo reubica si <code>random() &lt; RELOCATE_PROB</code></td>
+                <td>Ejecuta Fase 2 (Migración) antes de intentar <code>park()</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>En <code>admit_from_queue</code></h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Aspecto</th>
+                <th>Código Actual (Conceptual)</th>
+                <th>Código Nuevo (Conceptual)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Admisión</strong></td>
+                <td>Intenta <code>park()</code> en la clase ya asignada.</td>
+                <td>Intenta <code>park()</code> en la clase decidida en Fase 3.</td>
+            </tr>
+            <tr>
+                <td><strong>Re-evaluación</strong></td>
+                <td>Solo Reclass/Relocate como <em>fallback</em> si no hay cupo.</td>
+                <td><strong>Re-ejecuta Fase 2</strong> (para migrar) y <strong>Fase 3</strong> (para cambiar tipología) si el contexto cambió.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>📊 Flujo Completo: Comparación Lado a Lado</h2>
+
+    <h3>Escenario: Agente llega y no hay cupo disponible</h3>
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Paradigma Actual</th>
+                <th>Paradigma Nuevo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Llegada</strong></td>
+                <td>1. Clase aleatoria "ZER".</td>
+                <td>1. <strong>Fase 2:</strong> Decide permanecer (UES óptima).</td>
+            </tr>
+            <tr>
+                <td><strong>Decisión</strong></td>
+                <td>2. Intenta parquear en "ZER" → No hay cupo.</td>
+                <td>2. <strong>Fase 3:</strong> Decide "ZER" (mejor utilidad legal).</td>
+            </tr>
+            <tr>
+                <td><strong>Espera</strong></td>
+                <td>3. Entra a cola con clase "ZER".</td>
+                <td>3. Intenta parquear en "ZER" → No hay cupo.</td>
+            </tr>
+            <tr>
+                <td><strong>Cola</strong></td>
+                <td>4. Desde cola: Intenta parquear en "ZER".</td>
+                <td>4. Entra a cola con clase "ZER".</td>
+            </tr>
+            <tr>
+                <td><strong>Escape</strong></td>
+                <td>5. Si sigue sin cupo: Considera reclass o relocate.</td>
+                <td>5. Si sigue sin cupo: <strong>Re-evalúa Fase 2 y Fase 3</strong> (por ejemplo, si la ocupación subió mucho, decide migrar).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <h2>✅ Conclusión</h2>
+
+    <p><strong>Sí, <code>process_arrivals_for_tick</code> y <code>admit_from_queue</code> son las funciones principales a modificar.</strong></p>
+
+    <p><strong>Las colas son implícitas:</strong> El modelo teórico no las menciona explícitamente, pero son necesarias cuando no hay cupo disponible.</p>
+
+    <p><strong>El cambio de paradigma es fundamental:</strong> Pasamos de asignación aleatoria a un modelo jerárquico de decisión que respeta el orden Fase 2 → Fase 3 Etapa 1 → Fase 3 Etapa 2.</p>
+
+    <p><strong>La implementación debe:</strong></p>
+    <ol>
+        <li>Ejecutar Fase 2 al llegar</li>
+        <li>Ejecutar Fase 3 si permanece</li>
+        <li>Intentar parquear en tipología decidida</li>
+        <li>Manejar colas cuando no hay cupo</li>
+        <li>Re-evaluar decisiones desde cola si cambia contexto</li>
+    </ol>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+origin_id,destination_id,entry_cost,network_cost,exit_cost,total_cost
+9991,9010,0,500.0,0,500.0
+9010,9991,0,500.0,0,500.0
+9991,9011,0,500.0,0,500.0
+9011,9991,0,500.0,0,500.0

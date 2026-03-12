@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Implementación: Cambios Realizados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #27ae60;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .section {
+            background-color: #f9f9f9;
+            border-left: 4px solid #27ae60;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid #0dcaf0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .implemented {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .pending {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .enhancement {
+            background-color: #e7f3ff;
+            border-left: 4px solid #3498db;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+        
+        .code-block code {
+            display: block;
+            margin: 0;
+            padding: 0;
+            font-family: inherit;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .code-inline {
+            background-color: #e8e8e8;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #27ae60;
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .status-implemented {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .status-pending {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .status-enhanced {
+            background-color: #3498db;
+            color: white;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .toc {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .toc ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin: 0.5rem 0;
+        }
+
+        .toc a {
+            color: #27ae60;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .summary-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Reporte de Implementación: Cambios Realizados</h1>
+            <p class="subtitle">Estado Actual vs Guía de Implementación Original</p>
+        </header>
+
+        <div class="summary-box">
+            <h3>Resumen Ejecutivo</h3>
+            <p>Este documento detalla todos los cambios implementados en el proyecto TCONSIM respecto a la guía de implementación original (<code>guia_implementacion_cambios_cascada.html</code>). Incluye funcionalidades adicionales no documentadas en la guía original y mejoras realizadas durante la implementación.</p>
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Carga de Datos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Inyección en Zonas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Asignación Clusters</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0%</div>
+                    <div class="stat-label">Fase 2/3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toc">
+            <h3>Tabla de Contenidos</h3>
+            <ul>
+                <li><a href="#cambios-config">1. Cambios en config.py</a></li>
+                <li><a href="#cambios-main">2. Cambios en main.py</a></li>
+                <li><a href="#data-loaders">3. Módulo inout/data_loaders.py (NUEVO)</a></li>
+                <li><a href="#cambios-build-zones">4. Cambios en build_zones</a></li>
+                <li><a href="#cambios-preload">5. Cambios en preload_demand_all_zones</a></li>
+                <li><a href="#cambios-schedule">6. Cambios en _build_vtype_schedule_from_preloaded</a></li>
+                <li><a href="#cambios-process-arrivals">7. Cambios en process_arrivals_for_tick</a></li>
+                <li><a href="#mejoras-adicionales">8. Mejoras y Funcionalidades Adicionales</a></li>
+                <li><a href="#pendientes">9. Pendientes</a></li>
+                <li><a href="#diferencias-guia">10. Diferencias con la Guía Original</a></li>
+            </ul>
+        </div>
+
+        <section id="cambios-config">
+            <h2>1. Cambios en config.py <span class="status-badge status-implemented">IMPLEMENTADO</span></h2>
+
+            <div class="implemented">
+                <h3>✅ Campos Agregados a Config</h3>
+                <p>Todos los campos sugeridos en la guía han sido implementados:</p>
+                <ul>
+                    <li><code>USE_REAL_CAPACITIES</code>, <code>REAL_CAPACITIES_PATH</code>, <code>REAL_UNREGULATED_PATH</code></li>
+                    <li><code>USE_REAL_TARIFFS</code>, <code>REAL_TARIFFS_TIPOLOGIAS_PATH</code>, <code>REAL_TARIFFS_HEXAGONOS_PATH</code></li>
+                    <li><code>USE_REAL_ENFORCEMENT</code>, <code>REAL_ENFORCEMENT_PATH</code></li>
+                    <li><code>USE_REAL_PARKING_TIMES</code>, <code>REAL_PARKING_TIMES_PATH</code></li>
+                    <li><code>USE_REAL_DEMAND_WITH_CLUSTERS</code>, <code>REAL_DEMAND_CLUSTERS_PATH</code></li>
+                    <li>Estructuras de datos: <code>tarifas_by_tipologia</code>, <code>tarifas_agregadas</code>, <code>controles_multa</code>, <code>tiempos_parqueo</code>, <code>demanda_by_zone_tick_cluster</code>, <code>unregulated_equivalents</code></li>
+                </ul>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Campo Adicional No Documentado en la Guía</h3>
+                <p><strong>Campo agregado:</strong> <code>tarifas_globales_agregadas</code></p>
+                <p><strong>Propósito:</strong> Almacena tarifas agregadas globales calculadas como promedio ponderado (o aritmético) de todas las zonas. Se usa como fallback cuando una zona no tiene tarifa agregada específica.</p>
+                <p><strong>Estructura:</strong> <code>dict[str, dict[str, float]]</code> → <code>{tipo_vehiculo: {franja: tarifa}}</code></p>
+            </div>
+
+            <div class="implemented">
+                <h3>✅ Campos Agregados a Zone</h3>
+                <p>Todos los campos sugeridos en la guía han sido implementados:</p>
+                <ul>
+                    <li><code>tarifas_by_tipologia</code></li>
+                    <li><code>tarifa_agregada</code></li>
+                    <li><code>controles_multa</code></li>
+                    <li><code>tiempos_parqueo</code></li>
+                </ul>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Campo Adicional en Agent</h3>
+                <p><strong>Campo agregado:</strong> <code>exit_reason</code></p>
+                <p><strong>Propósito:</strong> Almacena la razón por la cual un agente sale del sistema (ej: "no_valid_neighbors_with_capacity").</p>
+            </div>
+        </section>
+
+        <section id="cambios-main">
+            <h2>2. Cambios en main.py <span class="status-badge status-implemented">IMPLEMENTADO</span></h2>
+
+            <div class="implemented">
+                <h3>✅ Funciones de Carga de Datos</h3>
+                <p><strong>Implementación:</strong> Las funciones de carga se implementaron en el módulo <code>inout/data_loaders.py</code> (ver sección 3), no directamente en <code>main.py</code> como sugería la guía.</p>
+                <p><strong>Funciones implementadas:</strong></p>
+                <ul>
+                    <li><code>load_capacity_data(cfg)</code></li>
+                    <li><code>load_tariff_data(cfg)</code></li>
+                    <li><code>load_enforcement_data(cfg)</code></li>
+                    <li><code>load_parking_times_data(cfg)</code></li>
+                    <li><code>load_demand_with_clusters_data(cfg)</code></li>
+                </ul>
+            </div>
+
+            <div class="implemented">
+                <h3>✅ Orden de Carga</h3>
+                <p>Se implementó el orden sugerido en la guía:</p>
+                <ol>
+                    <li>Carga de capacidades</li>
+                    <li>Carga de tarifas (después de capacidades para calcular tarifas globales)</li>
+                    <li>Carga de controles</li>
+                    <li>Carga de tiempos</li>
+                    <li>Carga de demanda</li>
+                </ol>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Mejora: Exclusión Mutua de Sistemas</h3>
+                <p><strong>Implementado:</strong> Sistema de exclusión mutua entre datos reales y sistema tradicional.</p>
+                <p><strong>Lógica:</strong> Si <code>USE_REAL_CAPACITIES</code> está activo, se desactivan automáticamente <code>USE_ZER_FROM_CSV</code> y <code>USE_OFFSTREET_FROM_CSV</code>, y no se ejecutan las funciones <code>apply_offstreet_from_csv</code>, <code>apply_zer_from_csv</code>, y <code>apply_equivalent_vehicle_rule</code>.</p>
+                <p><strong>Razón:</strong> Evitar mezclar datos de diferentes fuentes que podrían causar inconsistencias.</p>
+            </div>
+
+            <div class="implemented">
+                <h3>✅ Modificaciones en run_simulation</h3>
+                <p>Se implementó la lógica sugerida para usar demanda con clusters cuando está disponible:</p>
+                <ul>
+                    <li>Verifica <code>cfg.USE_REAL_DEMAND_WITH_CLUSTERS</code> y <code>cfg.demanda_by_zone_tick_cluster</code></li>
+                    <li>Agrega clusters para obtener demanda total por tipo</li>
+                    <li>Pasa estructura agregada y estructura con clusters a <code>preload_demand_all_zones</code></li>
+                    <li>Mantiene compatibilidad con sistema tradicional</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="data-loaders">
+            <h2>3. Módulo inout/data_loaders.py <span class="status-badge status-enhanced">NUEVO</span></h2>
+
+            <div class="enhancement">
+                <h3>🔵 Módulo Nuevo No Documentado en la Guía</h3>
+                <p><strong>Razón de creación:</strong> La guía sugería implementar las funciones de carga directamente en <code>main.py</code>, pero se decidió crear un módulo separado para mejor organización del código.</p>
+            </div>
+
+            <div class="implemented">
+                <h3>✅ Funciones Implementadas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Función</th>
+                            <th>Archivo CSV</th>
+                            <th>Estructura de Salida</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>normalize_vehicle_type</code></td>
+                            <td>-</td>
+                            <td>Función de utilidad</td>
+                            <td>✅ Implementado</td>
+                        </tr>
+                        <tr>
+                            <td><code>load_capacity_data</code></td>
+                            <td>oferta_zer_lote.csv, oferta_via_nr.csv</td>
+                            <td>cfg.capacity_by_class_type, cfg.unregulated_equivalents</td>
+                            <td>✅ Implementado</td>
+                        </tr>
+                        <tr>
+                            <td><code>load_tariff_data</code></td>
+                            <td>oferta_tarifas_hexagonos_tipologias.csv, oferta_tarifas_hexagonos.csv</td>
+                            <td>cfg.tarifas_by_tipologia, cfg.tarifas_agregadas, cfg.tarifas_globales_agregadas</td>
+                            <td>✅ Implementado</td>
+                        </tr>
+                        <tr>
+                            <td><code>_calculate_global_aggregated_tariffs</code></td>
+                            <td>-</td>
+                            <td>cfg.tarifas_globales_agregadas</td>
+                            <td>✅ Implementado (nuevo)</td>
+                        </tr>
+                        <tr>
+                            <td><code>load_enforcement_data</code></td>
+                            <td>palanca_controles.csv</td>
+                            <td>cfg.controles_multa</td>
+                            <td>✅ Implementado</td>
+                        </tr>
+                        <tr>
+                            <td><code>load_parking_times_data</code></td>
+                            <td>tiempos_parqueo.csv</td>
+                            <td>cfg.tiempos_parqueo</td>
+                            <td>✅ Implementado</td>
+                        </tr>
+                        <tr>
+                            <td><code>load_demand_with_clusters_data</code></td>
+                            <td>demanda_llegadas_con_perfil_conductual.csv</td>
+                            <td>cfg.demanda_by_zone_tick_cluster</td>
+                            <td>✅ Implementado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Función Adicional: Cálculo de Tarifas Globales</h3>
+                <p><strong>Función:</strong> <code>_calculate_global_aggregated_tariffs(cfg)</code></p>
+                <p><strong>Propósito:</strong> Calcula tarifas agregadas globales como fallback para zonas sin tarifa específica.</p>
+                <p><strong>Lógica:</strong></p>
+                <ul>
+                    <li>Si las parejas (id_hexagono, tipologia_parqueadero) son consistentes entre archivos de tarifas y capacidades: usa promedio ponderado por capacidades</li>
+                    <li>Si hay inconsistencias: usa promedio aritmético simple</li>
+                </ul>
+                <p><strong>Resultado:</strong> Almacena en <code>cfg.tarifas_globales_agregadas</code></p>
+            </div>
+
+            <div class="info">
+                <h3>💡 Mejoras en la Implementación</h3>
+                <ul>
+                    <li><strong>Manejo de tipos categóricos:</strong> Se convierte a string antes de mapear para evitar errores con pandas Categorical</li>
+                    <li><strong>Filtrado de demanda:</strong> Se filtran filas con <code>cantidad = 0</code> para optimizar memoria</li>
+                    <li><strong>Manejo de errores:</strong> Todas las funciones tienen try-except con mensajes informativos</li>
+                    <li><strong>Validación de archivos:</strong> Se verifica existencia de archivos antes de leer</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="cambios-build-zones">
+            <h2>4. Cambios en build_zones <span class="status-badge status-implemented">IMPLEMENTADO</span></h2>
+
+            <div class="implemented">
+                <h3>✅ Inyección de Datos en Zone</h3>
+                <p>Se implementó la inyección de datos reales en cada <code>Zone</code> durante su construcción:</p>
+                <ul>
+                    <li>Tarifas por tipología</li>
+                    <li>Tarifa agregada (con fallback a tarifas globales)</li>
+                    <li>Controles de multa</li>
+                    <li>Tiempos de parqueo</li>
+                </ul>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Mejora: Construcción Selectiva de Zonas</h3>
+                <p><strong>Implementado:</strong> Lógica para construir solo zonas que aparecen en archivos de datos reales cuando <code>USE_REAL_*</code> está activo.</p>
+                <p><strong>Comportamiento:</strong></p>
+                <ul>
+                    <li><strong>Modo datos reales:</strong> Construye zonas basándose en intersección de todas las fuentes de datos reales (capacidades, tarifas, controles, tiempos, demanda, equivalentes)</li>
+                    <li><strong>Modo tradicional:</strong> Construye todas las zonas de la matriz OD (comportamiento original)</li>
+                </ul>
+                <p><strong>Razón:</strong> Evitar crear zonas sin datos reales que no serían útiles en la simulación.</p>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Mejora: Fallback de Tarifas Globales</h3>
+                <p><strong>Implementado:</strong> Si una zona no tiene tarifa agregada específica, se usa <code>cfg.tarifas_globales_agregadas</code> como fallback.</p>
+                <p><strong>Lógica:</strong></p>
+                <pre class="code-block"><code>if cfg.tarifas_agregadas and zid in cfg.tarifas_agregadas:
+    z.tarifa_agregada = cfg.tarifas_agregadas[zid]
+elif cfg.tarifas_globales_agregadas:
+    # Fallback: usar tarifas globales agregadas
+    z.tarifa_agregada = {
+        tipo_veh: dict(franjas)
+        for tipo_veh, franjas in cfg.tarifas_globales_agregadas.items()
+    }</code></pre>
+            </div>
+        </section>
+
+        <section id="cambios-preload">
+            <h2>5. Cambios en preload_demand_all_zones <span class="status-badge status-implemented">IMPLEMENTADO</span></h2>
+
+            <div class="implemented">
+                <h3>✅ Adaptación para Demanda con Clusters</h3>
+                <p>Se implementó la preservación de información de clusters:</p>
+                <ul>
+                    <li>Nuevo parámetro opcional: <code>demanda_clusters</code></li>
+                    <li>Si se proporciona, se guarda en <code>cfg.demanda_by_zone_tick_cluster</code></li>
+                    <li>Se crea versión agregada para compatibilidad con código existente</li>
+                    <li>Se almacena también en <code>cfg.demand_by_zone_tick</code> para compatibilidad</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="cambios-schedule">
+            <h2>6. Cambios en _build_vtype_schedule_from_preloaded <span class="status-badge status-implemented">IMPLEMENTADO</span></h2>
+
+            <div class="implemented">
+                <h3>✅ Adaptación para Demanda con Clusters</h3>
+                <p>Se implementó el uso de demanda con clusters cuando está disponible:</p>
+                <ul>
+                    <li>Prioriza <code>cfg.demanda_by_zone_tick_cluster</code> sobre demanda tradicional</li>
+                    <li>Agrega clusters para obtener total por tipo de vehículo</li>
+                    <li>Preserva información de clusters en <code>cfg.demand_cluster_info</code></li>
+                </ul>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Mejora Crítica: Estructura Sparse para Demanda</h3>
+                <p><strong>Implementado:</strong> Estructura de datos sparse que solo almacena zonas y ticks con demanda real (no ceros innecesarios).</p>
+                <p><strong>Estructura anterior (densa):</strong></p>
+                <pre class="code-block"><code>Dict[int, List[Dict[str, int]]]
+# {zona_id: [dict_por_cada_tick, ...]}
+# Incluía todos los ticks, incluso con ceros</code></pre>
+                <p><strong>Estructura nueva (sparse):</strong></p>
+                <pre class="code-block"><code>Dict[int, Dict[int, Dict[str, int]]]
+# {zona_id: {tick_min: {tipo_veh: cantidad}}}
+# Solo almacena ticks con demanda > 0</code></pre>
+                <p><strong>Beneficios:</strong></p>
+                <ul>
+                    <li>Reducción significativa de memoria (solo almacena datos reales)</li>
+                    <li>No hay asignaciones sintéticas (no promedios, no ceros)</li>
+                    <li>Acceso más eficiente (no itera sobre ceros)</li>
+                </ul>
+                <p><strong>Compatibilidad:</strong> El código detecta automáticamente si la estructura es densa (legacy) o sparse (nueva) y accede correctamente.</p>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Mejora: Sin Mapeo de Zonas Sintético</h3>
+                <p><strong>Cambio respecto a la guía:</strong> La guía sugería usar promedio cuando no hay mapeo directo. Se cambió para solo incluir zonas que están en el CSV (sin promedios sintéticos).</p>
+                <p><strong>Modo implementado:</strong> <code>"sparse_real_data_only"</code></p>
+                <p><strong>Comportamiento:</strong> Si una zona no está en el CSV de demanda, simplemente no se crea entrada en el schedule (se trata como demanda 0).</p>
+            </div>
+        </section>
+
+        <section id="cambios-process-arrivals">
+            <h2>7. Cambios en process_arrivals_for_tick <span class="status-badge status-implemented">IMPLEMENTADO</span></h2>
+
+            <div class="implemented">
+                <h3>✅ Soporte para Estructura Sparse</h3>
+                <p>Se implementó detección automática de estructura densa vs sparse:</p>
+                <ul>
+                    <li>Si es lista: accede con índice <code>tick_idx</code></li>
+                    <li>Si es diccionario: accede con minuto real <code>now</code></li>
+                </ul>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Funcionalidad Nueva: Migración Inmediata</h3>
+                <p><strong>Implementado:</strong> Lógica para migrar agentes inmediatamente cuando llegan a una zona sin capacidad.</p>
+                <p><strong>Comportamiento:</strong></p>
+                <ol>
+                    <li>Cuando un agente llega a una zona, se verifica si tiene capacidad para su tipo de vehículo</li>
+                    <li>Si no tiene capacidad:
+                        <ul>
+                            <li>Se buscan vecinos válidos (con capacidad > 0 para ese tipo de vehículo)</li>
+                            <li>Si hay vecinos válidos: se programa migración inmediata al más cercano</li>
+                            <li>Si no hay vecinos válidos: se marca agente para salir del sistema con <code>exit_reason="no_valid_neighbors_with_capacity"</code></li>
+                        </ul>
+                    </li>
+                </ol>
+                <p><strong>Condición:</strong> Solo se ejecuta cuando <code>cfg.USE_REAL_CAPACITIES</code> está activo.</p>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Funciones Nuevas en policies/relocation.py</h3>
+                <p><strong>Funciones agregadas:</strong></p>
+                <ul>
+                    <li><code>check_zone_has_capacity_for_vehicle_type(zone, vehicle_type)</code>: Verifica si una zona tiene capacidad > 0 para un tipo de vehículo</li>
+                    <li><code>get_valid_neighbors_with_capacity(cfg, origin_zid, vehicle_type, zones)</code>: Obtiene vecinos válidos (con capacidad) para un tipo de vehículo</li>
+                </ul>
+            </div>
+
+            <div class="implemented">
+                <h3>✅ Asignación Estricta de Clusters</h3>
+                <p><strong>Implementado:</strong> Sistema de asignación de clusters desde demanda real con contadores estrictos.</p>
+                <p><strong>Características:</strong></p>
+                <ul>
+                    <li>Asignación proporcional basada en cantidades del CSV</li>
+                    <li>Contadores por zona/tick/tipo de vehículo que garantizan no exceder demanda</li>
+                    <li>Verificación al final de simulación comparando asignado vs esperado</li>
+                    <li>Fallback a asignación tradicional si no hay clusters disponibles</li>
+                </ul>
+                <p><strong>Función:</strong> <code>assign_agent_cluster_from_demand(agent, zone_id, tick_minutes, cfg)</code></p>
+            </div>
+        </section>
+
+        <section id="mejoras-adicionales">
+            <h2>8. Mejoras y Funcionalidades Adicionales <span class="status-badge status-enhanced">MEJORAS</span></h2>
+
+            <div class="enhancement">
+                <h3>🔵 Mejora: Manejo de Estructura Sparse en Múltiples Puntos</h3>
+                <p>Se implementó soporte para estructura sparse en:</p>
+                <ul>
+                    <li><code>process_arrivals_for_tick</code>: Acceso a <code>demand_vtype_schedule</code></li>
+                    <li><code>simulate</code> (snapshot de demanda): Acceso a <code>demand_vtype_schedule</code></li>
+                    <li><code>build_arrival_schedule_from_vtype</code>: Conversión de sparse a densa para <code>arrivals_schedule</code></li>
+                    <li><code>_build_vtype_schedule_from_preloaded</code>: Construcción de estructura sparse</li>
+                </ul>
+            </div>
+
+            <div class="enhancement">
+                <h3>🔵 Mejora: Acceso Seguro a Datos</h3>
+                <p>Se implementó acceso defensivo en todos los puntos críticos:</p>
+                <ul>
+                    <li>Verificación de existencia de zona antes de acceder a <code>arrivals_schedule</code></li>
+                    <li>Uso de <code>.get()</code> con valores por defecto</li>
+                    <li>Detección de tipo de estructura antes de acceder</li>
+                    <li>Manejo de casos donde no hay datos (retorna 0 o diccionario vacío)</li>
+                </ul>
+            </div>
+
+            <div class="info">
+                <h3>💡 Optimizaciones de Memoria</h3>
+                <ul>
+                    <li>Filtrado de filas con <code>cantidad = 0</code> en carga de demanda</li>
+                    <li>Estructura sparse que no almacena ceros</li>
+                    <li>Uso de tipos de datos optimizados (int16, int32, float32) en lectura de CSVs</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="pendientes">
+            <h2>9. Cambios Pendientes y Sugerencias de Implementación <span class="status-badge status-pending">PENDIENTE</span></h2>
+
+            <div class="info">
+                <h3>💡 Estado Actual</h3>
+                <p><strong>Completado:</strong></p>
+                <ul>
+                    <li>✅ Carga e inyección de todos los datos reales</li>
+                    <li>✅ Asignación estricta de clusters desde demanda real</li>
+                    <li>✅ Migración inmediata cuando no hay capacidad</li>
+                    <li>✅ Estructura sparse optimizada</li>
+                    <li>✅ Sistema de validación y debug</li>
+                </ul>
+                <p><strong>Pendiente:</strong> Integración de lógica de decisiones (Fase 2 y Fase 3) en el flujo principal de llegadas.</p>
+            </div>
+
+            <div class="section">
+                <h3>9.1 Integración de Fase 2: Migración/Permanencia</h3>
+                
+                <h4>📋 Objetivo</h4>
+                <p>Ejecutar la decisión de migrar o permanecer <strong>antes</strong> de intentar parquear, cuando el agente llega a su zona destino.</p>
+                
+                <h4>📍 Ubicación del Cambio</h4>
+                <p><strong>Archivo:</strong> <code>core/engine.py</code><br>
+                <strong>Función:</strong> <code>process_arrivals_for_tick</code><br>
+                <strong>Línea aproximada:</strong> Después de crear el agente y asignar cluster, antes de verificar capacidad</p>
+                
+                <h4>🔧 Implementación Sugerida</h4>
+                <div class="code-block"><code># En process_arrivals_for_tick, después de crear agente y asignar cluster:
+
+# 1. Verificar si el agente tiene perfil (cluster asignado)
+if agent.profile_label and cfg.USE_REAL_DEMAND_WITH_CLUSTERS:
+    # 2. Obtener vecinos candidatos
+    neighbor_ids = nearest_candidates(cfg, zref.id)
+    neighbor_zones = [zones[nz] for nz in neighbor_ids if nz in zones]
+    
+    # 3. Ejecutar Fase 2
+    from policies.agent_decision import phase2_migration
+    from inout.demand_preload import PARAMS
+    
+    dest_zone, migrated = phase2_migration(
+        agent=agent,
+        neighbors=neighbor_zones,
+        params_model=PARAMS,
+        cfg=cfg,
+        rng=random
+    )
+    
+    # 4. Si migra, programar migración y continuar
+    if migrated and isinstance(dest_zone, Zone):
+        from policies.relocation import travel_delay_between, ceil_to_tick
+        delay = travel_delay_between(zref.id, dest_zone.id, cfg)
+        arrival_tick = ceil_to_tick(now, delay, cfg.TICK_MIN)
+        
+        scheduled_relocs.setdefault(arrival_tick, []).append(
+            (aid, zref.id, dest_zone.id)
+        )
+        agents[aid].state = "migrating"
+        log_agent_event(now, aid, zref.id, "migrating", "PHASE2_MIGRATE", 
+                       veh, None, origin_zone=zref.id, new_zone=dest_zone.id)
+        continue  # No ejecutar Fase 3, ya migró
+    
+    # 5. Si permanece, continuar con Fase 3 (ver siguiente sección)
+else:
+    # Sin perfil o modo tradicional: usar lógica actual
+    pass</code></div>
+                
+                <h4>⚠️ Consideraciones Importantes</h4>
+                <ul>
+                    <li><strong>Compatibilidad:</strong> Solo ejecutar si <code>USE_REAL_DEMAND_WITH_CLUSTERS</code> está activo y el agente tiene <code>profile_label</code></li>
+                    <li><strong>Orden de ejecución:</strong> Fase 2 debe ejecutarse ANTES de la verificación de capacidad (migración inmediata)</li>
+                    <li><strong>Vecinos válidos:</strong> Considerar usar <code>get_valid_neighbors_with_capacity</code> si se quiere filtrar por capacidad</li>
+                    <li><strong>Parámetros:</strong> Verificar que <code>PARAMS</code> esté cargado correctamente desde <code>parametros_modelo.json</code></li>
+                </ul>
+                
+                <h4>🧪 Pruebas Sugeridas</h4>
+                <ol>
+                    <li>Verificar que agentes con perfil ejecutan Fase 2 al llegar</li>
+                    <li>Verificar que agentes sin perfil usan lógica tradicional</li>
+                    <li>Contar migraciones programadas vs permanencias</li>
+                    <li>Validar que las migraciones de Fase 2 se ejecutan correctamente</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h3>9.2 Integración de Fase 3 Etapa 1: Decisión Ilegal vs Legal</h3>
+                
+                <h4>📋 Objetivo</h4>
+                <p>Ejecutar la decisión de parquear ilegalmente o legalmente cuando el agente <strong>permanece</strong> en la zona (no migra en Fase 2).</p>
+                
+                <h4>📍 Ubicación del Cambio</h4>
+                <p><strong>Archivo:</strong> <code>core/engine.py</code><br>
+                <strong>Función:</strong> <code>process_arrivals_for_tick</code><br>
+                <strong>Línea aproximada:</strong> Después de Fase 2 (si permanece), antes de intentar parquear</p>
+                
+                <h4>🔧 Implementación Sugerida</h4>
+                <div class="code-block"><code># En process_arrivals_for_tick, después de Fase 2 (si permanece):
+
+# 1. Verificar si hay capacidad ilegal (Unregulated)
+has_illegal_capacity = (
+    zref.id in cfg.unregulated_equivalents 
+    if cfg.USE_REAL_CAPACITIES else False
+)
+
+if has_illegal_capacity and agent.profile_label:
+    # 2. Calcular ahorro y riesgo
+    from policies.agent_decision import (
+        calcular_ahorro_y_riesgo, 
+        prob_illegal_agent
+    )
+    
+    # Obtener mejor opción legal (costo)
+    best_legal_cost = _get_best_legal_cost(zref, agent.vehicle_type, cfg)
+    
+    # Calcular ahorro (diferencia entre legal e ilegal)
+    savings = best_legal_cost - 0.0  # Ilegal típicamente cuesta 0
+    
+    # Calcular riesgo (probabilidad de control * valor de multa)
+    risk = _calculate_risk(zref, agent.vehicle_type, cfg)
+    
+    # 3. Calcular probabilidad de elegir ilegal
+    prob_ilegal = prob_illegal_agent(
+        agent=agent,
+        savings=savings,
+        risk=risk,
+        params_model=PARAMS
+    )
+    
+    # 4. Decidir ilegal/legal
+    choose_illegal = random.random() < prob_ilegal
+    
+    if choose_illegal:
+        # Asignar clase ilegal
+        agent.parking_class = "Unregulated"
+        # Continuar a intentar parquear (lógica existente)
+    else:
+        # Continuar a Fase 3 Etapa 2 (ver siguiente sección)
+        pass
+else:
+    # No hay capacidad ilegal: forzar legal
+    # Continuar directamente a Fase 3 Etapa 2
+    pass</code></div>
+                
+                <h4>🔨 Funciones Auxiliares Necesarias</h4>
+                <div class="code-block"><code>def _get_best_legal_cost(zone: Zone, vehicle_type: str, cfg: Config) -> float:
+    """
+    Obtiene el costo de la mejor opción legal (ZER o OffStreet).
+    Usa tarifas reales si están disponibles.
+    """
+    best_cost = float('inf')
+    
+    # Obtener franja horaria actual
+    current_franja = _get_current_franja(cfg, now)
+    
+    # Revisar ZER
+    if "ZER" in zone.capacity_by_class_type:
+        if zone.tarifas_by_tipologia:
+            tarifa_zer = zone.tarifas_by_tipologia.get("ZER", {}).get(
+                vehicle_type, {}
+            ).get(current_franja, None)
+            if tarifa_zer is not None:
+                best_cost = min(best_cost, tarifa_zer)
+        elif zone.tarifa_agregada:
+            tarifa_agregada = zone.tarifa_agregada.get(
+                vehicle_type, {}
+            ).get(current_franja, None)
+            if tarifa_agregada is not None:
+                best_cost = min(best_cost, tarifa_agregada)
+    
+    # Revisar OffStreet (similar)
+    # ...
+    
+    return best_cost if best_cost != float('inf') else 0.0
+
+def _calculate_risk(zone: Zone, vehicle_type: str, cfg: Config) -> float:
+    """
+    Calcula el riesgo de parquear ilegalmente.
+    Riesgo = probabilidad_control * valor_multa
+    """
+    if not zone.controles_multa:
+        return 0.0
+    
+    # Obtener probabilidad de control y valor de multa
+    prob_control = zone.controles_multa.get(
+        vehicle_type, {}
+    ).get("probabilidad", 0.0)
+    
+    valor_multa = zone.controles_multa.get(
+        vehicle_type, {}
+    ).get("valor_multa", 0.0)
+    
+    return prob_control * valor_multa
+
+def _get_current_franja(cfg: Config, now: int) -> str:
+    """
+    Convierte el minuto actual a franja horaria.
+    Ejemplo: 595 minutos = "09:55" → franja "09:00-09:15"
+    """
+    # Implementar lógica de conversión
+    # Retornar formato de franja como aparece en tarifas
+    pass</code></div>
+                
+                <h4>⚠️ Consideraciones Importantes</h4>
+                <ul>
+                    <li><strong>Datos necesarios:</strong> Requiere tarifas reales y controles de multa cargados</li>
+                    <li><strong>Franjas horarias:</strong> Necesita mapeo de minutos a franjas horarias del CSV de tarifas</li>
+                    <li><strong>Parámetros:</strong> Verificar que <code>PARAMS</code> contenga <code>theta_0</code>, <code>theta_1</code>, <code>theta_2</code> para <code>V_illegal</code></li>
+                    <li><strong>Fallback:</strong> Si no hay datos reales, usar valores por defecto o forzar legal</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>9.3 Integración de Fase 3 Etapa 2: Decisión ZER vs Lote</h3>
+                
+                <h4>📋 Objetivo</h4>
+                <p>Ejecutar la decisión de elegir ZER o Lote (OffStreet) cuando el agente elige parquear <strong>legalmente</strong>.</p>
+                
+                <h4>📍 Ubicación del Cambio</h4>
+                <p><strong>Archivo:</strong> <code>core/engine.py</code><br>
+                <strong>Función:</strong> <code>process_arrivals_for_tick</code><br>
+                <strong>Línea aproximada:</strong> Después de Fase 3 Etapa 1 (si elige legal), antes de intentar parquear</p>
+                
+                <h4>🔧 Implementación Sugerida</h4>
+                <div class="code-block"><code># En process_arrivals_for_tick, después de Fase 3 Etapa 1 (si elige legal):
+
+# 1. Construir menú de opciones legales disponibles
+legal_options = []
+
+# Opción ZER
+if "ZER" in zref.capacity_by_class_type:
+    zer_cap = zref.capacity_by_class_type["ZER"].get(agent.vehicle_type, 0)
+    if zer_cap > 0:
+        # Obtener tarifa
+        tarifa_zer = _get_tarifa(zref, "ZER", agent.vehicle_type, cfg, now)
+        # Calcular ocupación
+        ocupacion_zer = _get_ocupacion(zref, "ZER", agent.vehicle_type)
+        
+        legal_options.append(LegalOption(
+            tipologia="ZER",
+            tarifa=tarifa_zer,
+            ocupacion=ocupacion_zer,
+            capacidad=zer_cap
+        ))
+
+# Opción OffStreet (similar)
+if "OffStreet" in zref.capacity_by_class_type:
+    # ... similar a ZER ...
+
+# 2. Si hay opciones legales, ejecutar Fase 3 Etapa 2
+if legal_options and agent.profile_label:
+    from policies.agent_decision import phase3_stage2_choose_legal_typology
+    
+    tipologia_elegida = phase3_stage2_choose_legal_typology(
+        agent=agent,
+        legal_options=legal_options,
+        params_model=PARAMS,
+        rng=random
+    )
+    
+    # Asignar clase elegida
+    agent.parking_class = tipologia_elegida
+else:
+    # Sin opciones legales o sin perfil: usar lógica tradicional
+    agent.parking_class = sample_parking_class(zref)</code></div>
+                
+                <h4>🔨 Funciones Auxiliares Necesarias</h4>
+                <div class="code-block"><code>def _get_tarifa(zone: Zone, tipologia: str, vehicle_type: str, 
+                 cfg: Config, now: int) -> float:
+    """
+    Obtiene la tarifa para una tipología y tipo de vehículo.
+    Prioriza tarifas por tipología, luego agregadas, luego globales.
+    """
+    current_franja = _get_current_franja(cfg, now)
+    
+    # 1. Intentar tarifas por tipología
+    if zone.tarifas_by_tipologia:
+        tarifa = zone.tarifas_by_tipologia.get(tipologia, {}).get(
+            vehicle_type, {}
+        ).get(current_franja, None)
+        if tarifa is not None:
+            return tarifa
+    
+    # 2. Intentar tarifa agregada
+    if zone.tarifa_agregada:
+        tarifa = zone.tarifa_agregada.get(vehicle_type, {}).get(
+            current_franja, None
+        )
+        if tarifa is not None:
+            return tarifa
+    
+    # 3. Fallback: tarifas globales
+    if cfg.tarifas_globales_agregadas:
+        tarifa = cfg.tarifas_globales_agregadas.get(vehicle_type, {}).get(
+            current_franja, None
+        )
+        if tarifa is not None:
+            return tarifa
+    
+    # 4. Último fallback: valor por defecto
+    return 0.0
+
+def _get_ocupacion(zone: Zone, tipologia: str, vehicle_type: str) -> float:
+    """
+    Calcula la ocupación actual de una tipología.
+    Ocupación = ocupados / capacidad
+    """
+    capacidad = zone.capacity_by_class_type.get(tipologia, {}).get(
+        vehicle_type, 0
+    )
+    if capacidad == 0:
+        return 1.0  # Completamente ocupado (sin capacidad)
+    
+    ocupados = zone.occupied_by_class_type.get(tipologia, {}).get(
+        vehicle_type, 0
+    )
+    
+    return ocupados / capacidad</code></div>
+                
+                <h4>⚠️ Consideraciones Importantes</h4>
+                <ul>
+                    <li><strong>Clase LegalOption:</strong> Verificar que existe en <code>policies/agent_decision.py</code> o crearla</li>
+                    <li><strong>Parámetros:</strong> Verificar que <code>PARAMS</code> contenga <code>tau_t</code>, <code>beta_tar</code>, <code>beta_occ</code></li>
+                    <li><strong>Ocupación dinámica:</strong> La ocupación cambia durante la simulación, debe calcularse en tiempo real</li>
+                    <li><strong>Manejo de sin opciones:</strong> Si no hay opciones legales disponibles, considerar migración o salida</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>9.4 Uso de Datos Reales en Cálculos de Utilidad</h3>
+                
+                <h4>📋 Objetivo</h4>
+                <p>Asegurar que todas las funciones de cálculo de utilidad usen datos reales cuando estén disponibles.</p>
+                
+                <h4>📍 Archivos a Modificar</h4>
+                <ul>
+                    <li><code>policies/agent_decision.py</code>: Funciones <code>V_illegal</code>, <code>legal_util</code>, <code>attraction_weight</code></li>
+                    <li><code>core/engine.py</code>: Funciones auxiliares que calculan costos y riesgos</li>
+                </ul>
+                
+                <h4>🔧 Cambios Sugeridos</h4>
+                <ol>
+                    <li><strong>En <code>V_illegal</code>:</strong> Usar <code>zone.controles_multa</code> para calcular riesgo real</li>
+                    <li><strong>En <code>legal_util</code>:</strong> Usar <code>zone.tarifas_by_tipologia</code> o <code>zone.tarifa_agregada</code> para tarifas reales</li>
+                    <li><strong>En <code>attraction_weight</code>:</strong> Considerar tarifas reales si están disponibles (opcional)</li>
+                    <li><strong>En cálculos de ocupación:</strong> Usar <code>zone.occupied_by_class_type</code> en tiempo real</li>
+                </ol>
+                
+                <h4>⚠️ Consideraciones</h4>
+                <ul>
+                    <li>Mantener fallbacks para cuando no hay datos reales</li>
+                    <li>Validar que los datos estén en el formato esperado antes de usar</li>
+                    <li>Considerar conversión de unidades si es necesario (ej: tarifas por hora vs por minuto)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>9.5 Re-evaluación de Decisiones desde Cola</h3>
+                
+                <h4>📋 Objetivo</h4>
+                <p>Re-ejecutar Fase 2 y Fase 3 cuando un agente está en cola y el contexto cambia (ocupación, tarifas, etc.).</p>
+                
+                <h4>📍 Ubicación del Cambio</h4>
+                <p><strong>Archivo:</strong> <code>policies/admission.py</code><br>
+                <strong>Función:</strong> <code>admit_from_queue</code><br>
+                <strong>Nota:</strong> Ya existe lógica parcial con <code>USE_DECISION_TREE_V2</code>, pero necesita integración completa</p>
+                
+                <h4>🔧 Implementación Sugerida</h4>
+                <div class="code-block"><code># En admit_from_queue, cuando un agente no puede parquear:
+
+# 1. Verificar si debe re-evaluar (cada N ticks o si cambió contexto)
+should_reevaluate = (
+    agent.waiting_time > REEVALUATE_INTERVAL or
+    _context_changed(agent, zone, cfg)
+)
+
+if should_reevaluate and agent.profile_label:
+    # 2. Re-ejecutar Fase 2
+    neighbor_zones = [zones[nz] for nz in nearest_candidates(cfg, zone.id) 
+                      if nz in zones]
+    
+    dest_zone, migrated = phase2_migration(
+        agent=agent,
+        neighbors=neighbor_zones,
+        params_model=PARAMS,
+        cfg=cfg,
+        rng=random
+    )
+    
+    if migrated:
+        # Programar migración
+        # ...
+        continue
+    
+    # 3. Re-ejecutar Fase 3 Etapa 1 (si no migró)
+    # Similar a implementación en process_arrivals_for_tick
+    
+    # 4. Re-ejecutar Fase 3 Etapa 2 (si elige legal)
+    # Similar a implementación en process_arrivals_for_tick
+    
+    # 5. Si cambió decisión de tipología, mover a cola correcta
+    if agent.parking_class != previous_class:
+        # Remover de cola anterior
+        # Agregar a nueva cola
+        pass</code></div>
+                
+                <h4>⚠️ Consideraciones Importantes</h4>
+                <ul>
+                    <li><strong>Frecuencia de re-evaluación:</strong> No re-evaluar cada tick (muy costoso), usar intervalo o cambio de contexto</li>
+                    <li><strong>Cambio de cola:</strong> Si cambia decisión, mover agente a la cola correcta <code>queues_by_group[(nueva_clase, tipo_veh)]</code></li>
+                    <li><strong>Límites:</strong> Evitar bucles infinitos de re-evaluación</li>
+                    <li><strong>Performance:</strong> Re-evaluación puede ser costosa, optimizar o limitar frecuencia</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                <h3>⚠️ Orden Recomendado de Implementación</h3>
+                <ol>
+                    <li><strong>Paso 1:</strong> Integrar Fase 3 Etapa 2 (más simple, no depende de Etapa 1)</li>
+                    <li><strong>Paso 2:</strong> Integrar Fase 3 Etapa 1 (depende de Etapa 2 para opciones legales)</li>
+                    <li><strong>Paso 3:</strong> Integrar Fase 2 (depende de que Fase 3 funcione correctamente)</li>
+                    <li><strong>Paso 4:</strong> Mejorar uso de datos reales en cálculos</li>
+                    <li><strong>Paso 5:</strong> Implementar re-evaluación desde cola</li>
+                </ol>
+                <p><strong>Nota:</strong> Este orden es inverso al flujo de ejecución, pero facilita el testing incremental.</p>
+            </div>
+
+            <div class="info">
+                <h3>💡 Estrategia de Testing</h3>
+                <p>Para cada paso de implementación:</p>
+                <ol>
+                    <li><strong>Implementar con flag:</strong> Agregar <code>USE_PHASE2</code>, <code>USE_PHASE3</code> para activar/desactivar</li>
+                    <li><strong>Testing incremental:</strong> Probar cada fase por separado antes de integrar</li>
+                    <li><strong>Validación de decisiones:</strong> Agregar métricas para rastrear distribuciones de decisiones</li>
+                    <li><strong>Comparación con baseline:</strong> Comparar resultados con modo tradicional para detectar regresiones</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="diferencias-guia">
+            <h2>10. Diferencias con la Guía Original</h2>
+
+            <div class="section">
+                <h3>10.1 Cambios en Arquitectura</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Guía Original</th>
+                            <th>Implementación Real</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ubicación de funciones de carga</strong></td>
+                            <td>Directamente en <code>main.py</code></td>
+                            <td>Módulo separado <code>inout/data_loaders.py</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Estructura de schedule</strong></td>
+                            <td>Densa: <code>Dict[int, List[Dict]]</code></td>
+                            <td>Sparse: <code>Dict[int, Dict[int, Dict]]</code> (solo datos reales)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mapeo de zonas sin datos</strong></td>
+                            <td>Usar promedio de todas las zonas</td>
+                            <td>Solo incluir zonas con datos reales (sin promedios)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Construcción de zonas</strong></td>
+                            <td>Todas las zonas de matriz OD</td>
+                            <td>Solo zonas con datos reales cuando <code>USE_REAL_*</code> activo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h3>10.2 Funcionalidades Adicionales No Documentadas</h3>
+                <ul>
+                    <li><strong>Tarifas globales agregadas:</strong> Sistema de fallback para zonas sin tarifa específica</li>
+                    <li><strong>Migración inmediata:</strong> Lógica para migrar agentes cuando llegan a zona sin capacidad</li>
+                    <li><strong>Exclusión mutua:</strong> Sistema para evitar mezclar datos reales y tradicionales</li>
+                    <li><strong>Estructura sparse:</strong> Optimización de memoria para demanda</li>
+                    <li><strong>Validación de capacidades:</strong> Funciones para verificar y filtrar vecinos por capacidad</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h3>10.3 Mejoras en Robustez</h3>
+                <ul>
+                    <li><strong>Manejo de tipos categóricos:</strong> Conversión a string antes de mapear</li>
+                    <li><strong>Acceso defensivo:</strong> Verificación de existencia antes de acceder a datos</li>
+                    <li><strong>Detección de estructura:</strong> Soporte automático para estructuras densa y sparse</li>
+                    <li><strong>Manejo de errores:</strong> Try-except en todas las funciones de carga</li>
+                    <li><strong>Filtrado de datos:</strong> Eliminación de filas con cantidad = 0</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="resumen-final">
+            <h2>11. Resumen Final</h2>
+
+            <div class="success">
+                <h3>✅ Logros Principales (Resumen Ejecutivo)</h3>
+                <ol>
+                    <li><strong>Infraestructura de datos:</strong> Carga completa de 5 tipos de datos reales (capacidades, tarifas, controles, tiempos, demanda con clusters) en estructuras optimizadas</li>
+                    <li><strong>Inyección en zonas:</strong> Todos los datos se inyectan correctamente en objetos <code>Zone</code> durante <code>build_zones</code></li>
+                    <li><strong>Asignación estricta de clusters:</strong> Implementada con contadores que garantizan coincidencia exacta entre asignaciones y demanda del CSV</li>
+                    <li><strong>Migración inmediata:</strong> Lógica para migrar agentes cuando llegan a zonas sin capacidad</li>
+                    <li><strong>Estructura sparse:</strong> Optimización de memoria que solo almacena datos reales (sin ceros)</li>
+                    <li><strong>Compatibilidad:</strong> El simulador funciona correctamente con o sin datos reales (modo tradicional preservado)</li>
+                    <li><strong>Validación y debug:</strong> Sistema completo de pruebas y verificación con reportes al final de simulación</li>
+                </ol>
+            </div>
+
+            <div class="warning">
+                <h3>⚠️ Próximos Pasos (Resumen)</h3>
+                <p>Para completar la integración según la guía original, falta implementar:</p>
+                <ol>
+                    <li>✅ <strong>Asignación de clusters:</strong> COMPLETADO - Asignación estricta desde demanda real</li>
+                    <li>⏳ <strong>Integración de Fase 2:</strong> Ejecutar migración/permanencia antes de intentar parquear</li>
+                    <li>⏳ <strong>Integración de Fase 3 Etapa 1:</strong> Decisión ilegal/legal cuando agente permanece</li>
+                    <li>⏳ <strong>Integración de Fase 3 Etapa 2:</strong> Decisión ZER/Lote cuando elige legal</li>
+                    <li>⏳ <strong>Uso de datos reales:</strong> Integrar tarifas, controles, tiempos en cálculos de utilidad</li>
+                    <li>⏳ <strong>Re-evaluación desde cola:</strong> Re-ejecutar Fase 2/3 cuando cambia contexto</li>
+                </ol>
+                <p><strong>Ver sección 9 para sugerencias detalladas de implementación.</strong></p>
+            </div>
+
+            <div class="info">
+                <h3>💡 Estado del Proyecto</h3>
+                <p><strong>Fase actual:</strong> Infraestructura de datos y asignación de clusters completada ✅</p>
+                <p><strong>Próxima fase:</strong> Integración de lógica de decisiones (Fase 2 y Fase 3) en flujo de llegadas</p>
+                <p><strong>Base sólida:</strong> Todos los datos están disponibles, clusters asignados correctamente, y el simulador funciona normalmente</p>
+                <p><strong>Listo para:</strong> Implementar Fase 2 y Fase 3 usando los datos reales ya cargados y los clusters ya asignados</p>
+            </div>
+        </section>
+
+        <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #ddd; text-align: center; color: #666;">
+            <p>Reporte generado para el proyecto TCONSIM - Simulador de Estacionamiento</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Versión: Reporte de Implementación - Estado Actual</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Fecha: 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
+

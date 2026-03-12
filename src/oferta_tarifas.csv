@@ -1,0 +1,4417 @@
+id_hexagono;id_oferente;tipologia_parqueadero;tipo_vehiculo;franja;tarifa_hr
+hex_000;0;Lote gratuito;Auto;11:00;$ -   
+hex_000;0;Lote gratuito;Auto;11:05;$ -   
+hex_000;0;Lote gratuito;Auto;11:10;$ -   
+hex_000;0;Lote gratuito;Auto;11:15;$ -   
+hex_000;0;Lote gratuito;Auto;11:20;$ -   
+hex_000;0;Lote gratuito;Auto;11:25;$ -   
+hex_000;0;Lote gratuito;Auto;11:30;$ -   
+hex_000;0;Lote gratuito;Auto;11:35;$ -   
+hex_000;0;Lote gratuito;Auto;11:40;$ -   
+hex_000;0;Lote gratuito;Auto;11:45;$ -   
+hex_000;0;Lote gratuito;Auto;11:50;$ -   
+hex_000;0;Lote gratuito;Auto;11:55;$ -   
+hex_000;0;Lote gratuito;Auto;12:00;$ -   
+hex_000;0;Lote gratuito;Auto;12:05;$ -   
+hex_000;0;Lote gratuito;Auto;12:10;$ -   
+hex_000;0;Lote gratuito;Auto;12:15;$ -   
+hex_000;0;Lote gratuito;Auto;12:20;$ -   
+hex_000;0;Lote gratuito;Auto;12:25;$ -   
+hex_000;0;Lote gratuito;Auto;12:30;$ -   
+hex_000;0;Lote gratuito;Auto;12:35;$ -   
+hex_000;0;Lote gratuito;Auto;12:40;$ -   
+hex_000;0;Lote gratuito;Auto;12:45;$ -   
+hex_000;0;Lote gratuito;Auto;12:50;$ -   
+hex_000;0;Lote gratuito;Auto;12:55;$ -   
+hex_000;0;Lote gratuito;Moto;11:00;$ -   
+hex_000;0;Lote gratuito;Moto;11:05;$ -   
+hex_000;0;Lote gratuito;Moto;11:10;$ -   
+hex_000;0;Lote gratuito;Moto;11:15;$ -   
+hex_000;0;Lote gratuito;Moto;11:20;$ -   
+hex_000;0;Lote gratuito;Moto;11:25;$ -   
+hex_000;0;Lote gratuito;Moto;11:30;$ -   
+hex_000;0;Lote gratuito;Moto;11:35;$ -   
+hex_000;0;Lote gratuito;Moto;11:40;$ -   
+hex_000;0;Lote gratuito;Moto;11:45;$ -   
+hex_000;0;Lote gratuito;Moto;11:50;$ -   
+hex_000;0;Lote gratuito;Moto;11:55;$ -   
+hex_000;0;Lote gratuito;Moto;12:00;$ -   
+hex_000;0;Lote gratuito;Moto;12:05;$ -   
+hex_000;0;Lote gratuito;Moto;12:10;$ -   
+hex_000;0;Lote gratuito;Moto;12:15;$ -   
+hex_000;0;Lote gratuito;Moto;12:20;$ -   
+hex_000;0;Lote gratuito;Moto;12:25;$ -   
+hex_000;0;Lote gratuito;Moto;12:30;$ -   
+hex_000;0;Lote gratuito;Moto;12:35;$ -   
+hex_000;0;Lote gratuito;Moto;12:40;$ -   
+hex_000;0;Lote gratuito;Moto;12:45;$ -   
+hex_000;0;Lote gratuito;Moto;12:50;$ -   
+hex_000;0;Lote gratuito;Moto;12:55;$ -   
+hex_000;1;Lote gratuito;Auto;11:00;$ -   
+hex_000;1;Lote gratuito;Auto;11:05;$ -   
+hex_000;1;Lote gratuito;Auto;11:10;$ -   
+hex_000;1;Lote gratuito;Auto;11:15;$ -   
+hex_000;1;Lote gratuito;Auto;11:20;$ -   
+hex_000;1;Lote gratuito;Auto;11:25;$ -   
+hex_000;1;Lote gratuito;Auto;11:30;$ -   
+hex_000;1;Lote gratuito;Auto;11:35;$ -   
+hex_000;1;Lote gratuito;Auto;11:40;$ -   
+hex_000;1;Lote gratuito;Auto;11:45;$ -   
+hex_000;1;Lote gratuito;Auto;11:50;$ -   
+hex_000;1;Lote gratuito;Auto;11:55;$ -   
+hex_000;1;Lote gratuito;Auto;12:00;$ -   
+hex_000;1;Lote gratuito;Auto;12:05;$ -   
+hex_000;1;Lote gratuito;Auto;12:10;$ -   
+hex_000;1;Lote gratuito;Auto;12:15;$ -   
+hex_000;1;Lote gratuito;Auto;12:20;$ -   
+hex_000;1;Lote gratuito;Auto;12:25;$ -   
+hex_000;1;Lote gratuito;Auto;12:30;$ -   
+hex_000;1;Lote gratuito;Auto;12:35;$ -   
+hex_000;1;Lote gratuito;Auto;12:40;$ -   
+hex_000;1;Lote gratuito;Auto;12:45;$ -   
+hex_000;1;Lote gratuito;Auto;12:50;$ -   
+hex_000;1;Lote gratuito;Auto;12:55;$ -   
+hex_000;1;Lote gratuito;Moto;11:00;$ -   
+hex_000;1;Lote gratuito;Moto;11:05;$ -   
+hex_000;1;Lote gratuito;Moto;11:10;$ -   
+hex_000;1;Lote gratuito;Moto;11:15;$ -   
+hex_000;1;Lote gratuito;Moto;11:20;$ -   
+hex_000;1;Lote gratuito;Moto;11:25;$ -   
+hex_000;1;Lote gratuito;Moto;11:30;$ -   
+hex_000;1;Lote gratuito;Moto;11:35;$ -   
+hex_000;1;Lote gratuito;Moto;11:40;$ -   
+hex_000;1;Lote gratuito;Moto;11:45;$ -   
+hex_000;1;Lote gratuito;Moto;11:50;$ -   
+hex_000;1;Lote gratuito;Moto;11:55;$ -   
+hex_000;1;Lote gratuito;Moto;12:00;$ -   
+hex_000;1;Lote gratuito;Moto;12:05;$ -   
+hex_000;1;Lote gratuito;Moto;12:10;$ -   
+hex_000;1;Lote gratuito;Moto;12:15;$ -   
+hex_000;1;Lote gratuito;Moto;12:20;$ -   
+hex_000;1;Lote gratuito;Moto;12:25;$ -   
+hex_000;1;Lote gratuito;Moto;12:30;$ -   
+hex_000;1;Lote gratuito;Moto;12:35;$ -   
+hex_000;1;Lote gratuito;Moto;12:40;$ -   
+hex_000;1;Lote gratuito;Moto;12:45;$ -   
+hex_000;1;Lote gratuito;Moto;12:50;$ -   
+hex_000;1;Lote gratuito;Moto;12:55;$ -   
+hex_000;2;Lote gratuito;Auto;11:00;$ -   
+hex_000;2;Lote gratuito;Auto;11:05;$ -   
+hex_000;2;Lote gratuito;Auto;11:10;$ -   
+hex_000;2;Lote gratuito;Auto;11:15;$ -   
+hex_000;2;Lote gratuito;Auto;11:20;$ -   
+hex_000;2;Lote gratuito;Auto;11:25;$ -   
+hex_000;2;Lote gratuito;Auto;11:30;$ -   
+hex_000;2;Lote gratuito;Auto;11:35;$ -   
+hex_000;2;Lote gratuito;Auto;11:40;$ -   
+hex_000;2;Lote gratuito;Auto;11:45;$ -   
+hex_000;2;Lote gratuito;Auto;11:50;$ -   
+hex_000;2;Lote gratuito;Auto;11:55;$ -   
+hex_000;2;Lote gratuito;Auto;12:00;$ -   
+hex_000;2;Lote gratuito;Auto;12:05;$ -   
+hex_000;2;Lote gratuito;Auto;12:10;$ -   
+hex_000;2;Lote gratuito;Auto;12:15;$ -   
+hex_000;2;Lote gratuito;Auto;12:20;$ -   
+hex_000;2;Lote gratuito;Auto;12:25;$ -   
+hex_000;2;Lote gratuito;Auto;12:30;$ -   
+hex_000;2;Lote gratuito;Auto;12:35;$ -   
+hex_000;2;Lote gratuito;Auto;12:40;$ -   
+hex_000;2;Lote gratuito;Auto;12:45;$ -   
+hex_000;2;Lote gratuito;Auto;12:50;$ -   
+hex_000;2;Lote gratuito;Auto;12:55;$ -   
+hex_000;2;Lote gratuito;Moto;11:00;$ -   
+hex_000;2;Lote gratuito;Moto;11:05;$ -   
+hex_000;2;Lote gratuito;Moto;11:10;$ -   
+hex_000;2;Lote gratuito;Moto;11:15;$ -   
+hex_000;2;Lote gratuito;Moto;11:20;$ -   
+hex_000;2;Lote gratuito;Moto;11:25;$ -   
+hex_000;2;Lote gratuito;Moto;11:30;$ -   
+hex_000;2;Lote gratuito;Moto;11:35;$ -   
+hex_000;2;Lote gratuito;Moto;11:40;$ -   
+hex_000;2;Lote gratuito;Moto;11:45;$ -   
+hex_000;2;Lote gratuito;Moto;11:50;$ -   
+hex_000;2;Lote gratuito;Moto;11:55;$ -   
+hex_000;2;Lote gratuito;Moto;12:00;$ -   
+hex_000;2;Lote gratuito;Moto;12:05;$ -   
+hex_000;2;Lote gratuito;Moto;12:10;$ -   
+hex_000;2;Lote gratuito;Moto;12:15;$ -   
+hex_000;2;Lote gratuito;Moto;12:20;$ -   
+hex_000;2;Lote gratuito;Moto;12:25;$ -   
+hex_000;2;Lote gratuito;Moto;12:30;$ -   
+hex_000;2;Lote gratuito;Moto;12:35;$ -   
+hex_000;2;Lote gratuito;Moto;12:40;$ -   
+hex_000;2;Lote gratuito;Moto;12:45;$ -   
+hex_000;2;Lote gratuito;Moto;12:50;$ -   
+hex_000;2;Lote gratuito;Moto;12:55;$ -   
+hex_000;3;Lote con cobro;Auto;11:00;4752
+hex_000;3;Lote con cobro;Auto;11:05;4752
+hex_000;3;Lote con cobro;Auto;11:10;4752
+hex_000;3;Lote con cobro;Auto;11:15;4752
+hex_000;3;Lote con cobro;Auto;11:20;4752
+hex_000;3;Lote con cobro;Auto;11:25;4752
+hex_000;3;Lote con cobro;Auto;11:30;4752
+hex_000;3;Lote con cobro;Auto;11:35;4752
+hex_000;3;Lote con cobro;Auto;11:40;4752
+hex_000;3;Lote con cobro;Auto;11:45;4752
+hex_000;3;Lote con cobro;Auto;11:50;4752
+hex_000;3;Lote con cobro;Auto;11:55;4752
+hex_000;3;Lote con cobro;Auto;12:00;4752
+hex_000;3;Lote con cobro;Auto;12:05;4752
+hex_000;3;Lote con cobro;Auto;12:10;4752
+hex_000;3;Lote con cobro;Auto;12:15;4752
+hex_000;3;Lote con cobro;Auto;12:20;4752
+hex_000;3;Lote con cobro;Auto;12:25;4752
+hex_000;3;Lote con cobro;Auto;12:30;4752
+hex_000;3;Lote con cobro;Auto;12:35;4752
+hex_000;3;Lote con cobro;Auto;12:40;4752
+hex_000;3;Lote con cobro;Auto;12:45;4752
+hex_000;3;Lote con cobro;Auto;12:50;4752
+hex_000;3;Lote con cobro;Auto;12:55;4752
+hex_000;3;Lote con cobro;Moto;11:00;2927
+hex_000;3;Lote con cobro;Moto;11:05;2927
+hex_000;3;Lote con cobro;Moto;11:10;2927
+hex_000;3;Lote con cobro;Moto;11:15;2927
+hex_000;3;Lote con cobro;Moto;11:20;2927
+hex_000;3;Lote con cobro;Moto;11:25;2927
+hex_000;3;Lote con cobro;Moto;11:30;2927
+hex_000;3;Lote con cobro;Moto;11:35;2927
+hex_000;3;Lote con cobro;Moto;11:40;2927
+hex_000;3;Lote con cobro;Moto;11:45;2927
+hex_000;3;Lote con cobro;Moto;11:50;2927
+hex_000;3;Lote con cobro;Moto;11:55;2927
+hex_000;3;Lote con cobro;Moto;12:00;2927
+hex_000;3;Lote con cobro;Moto;12:05;2927
+hex_000;3;Lote con cobro;Moto;12:10;2927
+hex_000;3;Lote con cobro;Moto;12:15;2927
+hex_000;3;Lote con cobro;Moto;12:20;2927
+hex_000;3;Lote con cobro;Moto;12:25;2927
+hex_000;3;Lote con cobro;Moto;12:30;2927
+hex_000;3;Lote con cobro;Moto;12:35;2927
+hex_000;3;Lote con cobro;Moto;12:40;2927
+hex_000;3;Lote con cobro;Moto;12:45;2927
+hex_000;3;Lote con cobro;Moto;12:50;2927
+hex_000;3;Lote con cobro;Moto;12:55;2927
+hex_001;0;Lote con cobro;Auto;11:00;4632
+hex_001;0;Lote con cobro;Auto;11:05;4632
+hex_001;0;Lote con cobro;Auto;11:10;4632
+hex_001;0;Lote con cobro;Auto;11:15;4632
+hex_001;0;Lote con cobro;Auto;11:20;4632
+hex_001;0;Lote con cobro;Auto;11:25;4632
+hex_001;0;Lote con cobro;Auto;11:30;4632
+hex_001;0;Lote con cobro;Auto;11:35;4632
+hex_001;0;Lote con cobro;Auto;11:40;4632
+hex_001;0;Lote con cobro;Auto;11:45;4632
+hex_001;0;Lote con cobro;Auto;11:50;4632
+hex_001;0;Lote con cobro;Auto;11:55;4632
+hex_001;0;Lote con cobro;Auto;12:00;4632
+hex_001;0;Lote con cobro;Auto;12:05;4632
+hex_001;0;Lote con cobro;Auto;12:10;4632
+hex_001;0;Lote con cobro;Auto;12:15;4632
+hex_001;0;Lote con cobro;Auto;12:20;4632
+hex_001;0;Lote con cobro;Auto;12:25;4632
+hex_001;0;Lote con cobro;Auto;12:30;4632
+hex_001;0;Lote con cobro;Auto;12:35;4632
+hex_001;0;Lote con cobro;Auto;12:40;4632
+hex_001;0;Lote con cobro;Auto;12:45;4632
+hex_001;0;Lote con cobro;Auto;12:50;4632
+hex_001;0;Lote con cobro;Auto;12:55;4632
+hex_001;0;Lote con cobro;Moto;11:00;2875
+hex_001;0;Lote con cobro;Moto;11:05;2875
+hex_001;0;Lote con cobro;Moto;11:10;2875
+hex_001;0;Lote con cobro;Moto;11:15;2875
+hex_001;0;Lote con cobro;Moto;11:20;2875
+hex_001;0;Lote con cobro;Moto;11:25;2875
+hex_001;0;Lote con cobro;Moto;11:30;2875
+hex_001;0;Lote con cobro;Moto;11:35;2875
+hex_001;0;Lote con cobro;Moto;11:40;2875
+hex_001;0;Lote con cobro;Moto;11:45;2875
+hex_001;0;Lote con cobro;Moto;11:50;2875
+hex_001;0;Lote con cobro;Moto;11:55;2875
+hex_001;0;Lote con cobro;Moto;12:00;2875
+hex_001;0;Lote con cobro;Moto;12:05;2875
+hex_001;0;Lote con cobro;Moto;12:10;2875
+hex_001;0;Lote con cobro;Moto;12:15;2875
+hex_001;0;Lote con cobro;Moto;12:20;2875
+hex_001;0;Lote con cobro;Moto;12:25;2875
+hex_001;0;Lote con cobro;Moto;12:30;2875
+hex_001;0;Lote con cobro;Moto;12:35;2875
+hex_001;0;Lote con cobro;Moto;12:40;2875
+hex_001;0;Lote con cobro;Moto;12:45;2875
+hex_001;0;Lote con cobro;Moto;12:50;2875
+hex_001;0;Lote con cobro;Moto;12:55;2875
+hex_001;1;Zer;Auto;11:00;3677
+hex_001;1;Zer;Auto;11:05;3677
+hex_001;1;Zer;Auto;11:10;3677
+hex_001;1;Zer;Auto;11:15;3677
+hex_001;1;Zer;Auto;11:20;3677
+hex_001;1;Zer;Auto;11:25;3677
+hex_001;1;Zer;Auto;11:30;3677
+hex_001;1;Zer;Auto;11:35;3677
+hex_001;1;Zer;Auto;11:40;3677
+hex_001;1;Zer;Auto;11:45;3677
+hex_001;1;Zer;Auto;11:50;3677
+hex_001;1;Zer;Auto;11:55;3677
+hex_001;1;Zer;Auto;12:00;3677
+hex_001;1;Zer;Auto;12:05;3677
+hex_001;1;Zer;Auto;12:10;3677
+hex_001;1;Zer;Auto;12:15;3677
+hex_001;1;Zer;Auto;12:20;3677
+hex_001;1;Zer;Auto;12:25;3677
+hex_001;1;Zer;Auto;12:30;3677
+hex_001;1;Zer;Auto;12:35;3677
+hex_001;1;Zer;Auto;12:40;3677
+hex_001;1;Zer;Auto;12:45;3677
+hex_001;1;Zer;Auto;12:50;3677
+hex_001;1;Zer;Auto;12:55;3677
+hex_001;1;Zer;Moto;11:00;2421
+hex_001;1;Zer;Moto;11:05;2421
+hex_001;1;Zer;Moto;11:10;2421
+hex_001;1;Zer;Moto;11:15;2421
+hex_001;1;Zer;Moto;11:20;2421
+hex_001;1;Zer;Moto;11:25;2421
+hex_001;1;Zer;Moto;11:30;2421
+hex_001;1;Zer;Moto;11:35;2421
+hex_001;1;Zer;Moto;11:40;2421
+hex_001;1;Zer;Moto;11:45;2421
+hex_001;1;Zer;Moto;11:50;2421
+hex_001;1;Zer;Moto;11:55;2421
+hex_001;1;Zer;Moto;12:00;2421
+hex_001;1;Zer;Moto;12:05;2421
+hex_001;1;Zer;Moto;12:10;2421
+hex_001;1;Zer;Moto;12:15;2421
+hex_001;1;Zer;Moto;12:20;2421
+hex_001;1;Zer;Moto;12:25;2421
+hex_001;1;Zer;Moto;12:30;2421
+hex_001;1;Zer;Moto;12:35;2421
+hex_001;1;Zer;Moto;12:40;2421
+hex_001;1;Zer;Moto;12:45;2421
+hex_001;1;Zer;Moto;12:50;2421
+hex_001;1;Zer;Moto;12:55;2421
+hex_002;0;Lote gratuito;Auto;11:00;$ -   
+hex_002;0;Lote gratuito;Auto;11:05;$ -   
+hex_002;0;Lote gratuito;Auto;11:10;$ -   
+hex_002;0;Lote gratuito;Auto;11:15;$ -   
+hex_002;0;Lote gratuito;Auto;11:20;$ -   
+hex_002;0;Lote gratuito;Auto;11:25;$ -   
+hex_002;0;Lote gratuito;Auto;11:30;$ -   
+hex_002;0;Lote gratuito;Auto;11:35;$ -   
+hex_002;0;Lote gratuito;Auto;11:40;$ -   
+hex_002;0;Lote gratuito;Auto;11:45;$ -   
+hex_002;0;Lote gratuito;Auto;11:50;$ -   
+hex_002;0;Lote gratuito;Auto;11:55;$ -   
+hex_002;0;Lote gratuito;Auto;12:00;$ -   
+hex_002;0;Lote gratuito;Auto;12:05;$ -   
+hex_002;0;Lote gratuito;Auto;12:10;$ -   
+hex_002;0;Lote gratuito;Auto;12:15;$ -   
+hex_002;0;Lote gratuito;Auto;12:20;$ -   
+hex_002;0;Lote gratuito;Auto;12:25;$ -   
+hex_002;0;Lote gratuito;Auto;12:30;$ -   
+hex_002;0;Lote gratuito;Auto;12:35;$ -   
+hex_002;0;Lote gratuito;Auto;12:40;$ -   
+hex_002;0;Lote gratuito;Auto;12:45;$ -   
+hex_002;0;Lote gratuito;Auto;12:50;$ -   
+hex_002;0;Lote gratuito;Auto;12:55;$ -   
+hex_002;0;Lote gratuito;Moto;11:00;$ -   
+hex_002;0;Lote gratuito;Moto;11:05;$ -   
+hex_002;0;Lote gratuito;Moto;11:10;$ -   
+hex_002;0;Lote gratuito;Moto;11:15;$ -   
+hex_002;0;Lote gratuito;Moto;11:20;$ -   
+hex_002;0;Lote gratuito;Moto;11:25;$ -   
+hex_002;0;Lote gratuito;Moto;11:30;$ -   
+hex_002;0;Lote gratuito;Moto;11:35;$ -   
+hex_002;0;Lote gratuito;Moto;11:40;$ -   
+hex_002;0;Lote gratuito;Moto;11:45;$ -   
+hex_002;0;Lote gratuito;Moto;11:50;$ -   
+hex_002;0;Lote gratuito;Moto;11:55;$ -   
+hex_002;0;Lote gratuito;Moto;12:00;$ -   
+hex_002;0;Lote gratuito;Moto;12:05;$ -   
+hex_002;0;Lote gratuito;Moto;12:10;$ -   
+hex_002;0;Lote gratuito;Moto;12:15;$ -   
+hex_002;0;Lote gratuito;Moto;12:20;$ -   
+hex_002;0;Lote gratuito;Moto;12:25;$ -   
+hex_002;0;Lote gratuito;Moto;12:30;$ -   
+hex_002;0;Lote gratuito;Moto;12:35;$ -   
+hex_002;0;Lote gratuito;Moto;12:40;$ -   
+hex_002;0;Lote gratuito;Moto;12:45;$ -   
+hex_002;0;Lote gratuito;Moto;12:50;$ -   
+hex_002;0;Lote gratuito;Moto;12:55;$ -   
+hex_002;1;Lote gratuito;Auto;11:00;$ -   
+hex_002;1;Lote gratuito;Auto;11:05;$ -   
+hex_002;1;Lote gratuito;Auto;11:10;$ -   
+hex_002;1;Lote gratuito;Auto;11:15;$ -   
+hex_002;1;Lote gratuito;Auto;11:20;$ -   
+hex_002;1;Lote gratuito;Auto;11:25;$ -   
+hex_002;1;Lote gratuito;Auto;11:30;$ -   
+hex_002;1;Lote gratuito;Auto;11:35;$ -   
+hex_002;1;Lote gratuito;Auto;11:40;$ -   
+hex_002;1;Lote gratuito;Auto;11:45;$ -   
+hex_002;1;Lote gratuito;Auto;11:50;$ -   
+hex_002;1;Lote gratuito;Auto;11:55;$ -   
+hex_002;1;Lote gratuito;Auto;12:00;$ -   
+hex_002;1;Lote gratuito;Auto;12:05;$ -   
+hex_002;1;Lote gratuito;Auto;12:10;$ -   
+hex_002;1;Lote gratuito;Auto;12:15;$ -   
+hex_002;1;Lote gratuito;Auto;12:20;$ -   
+hex_002;1;Lote gratuito;Auto;12:25;$ -   
+hex_002;1;Lote gratuito;Auto;12:30;$ -   
+hex_002;1;Lote gratuito;Auto;12:35;$ -   
+hex_002;1;Lote gratuito;Auto;12:40;$ -   
+hex_002;1;Lote gratuito;Auto;12:45;$ -   
+hex_002;1;Lote gratuito;Auto;12:50;$ -   
+hex_002;1;Lote gratuito;Auto;12:55;$ -   
+hex_002;1;Lote gratuito;Moto;11:00;$ -   
+hex_002;1;Lote gratuito;Moto;11:05;$ -   
+hex_002;1;Lote gratuito;Moto;11:10;$ -   
+hex_002;1;Lote gratuito;Moto;11:15;$ -   
+hex_002;1;Lote gratuito;Moto;11:20;$ -   
+hex_002;1;Lote gratuito;Moto;11:25;$ -   
+hex_002;1;Lote gratuito;Moto;11:30;$ -   
+hex_002;1;Lote gratuito;Moto;11:35;$ -   
+hex_002;1;Lote gratuito;Moto;11:40;$ -   
+hex_002;1;Lote gratuito;Moto;11:45;$ -   
+hex_002;1;Lote gratuito;Moto;11:50;$ -   
+hex_002;1;Lote gratuito;Moto;11:55;$ -   
+hex_002;1;Lote gratuito;Moto;12:00;$ -   
+hex_002;1;Lote gratuito;Moto;12:05;$ -   
+hex_002;1;Lote gratuito;Moto;12:10;$ -   
+hex_002;1;Lote gratuito;Moto;12:15;$ -   
+hex_002;1;Lote gratuito;Moto;12:20;$ -   
+hex_002;1;Lote gratuito;Moto;12:25;$ -   
+hex_002;1;Lote gratuito;Moto;12:30;$ -   
+hex_002;1;Lote gratuito;Moto;12:35;$ -   
+hex_002;1;Lote gratuito;Moto;12:40;$ -   
+hex_002;1;Lote gratuito;Moto;12:45;$ -   
+hex_002;1;Lote gratuito;Moto;12:50;$ -   
+hex_002;1;Lote gratuito;Moto;12:55;$ -   
+hex_002;2;Zer;Auto;11:00;4995
+hex_002;2;Zer;Auto;11:05;4995
+hex_002;2;Zer;Auto;11:10;4995
+hex_002;2;Zer;Auto;11:15;4995
+hex_002;2;Zer;Auto;11:20;4995
+hex_002;2;Zer;Auto;11:25;4995
+hex_002;2;Zer;Auto;11:30;4995
+hex_002;2;Zer;Auto;11:35;4995
+hex_002;2;Zer;Auto;11:40;4995
+hex_002;2;Zer;Auto;11:45;4995
+hex_002;2;Zer;Auto;11:50;4995
+hex_002;2;Zer;Auto;11:55;4995
+hex_002;2;Zer;Auto;12:00;4995
+hex_002;2;Zer;Auto;12:05;4995
+hex_002;2;Zer;Auto;12:10;4995
+hex_002;2;Zer;Auto;12:15;4995
+hex_002;2;Zer;Auto;12:20;4995
+hex_002;2;Zer;Auto;12:25;4995
+hex_002;2;Zer;Auto;12:30;4995
+hex_002;2;Zer;Auto;12:35;4995
+hex_002;2;Zer;Auto;12:40;4995
+hex_002;2;Zer;Auto;12:45;4995
+hex_002;2;Zer;Auto;12:50;4995
+hex_002;2;Zer;Auto;12:55;4995
+hex_002;2;Zer;Moto;11:00;2438
+hex_002;2;Zer;Moto;11:05;2438
+hex_002;2;Zer;Moto;11:10;2438
+hex_002;2;Zer;Moto;11:15;2438
+hex_002;2;Zer;Moto;11:20;2438
+hex_002;2;Zer;Moto;11:25;2438
+hex_002;2;Zer;Moto;11:30;2438
+hex_002;2;Zer;Moto;11:35;2438
+hex_002;2;Zer;Moto;11:40;2438
+hex_002;2;Zer;Moto;11:45;2438
+hex_002;2;Zer;Moto;11:50;2438
+hex_002;2;Zer;Moto;11:55;2438
+hex_002;2;Zer;Moto;12:00;2438
+hex_002;2;Zer;Moto;12:05;2438
+hex_002;2;Zer;Moto;12:10;2438
+hex_002;2;Zer;Moto;12:15;2438
+hex_002;2;Zer;Moto;12:20;2438
+hex_002;2;Zer;Moto;12:25;2438
+hex_002;2;Zer;Moto;12:30;2438
+hex_002;2;Zer;Moto;12:35;2438
+hex_002;2;Zer;Moto;12:40;2438
+hex_002;2;Zer;Moto;12:45;2438
+hex_002;2;Zer;Moto;12:50;2438
+hex_002;2;Zer;Moto;12:55;2438
+hex_002;3;Lote con cobro;Auto;11:00;4005
+hex_002;3;Lote con cobro;Auto;11:05;4005
+hex_002;3;Lote con cobro;Auto;11:10;4005
+hex_002;3;Lote con cobro;Auto;11:15;4005
+hex_002;3;Lote con cobro;Auto;11:20;4005
+hex_002;3;Lote con cobro;Auto;11:25;4005
+hex_002;3;Lote con cobro;Auto;11:30;4005
+hex_002;3;Lote con cobro;Auto;11:35;4005
+hex_002;3;Lote con cobro;Auto;11:40;4005
+hex_002;3;Lote con cobro;Auto;11:45;4005
+hex_002;3;Lote con cobro;Auto;11:50;4005
+hex_002;3;Lote con cobro;Auto;11:55;4005
+hex_002;3;Lote con cobro;Auto;12:00;4005
+hex_002;3;Lote con cobro;Auto;12:05;4005
+hex_002;3;Lote con cobro;Auto;12:10;4005
+hex_002;3;Lote con cobro;Auto;12:15;4005
+hex_002;3;Lote con cobro;Auto;12:20;4005
+hex_002;3;Lote con cobro;Auto;12:25;4005
+hex_002;3;Lote con cobro;Auto;12:30;4005
+hex_002;3;Lote con cobro;Auto;12:35;4005
+hex_002;3;Lote con cobro;Auto;12:40;4005
+hex_002;3;Lote con cobro;Auto;12:45;4005
+hex_002;3;Lote con cobro;Auto;12:50;4005
+hex_002;3;Lote con cobro;Auto;12:55;4005
+hex_002;3;Lote con cobro;Moto;11:00;2253
+hex_002;3;Lote con cobro;Moto;11:05;2253
+hex_002;3;Lote con cobro;Moto;11:10;2253
+hex_002;3;Lote con cobro;Moto;11:15;2253
+hex_002;3;Lote con cobro;Moto;11:20;2253
+hex_002;3;Lote con cobro;Moto;11:25;2253
+hex_002;3;Lote con cobro;Moto;11:30;2253
+hex_002;3;Lote con cobro;Moto;11:35;2253
+hex_002;3;Lote con cobro;Moto;11:40;2253
+hex_002;3;Lote con cobro;Moto;11:45;2253
+hex_002;3;Lote con cobro;Moto;11:50;2253
+hex_002;3;Lote con cobro;Moto;11:55;2253
+hex_002;3;Lote con cobro;Moto;12:00;2253
+hex_002;3;Lote con cobro;Moto;12:05;2253
+hex_002;3;Lote con cobro;Moto;12:10;2253
+hex_002;3;Lote con cobro;Moto;12:15;2253
+hex_002;3;Lote con cobro;Moto;12:20;2253
+hex_002;3;Lote con cobro;Moto;12:25;2253
+hex_002;3;Lote con cobro;Moto;12:30;2253
+hex_002;3;Lote con cobro;Moto;12:35;2253
+hex_002;3;Lote con cobro;Moto;12:40;2253
+hex_002;3;Lote con cobro;Moto;12:45;2253
+hex_002;3;Lote con cobro;Moto;12:50;2253
+hex_002;3;Lote con cobro;Moto;12:55;2253
+hex_002;4;Lote gratuito;Auto;11:00;$ -   
+hex_002;4;Lote gratuito;Auto;11:05;$ -   
+hex_002;4;Lote gratuito;Auto;11:10;$ -   
+hex_002;4;Lote gratuito;Auto;11:15;$ -   
+hex_002;4;Lote gratuito;Auto;11:20;$ -   
+hex_002;4;Lote gratuito;Auto;11:25;$ -   
+hex_002;4;Lote gratuito;Auto;11:30;$ -   
+hex_002;4;Lote gratuito;Auto;11:35;$ -   
+hex_002;4;Lote gratuito;Auto;11:40;$ -   
+hex_002;4;Lote gratuito;Auto;11:45;$ -   
+hex_002;4;Lote gratuito;Auto;11:50;$ -   
+hex_002;4;Lote gratuito;Auto;11:55;$ -   
+hex_002;4;Lote gratuito;Auto;12:00;$ -   
+hex_002;4;Lote gratuito;Auto;12:05;$ -   
+hex_002;4;Lote gratuito;Auto;12:10;$ -   
+hex_002;4;Lote gratuito;Auto;12:15;$ -   
+hex_002;4;Lote gratuito;Auto;12:20;$ -   
+hex_002;4;Lote gratuito;Auto;12:25;$ -   
+hex_002;4;Lote gratuito;Auto;12:30;$ -   
+hex_002;4;Lote gratuito;Auto;12:35;$ -   
+hex_002;4;Lote gratuito;Auto;12:40;$ -   
+hex_002;4;Lote gratuito;Auto;12:45;$ -   
+hex_002;4;Lote gratuito;Auto;12:50;$ -   
+hex_002;4;Lote gratuito;Auto;12:55;$ -   
+hex_002;4;Lote gratuito;Moto;11:00;$ -   
+hex_002;4;Lote gratuito;Moto;11:05;$ -   
+hex_002;4;Lote gratuito;Moto;11:10;$ -   
+hex_002;4;Lote gratuito;Moto;11:15;$ -   
+hex_002;4;Lote gratuito;Moto;11:20;$ -   
+hex_002;4;Lote gratuito;Moto;11:25;$ -   
+hex_002;4;Lote gratuito;Moto;11:30;$ -   
+hex_002;4;Lote gratuito;Moto;11:35;$ -   
+hex_002;4;Lote gratuito;Moto;11:40;$ -   
+hex_002;4;Lote gratuito;Moto;11:45;$ -   
+hex_002;4;Lote gratuito;Moto;11:50;$ -   
+hex_002;4;Lote gratuito;Moto;11:55;$ -   
+hex_002;4;Lote gratuito;Moto;12:00;$ -   
+hex_002;4;Lote gratuito;Moto;12:05;$ -   
+hex_002;4;Lote gratuito;Moto;12:10;$ -   
+hex_002;4;Lote gratuito;Moto;12:15;$ -   
+hex_002;4;Lote gratuito;Moto;12:20;$ -   
+hex_002;4;Lote gratuito;Moto;12:25;$ -   
+hex_002;4;Lote gratuito;Moto;12:30;$ -   
+hex_002;4;Lote gratuito;Moto;12:35;$ -   
+hex_002;4;Lote gratuito;Moto;12:40;$ -   
+hex_002;4;Lote gratuito;Moto;12:45;$ -   
+hex_002;4;Lote gratuito;Moto;12:50;$ -   
+hex_002;4;Lote gratuito;Moto;12:55;$ -   
+hex_003;0;Lote con cobro;Auto;11:00;3805
+hex_003;0;Lote con cobro;Auto;11:05;3805
+hex_003;0;Lote con cobro;Auto;11:10;3805
+hex_003;0;Lote con cobro;Auto;11:15;3805
+hex_003;0;Lote con cobro;Auto;11:20;3805
+hex_003;0;Lote con cobro;Auto;11:25;3805
+hex_003;0;Lote con cobro;Auto;11:30;3805
+hex_003;0;Lote con cobro;Auto;11:35;3805
+hex_003;0;Lote con cobro;Auto;11:40;3805
+hex_003;0;Lote con cobro;Auto;11:45;3805
+hex_003;0;Lote con cobro;Auto;11:50;3805
+hex_003;0;Lote con cobro;Auto;11:55;3805
+hex_003;0;Lote con cobro;Auto;12:00;3805
+hex_003;0;Lote con cobro;Auto;12:05;3805
+hex_003;0;Lote con cobro;Auto;12:10;3805
+hex_003;0;Lote con cobro;Auto;12:15;3805
+hex_003;0;Lote con cobro;Auto;12:20;3805
+hex_003;0;Lote con cobro;Auto;12:25;3805
+hex_003;0;Lote con cobro;Auto;12:30;3805
+hex_003;0;Lote con cobro;Auto;12:35;3805
+hex_003;0;Lote con cobro;Auto;12:40;3805
+hex_003;0;Lote con cobro;Auto;12:45;3805
+hex_003;0;Lote con cobro;Auto;12:50;3805
+hex_003;0;Lote con cobro;Auto;12:55;3805
+hex_003;0;Lote con cobro;Moto;11:00;2935
+hex_003;0;Lote con cobro;Moto;11:05;2935
+hex_003;0;Lote con cobro;Moto;11:10;2935
+hex_003;0;Lote con cobro;Moto;11:15;2935
+hex_003;0;Lote con cobro;Moto;11:20;2935
+hex_003;0;Lote con cobro;Moto;11:25;2935
+hex_003;0;Lote con cobro;Moto;11:30;2935
+hex_003;0;Lote con cobro;Moto;11:35;2935
+hex_003;0;Lote con cobro;Moto;11:40;2935
+hex_003;0;Lote con cobro;Moto;11:45;2935
+hex_003;0;Lote con cobro;Moto;11:50;2935
+hex_003;0;Lote con cobro;Moto;11:55;2935
+hex_003;0;Lote con cobro;Moto;12:00;2935
+hex_003;0;Lote con cobro;Moto;12:05;2935
+hex_003;0;Lote con cobro;Moto;12:10;2935
+hex_003;0;Lote con cobro;Moto;12:15;2935
+hex_003;0;Lote con cobro;Moto;12:20;2935
+hex_003;0;Lote con cobro;Moto;12:25;2935
+hex_003;0;Lote con cobro;Moto;12:30;2935
+hex_003;0;Lote con cobro;Moto;12:35;2935
+hex_003;0;Lote con cobro;Moto;12:40;2935
+hex_003;0;Lote con cobro;Moto;12:45;2935
+hex_003;0;Lote con cobro;Moto;12:50;2935
+hex_003;0;Lote con cobro;Moto;12:55;2935
+hex_003;1;Lote con cobro;Auto;11:00;3510
+hex_003;1;Lote con cobro;Auto;11:05;3510
+hex_003;1;Lote con cobro;Auto;11:10;3510
+hex_003;1;Lote con cobro;Auto;11:15;3510
+hex_003;1;Lote con cobro;Auto;11:20;3510
+hex_003;1;Lote con cobro;Auto;11:25;3510
+hex_003;1;Lote con cobro;Auto;11:30;3510
+hex_003;1;Lote con cobro;Auto;11:35;3510
+hex_003;1;Lote con cobro;Auto;11:40;3510
+hex_003;1;Lote con cobro;Auto;11:45;3510
+hex_003;1;Lote con cobro;Auto;11:50;3510
+hex_003;1;Lote con cobro;Auto;11:55;3510
+hex_003;1;Lote con cobro;Auto;12:00;3510
+hex_003;1;Lote con cobro;Auto;12:05;3510
+hex_003;1;Lote con cobro;Auto;12:10;3510
+hex_003;1;Lote con cobro;Auto;12:15;3510
+hex_003;1;Lote con cobro;Auto;12:20;3510
+hex_003;1;Lote con cobro;Auto;12:25;3510
+hex_003;1;Lote con cobro;Auto;12:30;3510
+hex_003;1;Lote con cobro;Auto;12:35;3510
+hex_003;1;Lote con cobro;Auto;12:40;3510
+hex_003;1;Lote con cobro;Auto;12:45;3510
+hex_003;1;Lote con cobro;Auto;12:50;3510
+hex_003;1;Lote con cobro;Auto;12:55;3510
+hex_003;1;Lote con cobro;Moto;11:00;2427
+hex_003;1;Lote con cobro;Moto;11:05;2427
+hex_003;1;Lote con cobro;Moto;11:10;2427
+hex_003;1;Lote con cobro;Moto;11:15;2427
+hex_003;1;Lote con cobro;Moto;11:20;2427
+hex_003;1;Lote con cobro;Moto;11:25;2427
+hex_003;1;Lote con cobro;Moto;11:30;2427
+hex_003;1;Lote con cobro;Moto;11:35;2427
+hex_003;1;Lote con cobro;Moto;11:40;2427
+hex_003;1;Lote con cobro;Moto;11:45;2427
+hex_003;1;Lote con cobro;Moto;11:50;2427
+hex_003;1;Lote con cobro;Moto;11:55;2427
+hex_003;1;Lote con cobro;Moto;12:00;2427
+hex_003;1;Lote con cobro;Moto;12:05;2427
+hex_003;1;Lote con cobro;Moto;12:10;2427
+hex_003;1;Lote con cobro;Moto;12:15;2427
+hex_003;1;Lote con cobro;Moto;12:20;2427
+hex_003;1;Lote con cobro;Moto;12:25;2427
+hex_003;1;Lote con cobro;Moto;12:30;2427
+hex_003;1;Lote con cobro;Moto;12:35;2427
+hex_003;1;Lote con cobro;Moto;12:40;2427
+hex_003;1;Lote con cobro;Moto;12:45;2427
+hex_003;1;Lote con cobro;Moto;12:50;2427
+hex_003;1;Lote con cobro;Moto;12:55;2427
+hex_004;0;Zer;Auto;11:00;4463
+hex_004;0;Zer;Auto;11:05;4463
+hex_004;0;Zer;Auto;11:10;4463
+hex_004;0;Zer;Auto;11:15;4463
+hex_004;0;Zer;Auto;11:20;4463
+hex_004;0;Zer;Auto;11:25;4463
+hex_004;0;Zer;Auto;11:30;4463
+hex_004;0;Zer;Auto;11:35;4463
+hex_004;0;Zer;Auto;11:40;4463
+hex_004;0;Zer;Auto;11:45;4463
+hex_004;0;Zer;Auto;11:50;4463
+hex_004;0;Zer;Auto;11:55;4463
+hex_004;0;Zer;Auto;12:00;4463
+hex_004;0;Zer;Auto;12:05;4463
+hex_004;0;Zer;Auto;12:10;4463
+hex_004;0;Zer;Auto;12:15;4463
+hex_004;0;Zer;Auto;12:20;4463
+hex_004;0;Zer;Auto;12:25;4463
+hex_004;0;Zer;Auto;12:30;4463
+hex_004;0;Zer;Auto;12:35;4463
+hex_004;0;Zer;Auto;12:40;4463
+hex_004;0;Zer;Auto;12:45;4463
+hex_004;0;Zer;Auto;12:50;4463
+hex_004;0;Zer;Auto;12:55;4463
+hex_004;0;Zer;Moto;11:00;2751
+hex_004;0;Zer;Moto;11:05;2751
+hex_004;0;Zer;Moto;11:10;2751
+hex_004;0;Zer;Moto;11:15;2751
+hex_004;0;Zer;Moto;11:20;2751
+hex_004;0;Zer;Moto;11:25;2751
+hex_004;0;Zer;Moto;11:30;2751
+hex_004;0;Zer;Moto;11:35;2751
+hex_004;0;Zer;Moto;11:40;2751
+hex_004;0;Zer;Moto;11:45;2751
+hex_004;0;Zer;Moto;11:50;2751
+hex_004;0;Zer;Moto;11:55;2751
+hex_004;0;Zer;Moto;12:00;2751
+hex_004;0;Zer;Moto;12:05;2751
+hex_004;0;Zer;Moto;12:10;2751
+hex_004;0;Zer;Moto;12:15;2751
+hex_004;0;Zer;Moto;12:20;2751
+hex_004;0;Zer;Moto;12:25;2751
+hex_004;0;Zer;Moto;12:30;2751
+hex_004;0;Zer;Moto;12:35;2751
+hex_004;0;Zer;Moto;12:40;2751
+hex_004;0;Zer;Moto;12:45;2751
+hex_004;0;Zer;Moto;12:50;2751
+hex_004;0;Zer;Moto;12:55;2751
+hex_005;0;Zer;Auto;11:00;4371
+hex_005;0;Zer;Auto;11:05;4371
+hex_005;0;Zer;Auto;11:10;4371
+hex_005;0;Zer;Auto;11:15;4371
+hex_005;0;Zer;Auto;11:20;4371
+hex_005;0;Zer;Auto;11:25;4371
+hex_005;0;Zer;Auto;11:30;4371
+hex_005;0;Zer;Auto;11:35;4371
+hex_005;0;Zer;Auto;11:40;4371
+hex_005;0;Zer;Auto;11:45;4371
+hex_005;0;Zer;Auto;11:50;4371
+hex_005;0;Zer;Auto;11:55;4371
+hex_005;0;Zer;Auto;12:00;4371
+hex_005;0;Zer;Auto;12:05;4371
+hex_005;0;Zer;Auto;12:10;4371
+hex_005;0;Zer;Auto;12:15;4371
+hex_005;0;Zer;Auto;12:20;4371
+hex_005;0;Zer;Auto;12:25;4371
+hex_005;0;Zer;Auto;12:30;4371
+hex_005;0;Zer;Auto;12:35;4371
+hex_005;0;Zer;Auto;12:40;4371
+hex_005;0;Zer;Auto;12:45;4371
+hex_005;0;Zer;Auto;12:50;4371
+hex_005;0;Zer;Auto;12:55;4371
+hex_005;0;Zer;Moto;11:00;2543
+hex_005;0;Zer;Moto;11:05;2543
+hex_005;0;Zer;Moto;11:10;2543
+hex_005;0;Zer;Moto;11:15;2543
+hex_005;0;Zer;Moto;11:20;2543
+hex_005;0;Zer;Moto;11:25;2543
+hex_005;0;Zer;Moto;11:30;2543
+hex_005;0;Zer;Moto;11:35;2543
+hex_005;0;Zer;Moto;11:40;2543
+hex_005;0;Zer;Moto;11:45;2543
+hex_005;0;Zer;Moto;11:50;2543
+hex_005;0;Zer;Moto;11:55;2543
+hex_005;0;Zer;Moto;12:00;2543
+hex_005;0;Zer;Moto;12:05;2543
+hex_005;0;Zer;Moto;12:10;2543
+hex_005;0;Zer;Moto;12:15;2543
+hex_005;0;Zer;Moto;12:20;2543
+hex_005;0;Zer;Moto;12:25;2543
+hex_005;0;Zer;Moto;12:30;2543
+hex_005;0;Zer;Moto;12:35;2543
+hex_005;0;Zer;Moto;12:40;2543
+hex_005;0;Zer;Moto;12:45;2543
+hex_005;0;Zer;Moto;12:50;2543
+hex_005;0;Zer;Moto;12:55;2543
+hex_005;1;Lote gratuito;Auto;11:00;$ -   
+hex_005;1;Lote gratuito;Auto;11:05;$ -   
+hex_005;1;Lote gratuito;Auto;11:10;$ -   
+hex_005;1;Lote gratuito;Auto;11:15;$ -   
+hex_005;1;Lote gratuito;Auto;11:20;$ -   
+hex_005;1;Lote gratuito;Auto;11:25;$ -   
+hex_005;1;Lote gratuito;Auto;11:30;$ -   
+hex_005;1;Lote gratuito;Auto;11:35;$ -   
+hex_005;1;Lote gratuito;Auto;11:40;$ -   
+hex_005;1;Lote gratuito;Auto;11:45;$ -   
+hex_005;1;Lote gratuito;Auto;11:50;$ -   
+hex_005;1;Lote gratuito;Auto;11:55;$ -   
+hex_005;1;Lote gratuito;Auto;12:00;$ -   
+hex_005;1;Lote gratuito;Auto;12:05;$ -   
+hex_005;1;Lote gratuito;Auto;12:10;$ -   
+hex_005;1;Lote gratuito;Auto;12:15;$ -   
+hex_005;1;Lote gratuito;Auto;12:20;$ -   
+hex_005;1;Lote gratuito;Auto;12:25;$ -   
+hex_005;1;Lote gratuito;Auto;12:30;$ -   
+hex_005;1;Lote gratuito;Auto;12:35;$ -   
+hex_005;1;Lote gratuito;Auto;12:40;$ -   
+hex_005;1;Lote gratuito;Auto;12:45;$ -   
+hex_005;1;Lote gratuito;Auto;12:50;$ -   
+hex_005;1;Lote gratuito;Auto;12:55;$ -   
+hex_005;1;Lote gratuito;Moto;11:00;$ -   
+hex_005;1;Lote gratuito;Moto;11:05;$ -   
+hex_005;1;Lote gratuito;Moto;11:10;$ -   
+hex_005;1;Lote gratuito;Moto;11:15;$ -   
+hex_005;1;Lote gratuito;Moto;11:20;$ -   
+hex_005;1;Lote gratuito;Moto;11:25;$ -   
+hex_005;1;Lote gratuito;Moto;11:30;$ -   
+hex_005;1;Lote gratuito;Moto;11:35;$ -   
+hex_005;1;Lote gratuito;Moto;11:40;$ -   
+hex_005;1;Lote gratuito;Moto;11:45;$ -   
+hex_005;1;Lote gratuito;Moto;11:50;$ -   
+hex_005;1;Lote gratuito;Moto;11:55;$ -   
+hex_005;1;Lote gratuito;Moto;12:00;$ -   
+hex_005;1;Lote gratuito;Moto;12:05;$ -   
+hex_005;1;Lote gratuito;Moto;12:10;$ -   
+hex_005;1;Lote gratuito;Moto;12:15;$ -   
+hex_005;1;Lote gratuito;Moto;12:20;$ -   
+hex_005;1;Lote gratuito;Moto;12:25;$ -   
+hex_005;1;Lote gratuito;Moto;12:30;$ -   
+hex_005;1;Lote gratuito;Moto;12:35;$ -   
+hex_005;1;Lote gratuito;Moto;12:40;$ -   
+hex_005;1;Lote gratuito;Moto;12:45;$ -   
+hex_005;1;Lote gratuito;Moto;12:50;$ -   
+hex_005;1;Lote gratuito;Moto;12:55;$ -   
+hex_005;2;Lote con cobro;Auto;11:00;3700
+hex_005;2;Lote con cobro;Auto;11:05;3700
+hex_005;2;Lote con cobro;Auto;11:10;3700
+hex_005;2;Lote con cobro;Auto;11:15;3700
+hex_005;2;Lote con cobro;Auto;11:20;3700
+hex_005;2;Lote con cobro;Auto;11:25;3700
+hex_005;2;Lote con cobro;Auto;11:30;3700
+hex_005;2;Lote con cobro;Auto;11:35;3700
+hex_005;2;Lote con cobro;Auto;11:40;3700
+hex_005;2;Lote con cobro;Auto;11:45;3700
+hex_005;2;Lote con cobro;Auto;11:50;3700
+hex_005;2;Lote con cobro;Auto;11:55;3700
+hex_005;2;Lote con cobro;Auto;12:00;3700
+hex_005;2;Lote con cobro;Auto;12:05;3700
+hex_005;2;Lote con cobro;Auto;12:10;3700
+hex_005;2;Lote con cobro;Auto;12:15;3700
+hex_005;2;Lote con cobro;Auto;12:20;3700
+hex_005;2;Lote con cobro;Auto;12:25;3700
+hex_005;2;Lote con cobro;Auto;12:30;3700
+hex_005;2;Lote con cobro;Auto;12:35;3700
+hex_005;2;Lote con cobro;Auto;12:40;3700
+hex_005;2;Lote con cobro;Auto;12:45;3700
+hex_005;2;Lote con cobro;Auto;12:50;3700
+hex_005;2;Lote con cobro;Auto;12:55;3700
+hex_005;2;Lote con cobro;Moto;11:00;2463
+hex_005;2;Lote con cobro;Moto;11:05;2463
+hex_005;2;Lote con cobro;Moto;11:10;2463
+hex_005;2;Lote con cobro;Moto;11:15;2463
+hex_005;2;Lote con cobro;Moto;11:20;2463
+hex_005;2;Lote con cobro;Moto;11:25;2463
+hex_005;2;Lote con cobro;Moto;11:30;2463
+hex_005;2;Lote con cobro;Moto;11:35;2463
+hex_005;2;Lote con cobro;Moto;11:40;2463
+hex_005;2;Lote con cobro;Moto;11:45;2463
+hex_005;2;Lote con cobro;Moto;11:50;2463
+hex_005;2;Lote con cobro;Moto;11:55;2463
+hex_005;2;Lote con cobro;Moto;12:00;2463
+hex_005;2;Lote con cobro;Moto;12:05;2463
+hex_005;2;Lote con cobro;Moto;12:10;2463
+hex_005;2;Lote con cobro;Moto;12:15;2463
+hex_005;2;Lote con cobro;Moto;12:20;2463
+hex_005;2;Lote con cobro;Moto;12:25;2463
+hex_005;2;Lote con cobro;Moto;12:30;2463
+hex_005;2;Lote con cobro;Moto;12:35;2463
+hex_005;2;Lote con cobro;Moto;12:40;2463
+hex_005;2;Lote con cobro;Moto;12:45;2463
+hex_005;2;Lote con cobro;Moto;12:50;2463
+hex_005;2;Lote con cobro;Moto;12:55;2463
+hex_005;3;Lote gratuito;Auto;11:00;$ -   
+hex_005;3;Lote gratuito;Auto;11:05;$ -   
+hex_005;3;Lote gratuito;Auto;11:10;$ -   
+hex_005;3;Lote gratuito;Auto;11:15;$ -   
+hex_005;3;Lote gratuito;Auto;11:20;$ -   
+hex_005;3;Lote gratuito;Auto;11:25;$ -   
+hex_005;3;Lote gratuito;Auto;11:30;$ -   
+hex_005;3;Lote gratuito;Auto;11:35;$ -   
+hex_005;3;Lote gratuito;Auto;11:40;$ -   
+hex_005;3;Lote gratuito;Auto;11:45;$ -   
+hex_005;3;Lote gratuito;Auto;11:50;$ -   
+hex_005;3;Lote gratuito;Auto;11:55;$ -   
+hex_005;3;Lote gratuito;Auto;12:00;$ -   
+hex_005;3;Lote gratuito;Auto;12:05;$ -   
+hex_005;3;Lote gratuito;Auto;12:10;$ -   
+hex_005;3;Lote gratuito;Auto;12:15;$ -   
+hex_005;3;Lote gratuito;Auto;12:20;$ -   
+hex_005;3;Lote gratuito;Auto;12:25;$ -   
+hex_005;3;Lote gratuito;Auto;12:30;$ -   
+hex_005;3;Lote gratuito;Auto;12:35;$ -   
+hex_005;3;Lote gratuito;Auto;12:40;$ -   
+hex_005;3;Lote gratuito;Auto;12:45;$ -   
+hex_005;3;Lote gratuito;Auto;12:50;$ -   
+hex_005;3;Lote gratuito;Auto;12:55;$ -   
+hex_005;3;Lote gratuito;Moto;11:00;$ -   
+hex_005;3;Lote gratuito;Moto;11:05;$ -   
+hex_005;3;Lote gratuito;Moto;11:10;$ -   
+hex_005;3;Lote gratuito;Moto;11:15;$ -   
+hex_005;3;Lote gratuito;Moto;11:20;$ -   
+hex_005;3;Lote gratuito;Moto;11:25;$ -   
+hex_005;3;Lote gratuito;Moto;11:30;$ -   
+hex_005;3;Lote gratuito;Moto;11:35;$ -   
+hex_005;3;Lote gratuito;Moto;11:40;$ -   
+hex_005;3;Lote gratuito;Moto;11:45;$ -   
+hex_005;3;Lote gratuito;Moto;11:50;$ -   
+hex_005;3;Lote gratuito;Moto;11:55;$ -   
+hex_005;3;Lote gratuito;Moto;12:00;$ -   
+hex_005;3;Lote gratuito;Moto;12:05;$ -   
+hex_005;3;Lote gratuito;Moto;12:10;$ -   
+hex_005;3;Lote gratuito;Moto;12:15;$ -   
+hex_005;3;Lote gratuito;Moto;12:20;$ -   
+hex_005;3;Lote gratuito;Moto;12:25;$ -   
+hex_005;3;Lote gratuito;Moto;12:30;$ -   
+hex_005;3;Lote gratuito;Moto;12:35;$ -   
+hex_005;3;Lote gratuito;Moto;12:40;$ -   
+hex_005;3;Lote gratuito;Moto;12:45;$ -   
+hex_005;3;Lote gratuito;Moto;12:50;$ -   
+hex_005;3;Lote gratuito;Moto;12:55;$ -   
+hex_005;4;Lote con cobro;Auto;11:00;3525
+hex_005;4;Lote con cobro;Auto;11:05;3525
+hex_005;4;Lote con cobro;Auto;11:10;3525
+hex_005;4;Lote con cobro;Auto;11:15;3525
+hex_005;4;Lote con cobro;Auto;11:20;3525
+hex_005;4;Lote con cobro;Auto;11:25;3525
+hex_005;4;Lote con cobro;Auto;11:30;3525
+hex_005;4;Lote con cobro;Auto;11:35;3525
+hex_005;4;Lote con cobro;Auto;11:40;3525
+hex_005;4;Lote con cobro;Auto;11:45;3525
+hex_005;4;Lote con cobro;Auto;11:50;3525
+hex_005;4;Lote con cobro;Auto;11:55;3525
+hex_005;4;Lote con cobro;Auto;12:00;3525
+hex_005;4;Lote con cobro;Auto;12:05;3525
+hex_005;4;Lote con cobro;Auto;12:10;3525
+hex_005;4;Lote con cobro;Auto;12:15;3525
+hex_005;4;Lote con cobro;Auto;12:20;3525
+hex_005;4;Lote con cobro;Auto;12:25;3525
+hex_005;4;Lote con cobro;Auto;12:30;3525
+hex_005;4;Lote con cobro;Auto;12:35;3525
+hex_005;4;Lote con cobro;Auto;12:40;3525
+hex_005;4;Lote con cobro;Auto;12:45;3525
+hex_005;4;Lote con cobro;Auto;12:50;3525
+hex_005;4;Lote con cobro;Auto;12:55;3525
+hex_005;4;Lote con cobro;Moto;11:00;2709
+hex_005;4;Lote con cobro;Moto;11:05;2709
+hex_005;4;Lote con cobro;Moto;11:10;2709
+hex_005;4;Lote con cobro;Moto;11:15;2709
+hex_005;4;Lote con cobro;Moto;11:20;2709
+hex_005;4;Lote con cobro;Moto;11:25;2709
+hex_005;4;Lote con cobro;Moto;11:30;2709
+hex_005;4;Lote con cobro;Moto;11:35;2709
+hex_005;4;Lote con cobro;Moto;11:40;2709
+hex_005;4;Lote con cobro;Moto;11:45;2709
+hex_005;4;Lote con cobro;Moto;11:50;2709
+hex_005;4;Lote con cobro;Moto;11:55;2709
+hex_005;4;Lote con cobro;Moto;12:00;2709
+hex_005;4;Lote con cobro;Moto;12:05;2709
+hex_005;4;Lote con cobro;Moto;12:10;2709
+hex_005;4;Lote con cobro;Moto;12:15;2709
+hex_005;4;Lote con cobro;Moto;12:20;2709
+hex_005;4;Lote con cobro;Moto;12:25;2709
+hex_005;4;Lote con cobro;Moto;12:30;2709
+hex_005;4;Lote con cobro;Moto;12:35;2709
+hex_005;4;Lote con cobro;Moto;12:40;2709
+hex_005;4;Lote con cobro;Moto;12:45;2709
+hex_005;4;Lote con cobro;Moto;12:50;2709
+hex_005;4;Lote con cobro;Moto;12:55;2709
+hex_006;0;Zer;Auto;11:00;3771
+hex_006;0;Zer;Auto;11:05;3771
+hex_006;0;Zer;Auto;11:10;3771
+hex_006;0;Zer;Auto;11:15;3771
+hex_006;0;Zer;Auto;11:20;3771
+hex_006;0;Zer;Auto;11:25;3771
+hex_006;0;Zer;Auto;11:30;3771
+hex_006;0;Zer;Auto;11:35;3771
+hex_006;0;Zer;Auto;11:40;3771
+hex_006;0;Zer;Auto;11:45;3771
+hex_006;0;Zer;Auto;11:50;3771
+hex_006;0;Zer;Auto;11:55;3771
+hex_006;0;Zer;Auto;12:00;3771
+hex_006;0;Zer;Auto;12:05;3771
+hex_006;0;Zer;Auto;12:10;3771
+hex_006;0;Zer;Auto;12:15;3771
+hex_006;0;Zer;Auto;12:20;3771
+hex_006;0;Zer;Auto;12:25;3771
+hex_006;0;Zer;Auto;12:30;3771
+hex_006;0;Zer;Auto;12:35;3771
+hex_006;0;Zer;Auto;12:40;3771
+hex_006;0;Zer;Auto;12:45;3771
+hex_006;0;Zer;Auto;12:50;3771
+hex_006;0;Zer;Auto;12:55;3771
+hex_006;0;Zer;Moto;11:00;2367
+hex_006;0;Zer;Moto;11:05;2367
+hex_006;0;Zer;Moto;11:10;2367
+hex_006;0;Zer;Moto;11:15;2367
+hex_006;0;Zer;Moto;11:20;2367
+hex_006;0;Zer;Moto;11:25;2367
+hex_006;0;Zer;Moto;11:30;2367
+hex_006;0;Zer;Moto;11:35;2367
+hex_006;0;Zer;Moto;11:40;2367
+hex_006;0;Zer;Moto;11:45;2367
+hex_006;0;Zer;Moto;11:50;2367
+hex_006;0;Zer;Moto;11:55;2367
+hex_006;0;Zer;Moto;12:00;2367
+hex_006;0;Zer;Moto;12:05;2367
+hex_006;0;Zer;Moto;12:10;2367
+hex_006;0;Zer;Moto;12:15;2367
+hex_006;0;Zer;Moto;12:20;2367
+hex_006;0;Zer;Moto;12:25;2367
+hex_006;0;Zer;Moto;12:30;2367
+hex_006;0;Zer;Moto;12:35;2367
+hex_006;0;Zer;Moto;12:40;2367
+hex_006;0;Zer;Moto;12:45;2367
+hex_006;0;Zer;Moto;12:50;2367
+hex_006;0;Zer;Moto;12:55;2367
+hex_006;1;Lote gratuito;Auto;11:00;$ -   
+hex_006;1;Lote gratuito;Auto;11:05;$ -   
+hex_006;1;Lote gratuito;Auto;11:10;$ -   
+hex_006;1;Lote gratuito;Auto;11:15;$ -   
+hex_006;1;Lote gratuito;Auto;11:20;$ -   
+hex_006;1;Lote gratuito;Auto;11:25;$ -   
+hex_006;1;Lote gratuito;Auto;11:30;$ -   
+hex_006;1;Lote gratuito;Auto;11:35;$ -   
+hex_006;1;Lote gratuito;Auto;11:40;$ -   
+hex_006;1;Lote gratuito;Auto;11:45;$ -   
+hex_006;1;Lote gratuito;Auto;11:50;$ -   
+hex_006;1;Lote gratuito;Auto;11:55;$ -   
+hex_006;1;Lote gratuito;Auto;12:00;$ -   
+hex_006;1;Lote gratuito;Auto;12:05;$ -   
+hex_006;1;Lote gratuito;Auto;12:10;$ -   
+hex_006;1;Lote gratuito;Auto;12:15;$ -   
+hex_006;1;Lote gratuito;Auto;12:20;$ -   
+hex_006;1;Lote gratuito;Auto;12:25;$ -   
+hex_006;1;Lote gratuito;Auto;12:30;$ -   
+hex_006;1;Lote gratuito;Auto;12:35;$ -   
+hex_006;1;Lote gratuito;Auto;12:40;$ -   
+hex_006;1;Lote gratuito;Auto;12:45;$ -   
+hex_006;1;Lote gratuito;Auto;12:50;$ -   
+hex_006;1;Lote gratuito;Auto;12:55;$ -   
+hex_006;1;Lote gratuito;Moto;11:00;$ -   
+hex_006;1;Lote gratuito;Moto;11:05;$ -   
+hex_006;1;Lote gratuito;Moto;11:10;$ -   
+hex_006;1;Lote gratuito;Moto;11:15;$ -   
+hex_006;1;Lote gratuito;Moto;11:20;$ -   
+hex_006;1;Lote gratuito;Moto;11:25;$ -   
+hex_006;1;Lote gratuito;Moto;11:30;$ -   
+hex_006;1;Lote gratuito;Moto;11:35;$ -   
+hex_006;1;Lote gratuito;Moto;11:40;$ -   
+hex_006;1;Lote gratuito;Moto;11:45;$ -   
+hex_006;1;Lote gratuito;Moto;11:50;$ -   
+hex_006;1;Lote gratuito;Moto;11:55;$ -   
+hex_006;1;Lote gratuito;Moto;12:00;$ -   
+hex_006;1;Lote gratuito;Moto;12:05;$ -   
+hex_006;1;Lote gratuito;Moto;12:10;$ -   
+hex_006;1;Lote gratuito;Moto;12:15;$ -   
+hex_006;1;Lote gratuito;Moto;12:20;$ -   
+hex_006;1;Lote gratuito;Moto;12:25;$ -   
+hex_006;1;Lote gratuito;Moto;12:30;$ -   
+hex_006;1;Lote gratuito;Moto;12:35;$ -   
+hex_006;1;Lote gratuito;Moto;12:40;$ -   
+hex_006;1;Lote gratuito;Moto;12:45;$ -   
+hex_006;1;Lote gratuito;Moto;12:50;$ -   
+hex_006;1;Lote gratuito;Moto;12:55;$ -   
+hex_006;2;Zer;Auto;11:00;3532
+hex_006;2;Zer;Auto;11:05;3532
+hex_006;2;Zer;Auto;11:10;3532
+hex_006;2;Zer;Auto;11:15;3532
+hex_006;2;Zer;Auto;11:20;3532
+hex_006;2;Zer;Auto;11:25;3532
+hex_006;2;Zer;Auto;11:30;3532
+hex_006;2;Zer;Auto;11:35;3532
+hex_006;2;Zer;Auto;11:40;3532
+hex_006;2;Zer;Auto;11:45;3532
+hex_006;2;Zer;Auto;11:50;3532
+hex_006;2;Zer;Auto;11:55;3532
+hex_006;2;Zer;Auto;12:00;3532
+hex_006;2;Zer;Auto;12:05;3532
+hex_006;2;Zer;Auto;12:10;3532
+hex_006;2;Zer;Auto;12:15;3532
+hex_006;2;Zer;Auto;12:20;3532
+hex_006;2;Zer;Auto;12:25;3532
+hex_006;2;Zer;Auto;12:30;3532
+hex_006;2;Zer;Auto;12:35;3532
+hex_006;2;Zer;Auto;12:40;3532
+hex_006;2;Zer;Auto;12:45;3532
+hex_006;2;Zer;Auto;12:50;3532
+hex_006;2;Zer;Auto;12:55;3532
+hex_006;2;Zer;Moto;11:00;2491
+hex_006;2;Zer;Moto;11:05;2491
+hex_006;2;Zer;Moto;11:10;2491
+hex_006;2;Zer;Moto;11:15;2491
+hex_006;2;Zer;Moto;11:20;2491
+hex_006;2;Zer;Moto;11:25;2491
+hex_006;2;Zer;Moto;11:30;2491
+hex_006;2;Zer;Moto;11:35;2491
+hex_006;2;Zer;Moto;11:40;2491
+hex_006;2;Zer;Moto;11:45;2491
+hex_006;2;Zer;Moto;11:50;2491
+hex_006;2;Zer;Moto;11:55;2491
+hex_006;2;Zer;Moto;12:00;2491
+hex_006;2;Zer;Moto;12:05;2491
+hex_006;2;Zer;Moto;12:10;2491
+hex_006;2;Zer;Moto;12:15;2491
+hex_006;2;Zer;Moto;12:20;2491
+hex_006;2;Zer;Moto;12:25;2491
+hex_006;2;Zer;Moto;12:30;2491
+hex_006;2;Zer;Moto;12:35;2491
+hex_006;2;Zer;Moto;12:40;2491
+hex_006;2;Zer;Moto;12:45;2491
+hex_006;2;Zer;Moto;12:50;2491
+hex_006;2;Zer;Moto;12:55;2491
+hex_006;3;Lote con cobro;Auto;11:00;4124
+hex_006;3;Lote con cobro;Auto;11:05;4124
+hex_006;3;Lote con cobro;Auto;11:10;4124
+hex_006;3;Lote con cobro;Auto;11:15;4124
+hex_006;3;Lote con cobro;Auto;11:20;4124
+hex_006;3;Lote con cobro;Auto;11:25;4124
+hex_006;3;Lote con cobro;Auto;11:30;4124
+hex_006;3;Lote con cobro;Auto;11:35;4124
+hex_006;3;Lote con cobro;Auto;11:40;4124
+hex_006;3;Lote con cobro;Auto;11:45;4124
+hex_006;3;Lote con cobro;Auto;11:50;4124
+hex_006;3;Lote con cobro;Auto;11:55;4124
+hex_006;3;Lote con cobro;Auto;12:00;4124
+hex_006;3;Lote con cobro;Auto;12:05;4124
+hex_006;3;Lote con cobro;Auto;12:10;4124
+hex_006;3;Lote con cobro;Auto;12:15;4124
+hex_006;3;Lote con cobro;Auto;12:20;4124
+hex_006;3;Lote con cobro;Auto;12:25;4124
+hex_006;3;Lote con cobro;Auto;12:30;4124
+hex_006;3;Lote con cobro;Auto;12:35;4124
+hex_006;3;Lote con cobro;Auto;12:40;4124
+hex_006;3;Lote con cobro;Auto;12:45;4124
+hex_006;3;Lote con cobro;Auto;12:50;4124
+hex_006;3;Lote con cobro;Auto;12:55;4124
+hex_006;3;Lote con cobro;Moto;11:00;2165
+hex_006;3;Lote con cobro;Moto;11:05;2165
+hex_006;3;Lote con cobro;Moto;11:10;2165
+hex_006;3;Lote con cobro;Moto;11:15;2165
+hex_006;3;Lote con cobro;Moto;11:20;2165
+hex_006;3;Lote con cobro;Moto;11:25;2165
+hex_006;3;Lote con cobro;Moto;11:30;2165
+hex_006;3;Lote con cobro;Moto;11:35;2165
+hex_006;3;Lote con cobro;Moto;11:40;2165
+hex_006;3;Lote con cobro;Moto;11:45;2165
+hex_006;3;Lote con cobro;Moto;11:50;2165
+hex_006;3;Lote con cobro;Moto;11:55;2165
+hex_006;3;Lote con cobro;Moto;12:00;2165
+hex_006;3;Lote con cobro;Moto;12:05;2165
+hex_006;3;Lote con cobro;Moto;12:10;2165
+hex_006;3;Lote con cobro;Moto;12:15;2165
+hex_006;3;Lote con cobro;Moto;12:20;2165
+hex_006;3;Lote con cobro;Moto;12:25;2165
+hex_006;3;Lote con cobro;Moto;12:30;2165
+hex_006;3;Lote con cobro;Moto;12:35;2165
+hex_006;3;Lote con cobro;Moto;12:40;2165
+hex_006;3;Lote con cobro;Moto;12:45;2165
+hex_006;3;Lote con cobro;Moto;12:50;2165
+hex_006;3;Lote con cobro;Moto;12:55;2165
+hex_007;0;Lote con cobro;Auto;11:00;4695
+hex_007;0;Lote con cobro;Auto;11:05;4695
+hex_007;0;Lote con cobro;Auto;11:10;4695
+hex_007;0;Lote con cobro;Auto;11:15;4695
+hex_007;0;Lote con cobro;Auto;11:20;4695
+hex_007;0;Lote con cobro;Auto;11:25;4695
+hex_007;0;Lote con cobro;Auto;11:30;4695
+hex_007;0;Lote con cobro;Auto;11:35;4695
+hex_007;0;Lote con cobro;Auto;11:40;4695
+hex_007;0;Lote con cobro;Auto;11:45;4695
+hex_007;0;Lote con cobro;Auto;11:50;4695
+hex_007;0;Lote con cobro;Auto;11:55;4695
+hex_007;0;Lote con cobro;Auto;12:00;4695
+hex_007;0;Lote con cobro;Auto;12:05;4695
+hex_007;0;Lote con cobro;Auto;12:10;4695
+hex_007;0;Lote con cobro;Auto;12:15;4695
+hex_007;0;Lote con cobro;Auto;12:20;4695
+hex_007;0;Lote con cobro;Auto;12:25;4695
+hex_007;0;Lote con cobro;Auto;12:30;4695
+hex_007;0;Lote con cobro;Auto;12:35;4695
+hex_007;0;Lote con cobro;Auto;12:40;4695
+hex_007;0;Lote con cobro;Auto;12:45;4695
+hex_007;0;Lote con cobro;Auto;12:50;4695
+hex_007;0;Lote con cobro;Auto;12:55;4695
+hex_007;0;Lote con cobro;Moto;11:00;2024
+hex_007;0;Lote con cobro;Moto;11:05;2024
+hex_007;0;Lote con cobro;Moto;11:10;2024
+hex_007;0;Lote con cobro;Moto;11:15;2024
+hex_007;0;Lote con cobro;Moto;11:20;2024
+hex_007;0;Lote con cobro;Moto;11:25;2024
+hex_007;0;Lote con cobro;Moto;11:30;2024
+hex_007;0;Lote con cobro;Moto;11:35;2024
+hex_007;0;Lote con cobro;Moto;11:40;2024
+hex_007;0;Lote con cobro;Moto;11:45;2024
+hex_007;0;Lote con cobro;Moto;11:50;2024
+hex_007;0;Lote con cobro;Moto;11:55;2024
+hex_007;0;Lote con cobro;Moto;12:00;2024
+hex_007;0;Lote con cobro;Moto;12:05;2024
+hex_007;0;Lote con cobro;Moto;12:10;2024
+hex_007;0;Lote con cobro;Moto;12:15;2024
+hex_007;0;Lote con cobro;Moto;12:20;2024
+hex_007;0;Lote con cobro;Moto;12:25;2024
+hex_007;0;Lote con cobro;Moto;12:30;2024
+hex_007;0;Lote con cobro;Moto;12:35;2024
+hex_007;0;Lote con cobro;Moto;12:40;2024
+hex_007;0;Lote con cobro;Moto;12:45;2024
+hex_007;0;Lote con cobro;Moto;12:50;2024
+hex_007;0;Lote con cobro;Moto;12:55;2024
+hex_007;1;Lote gratuito;Auto;11:00;$ -   
+hex_007;1;Lote gratuito;Auto;11:05;$ -   
+hex_007;1;Lote gratuito;Auto;11:10;$ -   
+hex_007;1;Lote gratuito;Auto;11:15;$ -   
+hex_007;1;Lote gratuito;Auto;11:20;$ -   
+hex_007;1;Lote gratuito;Auto;11:25;$ -   
+hex_007;1;Lote gratuito;Auto;11:30;$ -   
+hex_007;1;Lote gratuito;Auto;11:35;$ -   
+hex_007;1;Lote gratuito;Auto;11:40;$ -   
+hex_007;1;Lote gratuito;Auto;11:45;$ -   
+hex_007;1;Lote gratuito;Auto;11:50;$ -   
+hex_007;1;Lote gratuito;Auto;11:55;$ -   
+hex_007;1;Lote gratuito;Auto;12:00;$ -   
+hex_007;1;Lote gratuito;Auto;12:05;$ -   
+hex_007;1;Lote gratuito;Auto;12:10;$ -   
+hex_007;1;Lote gratuito;Auto;12:15;$ -   
+hex_007;1;Lote gratuito;Auto;12:20;$ -   
+hex_007;1;Lote gratuito;Auto;12:25;$ -   
+hex_007;1;Lote gratuito;Auto;12:30;$ -   
+hex_007;1;Lote gratuito;Auto;12:35;$ -   
+hex_007;1;Lote gratuito;Auto;12:40;$ -   
+hex_007;1;Lote gratuito;Auto;12:45;$ -   
+hex_007;1;Lote gratuito;Auto;12:50;$ -   
+hex_007;1;Lote gratuito;Auto;12:55;$ -   
+hex_007;1;Lote gratuito;Moto;11:00;$ -   
+hex_007;1;Lote gratuito;Moto;11:05;$ -   
+hex_007;1;Lote gratuito;Moto;11:10;$ -   
+hex_007;1;Lote gratuito;Moto;11:15;$ -   
+hex_007;1;Lote gratuito;Moto;11:20;$ -   
+hex_007;1;Lote gratuito;Moto;11:25;$ -   
+hex_007;1;Lote gratuito;Moto;11:30;$ -   
+hex_007;1;Lote gratuito;Moto;11:35;$ -   
+hex_007;1;Lote gratuito;Moto;11:40;$ -   
+hex_007;1;Lote gratuito;Moto;11:45;$ -   
+hex_007;1;Lote gratuito;Moto;11:50;$ -   
+hex_007;1;Lote gratuito;Moto;11:55;$ -   
+hex_007;1;Lote gratuito;Moto;12:00;$ -   
+hex_007;1;Lote gratuito;Moto;12:05;$ -   
+hex_007;1;Lote gratuito;Moto;12:10;$ -   
+hex_007;1;Lote gratuito;Moto;12:15;$ -   
+hex_007;1;Lote gratuito;Moto;12:20;$ -   
+hex_007;1;Lote gratuito;Moto;12:25;$ -   
+hex_007;1;Lote gratuito;Moto;12:30;$ -   
+hex_007;1;Lote gratuito;Moto;12:35;$ -   
+hex_007;1;Lote gratuito;Moto;12:40;$ -   
+hex_007;1;Lote gratuito;Moto;12:45;$ -   
+hex_007;1;Lote gratuito;Moto;12:50;$ -   
+hex_007;1;Lote gratuito;Moto;12:55;$ -   
+hex_007;2;Zer;Auto;11:00;4940
+hex_007;2;Zer;Auto;11:05;4940
+hex_007;2;Zer;Auto;11:10;4940
+hex_007;2;Zer;Auto;11:15;4940
+hex_007;2;Zer;Auto;11:20;4940
+hex_007;2;Zer;Auto;11:25;4940
+hex_007;2;Zer;Auto;11:30;4940
+hex_007;2;Zer;Auto;11:35;4940
+hex_007;2;Zer;Auto;11:40;4940
+hex_007;2;Zer;Auto;11:45;4940
+hex_007;2;Zer;Auto;11:50;4940
+hex_007;2;Zer;Auto;11:55;4940
+hex_007;2;Zer;Auto;12:00;4940
+hex_007;2;Zer;Auto;12:05;4940
+hex_007;2;Zer;Auto;12:10;4940
+hex_007;2;Zer;Auto;12:15;4940
+hex_007;2;Zer;Auto;12:20;4940
+hex_007;2;Zer;Auto;12:25;4940
+hex_007;2;Zer;Auto;12:30;4940
+hex_007;2;Zer;Auto;12:35;4940
+hex_007;2;Zer;Auto;12:40;4940
+hex_007;2;Zer;Auto;12:45;4940
+hex_007;2;Zer;Auto;12:50;4940
+hex_007;2;Zer;Auto;12:55;4940
+hex_007;2;Zer;Moto;11:00;2415
+hex_007;2;Zer;Moto;11:05;2415
+hex_007;2;Zer;Moto;11:10;2415
+hex_007;2;Zer;Moto;11:15;2415
+hex_007;2;Zer;Moto;11:20;2415
+hex_007;2;Zer;Moto;11:25;2415
+hex_007;2;Zer;Moto;11:30;2415
+hex_007;2;Zer;Moto;11:35;2415
+hex_007;2;Zer;Moto;11:40;2415
+hex_007;2;Zer;Moto;11:45;2415
+hex_007;2;Zer;Moto;11:50;2415
+hex_007;2;Zer;Moto;11:55;2415
+hex_007;2;Zer;Moto;12:00;2415
+hex_007;2;Zer;Moto;12:05;2415
+hex_007;2;Zer;Moto;12:10;2415
+hex_007;2;Zer;Moto;12:15;2415
+hex_007;2;Zer;Moto;12:20;2415
+hex_007;2;Zer;Moto;12:25;2415
+hex_007;2;Zer;Moto;12:30;2415
+hex_007;2;Zer;Moto;12:35;2415
+hex_007;2;Zer;Moto;12:40;2415
+hex_007;2;Zer;Moto;12:45;2415
+hex_007;2;Zer;Moto;12:50;2415
+hex_007;2;Zer;Moto;12:55;2415
+hex_007;3;Zer;Auto;11:00;4258
+hex_007;3;Zer;Auto;11:05;4258
+hex_007;3;Zer;Auto;11:10;4258
+hex_007;3;Zer;Auto;11:15;4258
+hex_007;3;Zer;Auto;11:20;4258
+hex_007;3;Zer;Auto;11:25;4258
+hex_007;3;Zer;Auto;11:30;4258
+hex_007;3;Zer;Auto;11:35;4258
+hex_007;3;Zer;Auto;11:40;4258
+hex_007;3;Zer;Auto;11:45;4258
+hex_007;3;Zer;Auto;11:50;4258
+hex_007;3;Zer;Auto;11:55;4258
+hex_007;3;Zer;Auto;12:00;4258
+hex_007;3;Zer;Auto;12:05;4258
+hex_007;3;Zer;Auto;12:10;4258
+hex_007;3;Zer;Auto;12:15;4258
+hex_007;3;Zer;Auto;12:20;4258
+hex_007;3;Zer;Auto;12:25;4258
+hex_007;3;Zer;Auto;12:30;4258
+hex_007;3;Zer;Auto;12:35;4258
+hex_007;3;Zer;Auto;12:40;4258
+hex_007;3;Zer;Auto;12:45;4258
+hex_007;3;Zer;Auto;12:50;4258
+hex_007;3;Zer;Auto;12:55;4258
+hex_007;3;Zer;Moto;11:00;2641
+hex_007;3;Zer;Moto;11:05;2641
+hex_007;3;Zer;Moto;11:10;2641
+hex_007;3;Zer;Moto;11:15;2641
+hex_007;3;Zer;Moto;11:20;2641
+hex_007;3;Zer;Moto;11:25;2641
+hex_007;3;Zer;Moto;11:30;2641
+hex_007;3;Zer;Moto;11:35;2641
+hex_007;3;Zer;Moto;11:40;2641
+hex_007;3;Zer;Moto;11:45;2641
+hex_007;3;Zer;Moto;11:50;2641
+hex_007;3;Zer;Moto;11:55;2641
+hex_007;3;Zer;Moto;12:00;2641
+hex_007;3;Zer;Moto;12:05;2641
+hex_007;3;Zer;Moto;12:10;2641
+hex_007;3;Zer;Moto;12:15;2641
+hex_007;3;Zer;Moto;12:20;2641
+hex_007;3;Zer;Moto;12:25;2641
+hex_007;3;Zer;Moto;12:30;2641
+hex_007;3;Zer;Moto;12:35;2641
+hex_007;3;Zer;Moto;12:40;2641
+hex_007;3;Zer;Moto;12:45;2641
+hex_007;3;Zer;Moto;12:50;2641
+hex_007;3;Zer;Moto;12:55;2641
+hex_008;0;Lote con cobro;Auto;11:00;4797
+hex_008;0;Lote con cobro;Auto;11:05;4797
+hex_008;0;Lote con cobro;Auto;11:10;4797
+hex_008;0;Lote con cobro;Auto;11:15;4797
+hex_008;0;Lote con cobro;Auto;11:20;4797
+hex_008;0;Lote con cobro;Auto;11:25;4797
+hex_008;0;Lote con cobro;Auto;11:30;4797
+hex_008;0;Lote con cobro;Auto;11:35;4797
+hex_008;0;Lote con cobro;Auto;11:40;4797
+hex_008;0;Lote con cobro;Auto;11:45;4797
+hex_008;0;Lote con cobro;Auto;11:50;4797
+hex_008;0;Lote con cobro;Auto;11:55;4797
+hex_008;0;Lote con cobro;Auto;12:00;4797
+hex_008;0;Lote con cobro;Auto;12:05;4797
+hex_008;0;Lote con cobro;Auto;12:10;4797
+hex_008;0;Lote con cobro;Auto;12:15;4797
+hex_008;0;Lote con cobro;Auto;12:20;4797
+hex_008;0;Lote con cobro;Auto;12:25;4797
+hex_008;0;Lote con cobro;Auto;12:30;4797
+hex_008;0;Lote con cobro;Auto;12:35;4797
+hex_008;0;Lote con cobro;Auto;12:40;4797
+hex_008;0;Lote con cobro;Auto;12:45;4797
+hex_008;0;Lote con cobro;Auto;12:50;4797
+hex_008;0;Lote con cobro;Auto;12:55;4797
+hex_008;0;Lote con cobro;Moto;11:00;2001
+hex_008;0;Lote con cobro;Moto;11:05;2001
+hex_008;0;Lote con cobro;Moto;11:10;2001
+hex_008;0;Lote con cobro;Moto;11:15;2001
+hex_008;0;Lote con cobro;Moto;11:20;2001
+hex_008;0;Lote con cobro;Moto;11:25;2001
+hex_008;0;Lote con cobro;Moto;11:30;2001
+hex_008;0;Lote con cobro;Moto;11:35;2001
+hex_008;0;Lote con cobro;Moto;11:40;2001
+hex_008;0;Lote con cobro;Moto;11:45;2001
+hex_008;0;Lote con cobro;Moto;11:50;2001
+hex_008;0;Lote con cobro;Moto;11:55;2001
+hex_008;0;Lote con cobro;Moto;12:00;2001
+hex_008;0;Lote con cobro;Moto;12:05;2001
+hex_008;0;Lote con cobro;Moto;12:10;2001
+hex_008;0;Lote con cobro;Moto;12:15;2001
+hex_008;0;Lote con cobro;Moto;12:20;2001
+hex_008;0;Lote con cobro;Moto;12:25;2001
+hex_008;0;Lote con cobro;Moto;12:30;2001
+hex_008;0;Lote con cobro;Moto;12:35;2001
+hex_008;0;Lote con cobro;Moto;12:40;2001
+hex_008;0;Lote con cobro;Moto;12:45;2001
+hex_008;0;Lote con cobro;Moto;12:50;2001
+hex_008;0;Lote con cobro;Moto;12:55;2001
+hex_008;1;Lote con cobro;Auto;11:00;3644
+hex_008;1;Lote con cobro;Auto;11:05;3644
+hex_008;1;Lote con cobro;Auto;11:10;3644
+hex_008;1;Lote con cobro;Auto;11:15;3644
+hex_008;1;Lote con cobro;Auto;11:20;3644
+hex_008;1;Lote con cobro;Auto;11:25;3644
+hex_008;1;Lote con cobro;Auto;11:30;3644
+hex_008;1;Lote con cobro;Auto;11:35;3644
+hex_008;1;Lote con cobro;Auto;11:40;3644
+hex_008;1;Lote con cobro;Auto;11:45;3644
+hex_008;1;Lote con cobro;Auto;11:50;3644
+hex_008;1;Lote con cobro;Auto;11:55;3644
+hex_008;1;Lote con cobro;Auto;12:00;3644
+hex_008;1;Lote con cobro;Auto;12:05;3644
+hex_008;1;Lote con cobro;Auto;12:10;3644
+hex_008;1;Lote con cobro;Auto;12:15;3644
+hex_008;1;Lote con cobro;Auto;12:20;3644
+hex_008;1;Lote con cobro;Auto;12:25;3644
+hex_008;1;Lote con cobro;Auto;12:30;3644
+hex_008;1;Lote con cobro;Auto;12:35;3644
+hex_008;1;Lote con cobro;Auto;12:40;3644
+hex_008;1;Lote con cobro;Auto;12:45;3644
+hex_008;1;Lote con cobro;Auto;12:50;3644
+hex_008;1;Lote con cobro;Auto;12:55;3644
+hex_008;1;Lote con cobro;Moto;11:00;2394
+hex_008;1;Lote con cobro;Moto;11:05;2394
+hex_008;1;Lote con cobro;Moto;11:10;2394
+hex_008;1;Lote con cobro;Moto;11:15;2394
+hex_008;1;Lote con cobro;Moto;11:20;2394
+hex_008;1;Lote con cobro;Moto;11:25;2394
+hex_008;1;Lote con cobro;Moto;11:30;2394
+hex_008;1;Lote con cobro;Moto;11:35;2394
+hex_008;1;Lote con cobro;Moto;11:40;2394
+hex_008;1;Lote con cobro;Moto;11:45;2394
+hex_008;1;Lote con cobro;Moto;11:50;2394
+hex_008;1;Lote con cobro;Moto;11:55;2394
+hex_008;1;Lote con cobro;Moto;12:00;2394
+hex_008;1;Lote con cobro;Moto;12:05;2394
+hex_008;1;Lote con cobro;Moto;12:10;2394
+hex_008;1;Lote con cobro;Moto;12:15;2394
+hex_008;1;Lote con cobro;Moto;12:20;2394
+hex_008;1;Lote con cobro;Moto;12:25;2394
+hex_008;1;Lote con cobro;Moto;12:30;2394
+hex_008;1;Lote con cobro;Moto;12:35;2394
+hex_008;1;Lote con cobro;Moto;12:40;2394
+hex_008;1;Lote con cobro;Moto;12:45;2394
+hex_008;1;Lote con cobro;Moto;12:50;2394
+hex_008;1;Lote con cobro;Moto;12:55;2394
+hex_008;2;Lote con cobro;Auto;11:00;4181
+hex_008;2;Lote con cobro;Auto;11:05;4181
+hex_008;2;Lote con cobro;Auto;11:10;4181
+hex_008;2;Lote con cobro;Auto;11:15;4181
+hex_008;2;Lote con cobro;Auto;11:20;4181
+hex_008;2;Lote con cobro;Auto;11:25;4181
+hex_008;2;Lote con cobro;Auto;11:30;4181
+hex_008;2;Lote con cobro;Auto;11:35;4181
+hex_008;2;Lote con cobro;Auto;11:40;4181
+hex_008;2;Lote con cobro;Auto;11:45;4181
+hex_008;2;Lote con cobro;Auto;11:50;4181
+hex_008;2;Lote con cobro;Auto;11:55;4181
+hex_008;2;Lote con cobro;Auto;12:00;4181
+hex_008;2;Lote con cobro;Auto;12:05;4181
+hex_008;2;Lote con cobro;Auto;12:10;4181
+hex_008;2;Lote con cobro;Auto;12:15;4181
+hex_008;2;Lote con cobro;Auto;12:20;4181
+hex_008;2;Lote con cobro;Auto;12:25;4181
+hex_008;2;Lote con cobro;Auto;12:30;4181
+hex_008;2;Lote con cobro;Auto;12:35;4181
+hex_008;2;Lote con cobro;Auto;12:40;4181
+hex_008;2;Lote con cobro;Auto;12:45;4181
+hex_008;2;Lote con cobro;Auto;12:50;4181
+hex_008;2;Lote con cobro;Auto;12:55;4181
+hex_008;2;Lote con cobro;Moto;11:00;2543
+hex_008;2;Lote con cobro;Moto;11:05;2543
+hex_008;2;Lote con cobro;Moto;11:10;2543
+hex_008;2;Lote con cobro;Moto;11:15;2543
+hex_008;2;Lote con cobro;Moto;11:20;2543
+hex_008;2;Lote con cobro;Moto;11:25;2543
+hex_008;2;Lote con cobro;Moto;11:30;2543
+hex_008;2;Lote con cobro;Moto;11:35;2543
+hex_008;2;Lote con cobro;Moto;11:40;2543
+hex_008;2;Lote con cobro;Moto;11:45;2543
+hex_008;2;Lote con cobro;Moto;11:50;2543
+hex_008;2;Lote con cobro;Moto;11:55;2543
+hex_008;2;Lote con cobro;Moto;12:00;2543
+hex_008;2;Lote con cobro;Moto;12:05;2543
+hex_008;2;Lote con cobro;Moto;12:10;2543
+hex_008;2;Lote con cobro;Moto;12:15;2543
+hex_008;2;Lote con cobro;Moto;12:20;2543
+hex_008;2;Lote con cobro;Moto;12:25;2543
+hex_008;2;Lote con cobro;Moto;12:30;2543
+hex_008;2;Lote con cobro;Moto;12:35;2543
+hex_008;2;Lote con cobro;Moto;12:40;2543
+hex_008;2;Lote con cobro;Moto;12:45;2543
+hex_008;2;Lote con cobro;Moto;12:50;2543
+hex_008;2;Lote con cobro;Moto;12:55;2543
+hex_008;3;Zer;Auto;11:00;4107
+hex_008;3;Zer;Auto;11:05;4107
+hex_008;3;Zer;Auto;11:10;4107
+hex_008;3;Zer;Auto;11:15;4107
+hex_008;3;Zer;Auto;11:20;4107
+hex_008;3;Zer;Auto;11:25;4107
+hex_008;3;Zer;Auto;11:30;4107
+hex_008;3;Zer;Auto;11:35;4107
+hex_008;3;Zer;Auto;11:40;4107
+hex_008;3;Zer;Auto;11:45;4107
+hex_008;3;Zer;Auto;11:50;4107
+hex_008;3;Zer;Auto;11:55;4107
+hex_008;3;Zer;Auto;12:00;4107
+hex_008;3;Zer;Auto;12:05;4107
+hex_008;3;Zer;Auto;12:10;4107
+hex_008;3;Zer;Auto;12:15;4107
+hex_008;3;Zer;Auto;12:20;4107
+hex_008;3;Zer;Auto;12:25;4107
+hex_008;3;Zer;Auto;12:30;4107
+hex_008;3;Zer;Auto;12:35;4107
+hex_008;3;Zer;Auto;12:40;4107
+hex_008;3;Zer;Auto;12:45;4107
+hex_008;3;Zer;Auto;12:50;4107
+hex_008;3;Zer;Auto;12:55;4107
+hex_008;3;Zer;Moto;11:00;2436
+hex_008;3;Zer;Moto;11:05;2436
+hex_008;3;Zer;Moto;11:10;2436
+hex_008;3;Zer;Moto;11:15;2436
+hex_008;3;Zer;Moto;11:20;2436
+hex_008;3;Zer;Moto;11:25;2436
+hex_008;3;Zer;Moto;11:30;2436
+hex_008;3;Zer;Moto;11:35;2436
+hex_008;3;Zer;Moto;11:40;2436
+hex_008;3;Zer;Moto;11:45;2436
+hex_008;3;Zer;Moto;11:50;2436
+hex_008;3;Zer;Moto;11:55;2436
+hex_008;3;Zer;Moto;12:00;2436
+hex_008;3;Zer;Moto;12:05;2436
+hex_008;3;Zer;Moto;12:10;2436
+hex_008;3;Zer;Moto;12:15;2436
+hex_008;3;Zer;Moto;12:20;2436
+hex_008;3;Zer;Moto;12:25;2436
+hex_008;3;Zer;Moto;12:30;2436
+hex_008;3;Zer;Moto;12:35;2436
+hex_008;3;Zer;Moto;12:40;2436
+hex_008;3;Zer;Moto;12:45;2436
+hex_008;3;Zer;Moto;12:50;2436
+hex_008;3;Zer;Moto;12:55;2436
+hex_009;0;Lote con cobro;Auto;11:00;4754
+hex_009;0;Lote con cobro;Auto;11:05;4754
+hex_009;0;Lote con cobro;Auto;11:10;4754
+hex_009;0;Lote con cobro;Auto;11:15;4754
+hex_009;0;Lote con cobro;Auto;11:20;4754
+hex_009;0;Lote con cobro;Auto;11:25;4754
+hex_009;0;Lote con cobro;Auto;11:30;4754
+hex_009;0;Lote con cobro;Auto;11:35;4754
+hex_009;0;Lote con cobro;Auto;11:40;4754
+hex_009;0;Lote con cobro;Auto;11:45;4754
+hex_009;0;Lote con cobro;Auto;11:50;4754
+hex_009;0;Lote con cobro;Auto;11:55;4754
+hex_009;0;Lote con cobro;Auto;12:00;4754
+hex_009;0;Lote con cobro;Auto;12:05;4754
+hex_009;0;Lote con cobro;Auto;12:10;4754
+hex_009;0;Lote con cobro;Auto;12:15;4754
+hex_009;0;Lote con cobro;Auto;12:20;4754
+hex_009;0;Lote con cobro;Auto;12:25;4754
+hex_009;0;Lote con cobro;Auto;12:30;4754
+hex_009;0;Lote con cobro;Auto;12:35;4754
+hex_009;0;Lote con cobro;Auto;12:40;4754
+hex_009;0;Lote con cobro;Auto;12:45;4754
+hex_009;0;Lote con cobro;Auto;12:50;4754
+hex_009;0;Lote con cobro;Auto;12:55;4754
+hex_009;0;Lote con cobro;Moto;11:00;2555
+hex_009;0;Lote con cobro;Moto;11:05;2555
+hex_009;0;Lote con cobro;Moto;11:10;2555
+hex_009;0;Lote con cobro;Moto;11:15;2555
+hex_009;0;Lote con cobro;Moto;11:20;2555
+hex_009;0;Lote con cobro;Moto;11:25;2555
+hex_009;0;Lote con cobro;Moto;11:30;2555
+hex_009;0;Lote con cobro;Moto;11:35;2555
+hex_009;0;Lote con cobro;Moto;11:40;2555
+hex_009;0;Lote con cobro;Moto;11:45;2555
+hex_009;0;Lote con cobro;Moto;11:50;2555
+hex_009;0;Lote con cobro;Moto;11:55;2555
+hex_009;0;Lote con cobro;Moto;12:00;2555
+hex_009;0;Lote con cobro;Moto;12:05;2555
+hex_009;0;Lote con cobro;Moto;12:10;2555
+hex_009;0;Lote con cobro;Moto;12:15;2555
+hex_009;0;Lote con cobro;Moto;12:20;2555
+hex_009;0;Lote con cobro;Moto;12:25;2555
+hex_009;0;Lote con cobro;Moto;12:30;2555
+hex_009;0;Lote con cobro;Moto;12:35;2555
+hex_009;0;Lote con cobro;Moto;12:40;2555
+hex_009;0;Lote con cobro;Moto;12:45;2555
+hex_009;0;Lote con cobro;Moto;12:50;2555
+hex_009;0;Lote con cobro;Moto;12:55;2555
+hex_009;1;Lote con cobro;Auto;11:00;3924
+hex_009;1;Lote con cobro;Auto;11:05;3924
+hex_009;1;Lote con cobro;Auto;11:10;3924
+hex_009;1;Lote con cobro;Auto;11:15;3924
+hex_009;1;Lote con cobro;Auto;11:20;3924
+hex_009;1;Lote con cobro;Auto;11:25;3924
+hex_009;1;Lote con cobro;Auto;11:30;3924
+hex_009;1;Lote con cobro;Auto;11:35;3924
+hex_009;1;Lote con cobro;Auto;11:40;3924
+hex_009;1;Lote con cobro;Auto;11:45;3924
+hex_009;1;Lote con cobro;Auto;11:50;3924
+hex_009;1;Lote con cobro;Auto;11:55;3924
+hex_009;1;Lote con cobro;Auto;12:00;3924
+hex_009;1;Lote con cobro;Auto;12:05;3924
+hex_009;1;Lote con cobro;Auto;12:10;3924
+hex_009;1;Lote con cobro;Auto;12:15;3924
+hex_009;1;Lote con cobro;Auto;12:20;3924
+hex_009;1;Lote con cobro;Auto;12:25;3924
+hex_009;1;Lote con cobro;Auto;12:30;3924
+hex_009;1;Lote con cobro;Auto;12:35;3924
+hex_009;1;Lote con cobro;Auto;12:40;3924
+hex_009;1;Lote con cobro;Auto;12:45;3924
+hex_009;1;Lote con cobro;Auto;12:50;3924
+hex_009;1;Lote con cobro;Auto;12:55;3924
+hex_009;1;Lote con cobro;Moto;11:00;2806
+hex_009;1;Lote con cobro;Moto;11:05;2806
+hex_009;1;Lote con cobro;Moto;11:10;2806
+hex_009;1;Lote con cobro;Moto;11:15;2806
+hex_009;1;Lote con cobro;Moto;11:20;2806
+hex_009;1;Lote con cobro;Moto;11:25;2806
+hex_009;1;Lote con cobro;Moto;11:30;2806
+hex_009;1;Lote con cobro;Moto;11:35;2806
+hex_009;1;Lote con cobro;Moto;11:40;2806
+hex_009;1;Lote con cobro;Moto;11:45;2806
+hex_009;1;Lote con cobro;Moto;11:50;2806
+hex_009;1;Lote con cobro;Moto;11:55;2806
+hex_009;1;Lote con cobro;Moto;12:00;2806
+hex_009;1;Lote con cobro;Moto;12:05;2806
+hex_009;1;Lote con cobro;Moto;12:10;2806
+hex_009;1;Lote con cobro;Moto;12:15;2806
+hex_009;1;Lote con cobro;Moto;12:20;2806
+hex_009;1;Lote con cobro;Moto;12:25;2806
+hex_009;1;Lote con cobro;Moto;12:30;2806
+hex_009;1;Lote con cobro;Moto;12:35;2806
+hex_009;1;Lote con cobro;Moto;12:40;2806
+hex_009;1;Lote con cobro;Moto;12:45;2806
+hex_009;1;Lote con cobro;Moto;12:50;2806
+hex_009;1;Lote con cobro;Moto;12:55;2806
+hex_009;2;Lote con cobro;Auto;11:00;3665
+hex_009;2;Lote con cobro;Auto;11:05;3665
+hex_009;2;Lote con cobro;Auto;11:10;3665
+hex_009;2;Lote con cobro;Auto;11:15;3665
+hex_009;2;Lote con cobro;Auto;11:20;3665
+hex_009;2;Lote con cobro;Auto;11:25;3665
+hex_009;2;Lote con cobro;Auto;11:30;3665
+hex_009;2;Lote con cobro;Auto;11:35;3665
+hex_009;2;Lote con cobro;Auto;11:40;3665
+hex_009;2;Lote con cobro;Auto;11:45;3665
+hex_009;2;Lote con cobro;Auto;11:50;3665
+hex_009;2;Lote con cobro;Auto;11:55;3665
+hex_009;2;Lote con cobro;Auto;12:00;3665
+hex_009;2;Lote con cobro;Auto;12:05;3665
+hex_009;2;Lote con cobro;Auto;12:10;3665
+hex_009;2;Lote con cobro;Auto;12:15;3665
+hex_009;2;Lote con cobro;Auto;12:20;3665
+hex_009;2;Lote con cobro;Auto;12:25;3665
+hex_009;2;Lote con cobro;Auto;12:30;3665
+hex_009;2;Lote con cobro;Auto;12:35;3665
+hex_009;2;Lote con cobro;Auto;12:40;3665
+hex_009;2;Lote con cobro;Auto;12:45;3665
+hex_009;2;Lote con cobro;Auto;12:50;3665
+hex_009;2;Lote con cobro;Auto;12:55;3665
+hex_009;2;Lote con cobro;Moto;11:00;2635
+hex_009;2;Lote con cobro;Moto;11:05;2635
+hex_009;2;Lote con cobro;Moto;11:10;2635
+hex_009;2;Lote con cobro;Moto;11:15;2635
+hex_009;2;Lote con cobro;Moto;11:20;2635
+hex_009;2;Lote con cobro;Moto;11:25;2635
+hex_009;2;Lote con cobro;Moto;11:30;2635
+hex_009;2;Lote con cobro;Moto;11:35;2635
+hex_009;2;Lote con cobro;Moto;11:40;2635
+hex_009;2;Lote con cobro;Moto;11:45;2635
+hex_009;2;Lote con cobro;Moto;11:50;2635
+hex_009;2;Lote con cobro;Moto;11:55;2635
+hex_009;2;Lote con cobro;Moto;12:00;2635
+hex_009;2;Lote con cobro;Moto;12:05;2635
+hex_009;2;Lote con cobro;Moto;12:10;2635
+hex_009;2;Lote con cobro;Moto;12:15;2635
+hex_009;2;Lote con cobro;Moto;12:20;2635
+hex_009;2;Lote con cobro;Moto;12:25;2635
+hex_009;2;Lote con cobro;Moto;12:30;2635
+hex_009;2;Lote con cobro;Moto;12:35;2635
+hex_009;2;Lote con cobro;Moto;12:40;2635
+hex_009;2;Lote con cobro;Moto;12:45;2635
+hex_009;2;Lote con cobro;Moto;12:50;2635
+hex_009;2;Lote con cobro;Moto;12:55;2635
+hex_010;0;Lote con cobro;Auto;11:00;3612
+hex_010;0;Lote con cobro;Auto;11:05;3612
+hex_010;0;Lote con cobro;Auto;11:10;3612
+hex_010;0;Lote con cobro;Auto;11:15;3612
+hex_010;0;Lote con cobro;Auto;11:20;3612
+hex_010;0;Lote con cobro;Auto;11:25;3612
+hex_010;0;Lote con cobro;Auto;11:30;3612
+hex_010;0;Lote con cobro;Auto;11:35;3612
+hex_010;0;Lote con cobro;Auto;11:40;3612
+hex_010;0;Lote con cobro;Auto;11:45;3612
+hex_010;0;Lote con cobro;Auto;11:50;3612
+hex_010;0;Lote con cobro;Auto;11:55;3612
+hex_010;0;Lote con cobro;Auto;12:00;3612
+hex_010;0;Lote con cobro;Auto;12:05;3612
+hex_010;0;Lote con cobro;Auto;12:10;3612
+hex_010;0;Lote con cobro;Auto;12:15;3612
+hex_010;0;Lote con cobro;Auto;12:20;3612
+hex_010;0;Lote con cobro;Auto;12:25;3612
+hex_010;0;Lote con cobro;Auto;12:30;3612
+hex_010;0;Lote con cobro;Auto;12:35;3612
+hex_010;0;Lote con cobro;Auto;12:40;3612
+hex_010;0;Lote con cobro;Auto;12:45;3612
+hex_010;0;Lote con cobro;Auto;12:50;3612
+hex_010;0;Lote con cobro;Auto;12:55;3612
+hex_010;0;Lote con cobro;Moto;11:00;2527
+hex_010;0;Lote con cobro;Moto;11:05;2527
+hex_010;0;Lote con cobro;Moto;11:10;2527
+hex_010;0;Lote con cobro;Moto;11:15;2527
+hex_010;0;Lote con cobro;Moto;11:20;2527
+hex_010;0;Lote con cobro;Moto;11:25;2527
+hex_010;0;Lote con cobro;Moto;11:30;2527
+hex_010;0;Lote con cobro;Moto;11:35;2527
+hex_010;0;Lote con cobro;Moto;11:40;2527
+hex_010;0;Lote con cobro;Moto;11:45;2527
+hex_010;0;Lote con cobro;Moto;11:50;2527
+hex_010;0;Lote con cobro;Moto;11:55;2527
+hex_010;0;Lote con cobro;Moto;12:00;2527
+hex_010;0;Lote con cobro;Moto;12:05;2527
+hex_010;0;Lote con cobro;Moto;12:10;2527
+hex_010;0;Lote con cobro;Moto;12:15;2527
+hex_010;0;Lote con cobro;Moto;12:20;2527
+hex_010;0;Lote con cobro;Moto;12:25;2527
+hex_010;0;Lote con cobro;Moto;12:30;2527
+hex_010;0;Lote con cobro;Moto;12:35;2527
+hex_010;0;Lote con cobro;Moto;12:40;2527
+hex_010;0;Lote con cobro;Moto;12:45;2527
+hex_010;0;Lote con cobro;Moto;12:50;2527
+hex_010;0;Lote con cobro;Moto;12:55;2527
+hex_010;1;Lote con cobro;Auto;11:00;4245
+hex_010;1;Lote con cobro;Auto;11:05;4245
+hex_010;1;Lote con cobro;Auto;11:10;4245
+hex_010;1;Lote con cobro;Auto;11:15;4245
+hex_010;1;Lote con cobro;Auto;11:20;4245
+hex_010;1;Lote con cobro;Auto;11:25;4245
+hex_010;1;Lote con cobro;Auto;11:30;4245
+hex_010;1;Lote con cobro;Auto;11:35;4245
+hex_010;1;Lote con cobro;Auto;11:40;4245
+hex_010;1;Lote con cobro;Auto;11:45;4245
+hex_010;1;Lote con cobro;Auto;11:50;4245
+hex_010;1;Lote con cobro;Auto;11:55;4245
+hex_010;1;Lote con cobro;Auto;12:00;4245
+hex_010;1;Lote con cobro;Auto;12:05;4245
+hex_010;1;Lote con cobro;Auto;12:10;4245
+hex_010;1;Lote con cobro;Auto;12:15;4245
+hex_010;1;Lote con cobro;Auto;12:20;4245
+hex_010;1;Lote con cobro;Auto;12:25;4245
+hex_010;1;Lote con cobro;Auto;12:30;4245
+hex_010;1;Lote con cobro;Auto;12:35;4245
+hex_010;1;Lote con cobro;Auto;12:40;4245
+hex_010;1;Lote con cobro;Auto;12:45;4245
+hex_010;1;Lote con cobro;Auto;12:50;4245
+hex_010;1;Lote con cobro;Auto;12:55;4245
+hex_010;1;Lote con cobro;Moto;11:00;2909
+hex_010;1;Lote con cobro;Moto;11:05;2909
+hex_010;1;Lote con cobro;Moto;11:10;2909
+hex_010;1;Lote con cobro;Moto;11:15;2909
+hex_010;1;Lote con cobro;Moto;11:20;2909
+hex_010;1;Lote con cobro;Moto;11:25;2909
+hex_010;1;Lote con cobro;Moto;11:30;2909
+hex_010;1;Lote con cobro;Moto;11:35;2909
+hex_010;1;Lote con cobro;Moto;11:40;2909
+hex_010;1;Lote con cobro;Moto;11:45;2909
+hex_010;1;Lote con cobro;Moto;11:50;2909
+hex_010;1;Lote con cobro;Moto;11:55;2909
+hex_010;1;Lote con cobro;Moto;12:00;2909
+hex_010;1;Lote con cobro;Moto;12:05;2909
+hex_010;1;Lote con cobro;Moto;12:10;2909
+hex_010;1;Lote con cobro;Moto;12:15;2909
+hex_010;1;Lote con cobro;Moto;12:20;2909
+hex_010;1;Lote con cobro;Moto;12:25;2909
+hex_010;1;Lote con cobro;Moto;12:30;2909
+hex_010;1;Lote con cobro;Moto;12:35;2909
+hex_010;1;Lote con cobro;Moto;12:40;2909
+hex_010;1;Lote con cobro;Moto;12:45;2909
+hex_010;1;Lote con cobro;Moto;12:50;2909
+hex_010;1;Lote con cobro;Moto;12:55;2909
+hex_010;2;Zer;Auto;11:00;3727
+hex_010;2;Zer;Auto;11:05;3727
+hex_010;2;Zer;Auto;11:10;3727
+hex_010;2;Zer;Auto;11:15;3727
+hex_010;2;Zer;Auto;11:20;3727
+hex_010;2;Zer;Auto;11:25;3727
+hex_010;2;Zer;Auto;11:30;3727
+hex_010;2;Zer;Auto;11:35;3727
+hex_010;2;Zer;Auto;11:40;3727
+hex_010;2;Zer;Auto;11:45;3727
+hex_010;2;Zer;Auto;11:50;3727
+hex_010;2;Zer;Auto;11:55;3727
+hex_010;2;Zer;Auto;12:00;3727
+hex_010;2;Zer;Auto;12:05;3727
+hex_010;2;Zer;Auto;12:10;3727
+hex_010;2;Zer;Auto;12:15;3727
+hex_010;2;Zer;Auto;12:20;3727
+hex_010;2;Zer;Auto;12:25;3727
+hex_010;2;Zer;Auto;12:30;3727
+hex_010;2;Zer;Auto;12:35;3727
+hex_010;2;Zer;Auto;12:40;3727
+hex_010;2;Zer;Auto;12:45;3727
+hex_010;2;Zer;Auto;12:50;3727
+hex_010;2;Zer;Auto;12:55;3727
+hex_010;2;Zer;Moto;11:00;2392
+hex_010;2;Zer;Moto;11:05;2392
+hex_010;2;Zer;Moto;11:10;2392
+hex_010;2;Zer;Moto;11:15;2392
+hex_010;2;Zer;Moto;11:20;2392
+hex_010;2;Zer;Moto;11:25;2392
+hex_010;2;Zer;Moto;11:30;2392
+hex_010;2;Zer;Moto;11:35;2392
+hex_010;2;Zer;Moto;11:40;2392
+hex_010;2;Zer;Moto;11:45;2392
+hex_010;2;Zer;Moto;11:50;2392
+hex_010;2;Zer;Moto;11:55;2392
+hex_010;2;Zer;Moto;12:00;2392
+hex_010;2;Zer;Moto;12:05;2392
+hex_010;2;Zer;Moto;12:10;2392
+hex_010;2;Zer;Moto;12:15;2392
+hex_010;2;Zer;Moto;12:20;2392
+hex_010;2;Zer;Moto;12:25;2392
+hex_010;2;Zer;Moto;12:30;2392
+hex_010;2;Zer;Moto;12:35;2392
+hex_010;2;Zer;Moto;12:40;2392
+hex_010;2;Zer;Moto;12:45;2392
+hex_010;2;Zer;Moto;12:50;2392
+hex_010;2;Zer;Moto;12:55;2392
+hex_011;0;Lote gratuito;Auto;11:00;$ -   
+hex_011;0;Lote gratuito;Auto;11:05;$ -   
+hex_011;0;Lote gratuito;Auto;11:10;$ -   
+hex_011;0;Lote gratuito;Auto;11:15;$ -   
+hex_011;0;Lote gratuito;Auto;11:20;$ -   
+hex_011;0;Lote gratuito;Auto;11:25;$ -   
+hex_011;0;Lote gratuito;Auto;11:30;$ -   
+hex_011;0;Lote gratuito;Auto;11:35;$ -   
+hex_011;0;Lote gratuito;Auto;11:40;$ -   
+hex_011;0;Lote gratuito;Auto;11:45;$ -   
+hex_011;0;Lote gratuito;Auto;11:50;$ -   
+hex_011;0;Lote gratuito;Auto;11:55;$ -   
+hex_011;0;Lote gratuito;Auto;12:00;$ -   
+hex_011;0;Lote gratuito;Auto;12:05;$ -   
+hex_011;0;Lote gratuito;Auto;12:10;$ -   
+hex_011;0;Lote gratuito;Auto;12:15;$ -   
+hex_011;0;Lote gratuito;Auto;12:20;$ -   
+hex_011;0;Lote gratuito;Auto;12:25;$ -   
+hex_011;0;Lote gratuito;Auto;12:30;$ -   
+hex_011;0;Lote gratuito;Auto;12:35;$ -   
+hex_011;0;Lote gratuito;Auto;12:40;$ -   
+hex_011;0;Lote gratuito;Auto;12:45;$ -   
+hex_011;0;Lote gratuito;Auto;12:50;$ -   
+hex_011;0;Lote gratuito;Auto;12:55;$ -   
+hex_011;0;Lote gratuito;Moto;11:00;$ -   
+hex_011;0;Lote gratuito;Moto;11:05;$ -   
+hex_011;0;Lote gratuito;Moto;11:10;$ -   
+hex_011;0;Lote gratuito;Moto;11:15;$ -   
+hex_011;0;Lote gratuito;Moto;11:20;$ -   
+hex_011;0;Lote gratuito;Moto;11:25;$ -   
+hex_011;0;Lote gratuito;Moto;11:30;$ -   
+hex_011;0;Lote gratuito;Moto;11:35;$ -   
+hex_011;0;Lote gratuito;Moto;11:40;$ -   
+hex_011;0;Lote gratuito;Moto;11:45;$ -   
+hex_011;0;Lote gratuito;Moto;11:50;$ -   
+hex_011;0;Lote gratuito;Moto;11:55;$ -   
+hex_011;0;Lote gratuito;Moto;12:00;$ -   
+hex_011;0;Lote gratuito;Moto;12:05;$ -   
+hex_011;0;Lote gratuito;Moto;12:10;$ -   
+hex_011;0;Lote gratuito;Moto;12:15;$ -   
+hex_011;0;Lote gratuito;Moto;12:20;$ -   
+hex_011;0;Lote gratuito;Moto;12:25;$ -   
+hex_011;0;Lote gratuito;Moto;12:30;$ -   
+hex_011;0;Lote gratuito;Moto;12:35;$ -   
+hex_011;0;Lote gratuito;Moto;12:40;$ -   
+hex_011;0;Lote gratuito;Moto;12:45;$ -   
+hex_011;0;Lote gratuito;Moto;12:50;$ -   
+hex_011;0;Lote gratuito;Moto;12:55;$ -   
+hex_011;1;Lote gratuito;Auto;11:00;$ -   
+hex_011;1;Lote gratuito;Auto;11:05;$ -   
+hex_011;1;Lote gratuito;Auto;11:10;$ -   
+hex_011;1;Lote gratuito;Auto;11:15;$ -   
+hex_011;1;Lote gratuito;Auto;11:20;$ -   
+hex_011;1;Lote gratuito;Auto;11:25;$ -   
+hex_011;1;Lote gratuito;Auto;11:30;$ -   
+hex_011;1;Lote gratuito;Auto;11:35;$ -   
+hex_011;1;Lote gratuito;Auto;11:40;$ -   
+hex_011;1;Lote gratuito;Auto;11:45;$ -   
+hex_011;1;Lote gratuito;Auto;11:50;$ -   
+hex_011;1;Lote gratuito;Auto;11:55;$ -   
+hex_011;1;Lote gratuito;Auto;12:00;$ -   
+hex_011;1;Lote gratuito;Auto;12:05;$ -   
+hex_011;1;Lote gratuito;Auto;12:10;$ -   
+hex_011;1;Lote gratuito;Auto;12:15;$ -   
+hex_011;1;Lote gratuito;Auto;12:20;$ -   
+hex_011;1;Lote gratuito;Auto;12:25;$ -   
+hex_011;1;Lote gratuito;Auto;12:30;$ -   
+hex_011;1;Lote gratuito;Auto;12:35;$ -   
+hex_011;1;Lote gratuito;Auto;12:40;$ -   
+hex_011;1;Lote gratuito;Auto;12:45;$ -   
+hex_011;1;Lote gratuito;Auto;12:50;$ -   
+hex_011;1;Lote gratuito;Auto;12:55;$ -   
+hex_011;1;Lote gratuito;Moto;11:00;$ -   
+hex_011;1;Lote gratuito;Moto;11:05;$ -   
+hex_011;1;Lote gratuito;Moto;11:10;$ -   
+hex_011;1;Lote gratuito;Moto;11:15;$ -   
+hex_011;1;Lote gratuito;Moto;11:20;$ -   
+hex_011;1;Lote gratuito;Moto;11:25;$ -   
+hex_011;1;Lote gratuito;Moto;11:30;$ -   
+hex_011;1;Lote gratuito;Moto;11:35;$ -   
+hex_011;1;Lote gratuito;Moto;11:40;$ -   
+hex_011;1;Lote gratuito;Moto;11:45;$ -   
+hex_011;1;Lote gratuito;Moto;11:50;$ -   
+hex_011;1;Lote gratuito;Moto;11:55;$ -   
+hex_011;1;Lote gratuito;Moto;12:00;$ -   
+hex_011;1;Lote gratuito;Moto;12:05;$ -   
+hex_011;1;Lote gratuito;Moto;12:10;$ -   
+hex_011;1;Lote gratuito;Moto;12:15;$ -   
+hex_011;1;Lote gratuito;Moto;12:20;$ -   
+hex_011;1;Lote gratuito;Moto;12:25;$ -   
+hex_011;1;Lote gratuito;Moto;12:30;$ -   
+hex_011;1;Lote gratuito;Moto;12:35;$ -   
+hex_011;1;Lote gratuito;Moto;12:40;$ -   
+hex_011;1;Lote gratuito;Moto;12:45;$ -   
+hex_011;1;Lote gratuito;Moto;12:50;$ -   
+hex_011;1;Lote gratuito;Moto;12:55;$ -   
+hex_011;2;Lote con cobro;Auto;11:00;4644
+hex_011;2;Lote con cobro;Auto;11:05;4644
+hex_011;2;Lote con cobro;Auto;11:10;4644
+hex_011;2;Lote con cobro;Auto;11:15;4644
+hex_011;2;Lote con cobro;Auto;11:20;4644
+hex_011;2;Lote con cobro;Auto;11:25;4644
+hex_011;2;Lote con cobro;Auto;11:30;4644
+hex_011;2;Lote con cobro;Auto;11:35;4644
+hex_011;2;Lote con cobro;Auto;11:40;4644
+hex_011;2;Lote con cobro;Auto;11:45;4644
+hex_011;2;Lote con cobro;Auto;11:50;4644
+hex_011;2;Lote con cobro;Auto;11:55;4644
+hex_011;2;Lote con cobro;Auto;12:00;4644
+hex_011;2;Lote con cobro;Auto;12:05;4644
+hex_011;2;Lote con cobro;Auto;12:10;4644
+hex_011;2;Lote con cobro;Auto;12:15;4644
+hex_011;2;Lote con cobro;Auto;12:20;4644
+hex_011;2;Lote con cobro;Auto;12:25;4644
+hex_011;2;Lote con cobro;Auto;12:30;4644
+hex_011;2;Lote con cobro;Auto;12:35;4644
+hex_011;2;Lote con cobro;Auto;12:40;4644
+hex_011;2;Lote con cobro;Auto;12:45;4644
+hex_011;2;Lote con cobro;Auto;12:50;4644
+hex_011;2;Lote con cobro;Auto;12:55;4644
+hex_011;2;Lote con cobro;Moto;11:00;2721
+hex_011;2;Lote con cobro;Moto;11:05;2721
+hex_011;2;Lote con cobro;Moto;11:10;2721
+hex_011;2;Lote con cobro;Moto;11:15;2721
+hex_011;2;Lote con cobro;Moto;11:20;2721
+hex_011;2;Lote con cobro;Moto;11:25;2721
+hex_011;2;Lote con cobro;Moto;11:30;2721
+hex_011;2;Lote con cobro;Moto;11:35;2721
+hex_011;2;Lote con cobro;Moto;11:40;2721
+hex_011;2;Lote con cobro;Moto;11:45;2721
+hex_011;2;Lote con cobro;Moto;11:50;2721
+hex_011;2;Lote con cobro;Moto;11:55;2721
+hex_011;2;Lote con cobro;Moto;12:00;2721
+hex_011;2;Lote con cobro;Moto;12:05;2721
+hex_011;2;Lote con cobro;Moto;12:10;2721
+hex_011;2;Lote con cobro;Moto;12:15;2721
+hex_011;2;Lote con cobro;Moto;12:20;2721
+hex_011;2;Lote con cobro;Moto;12:25;2721
+hex_011;2;Lote con cobro;Moto;12:30;2721
+hex_011;2;Lote con cobro;Moto;12:35;2721
+hex_011;2;Lote con cobro;Moto;12:40;2721
+hex_011;2;Lote con cobro;Moto;12:45;2721
+hex_011;2;Lote con cobro;Moto;12:50;2721
+hex_011;2;Lote con cobro;Moto;12:55;2721
+hex_012;0;Lote con cobro;Auto;11:00;4952
+hex_012;0;Lote con cobro;Auto;11:05;4952
+hex_012;0;Lote con cobro;Auto;11:10;4952
+hex_012;0;Lote con cobro;Auto;11:15;4952
+hex_012;0;Lote con cobro;Auto;11:20;4952
+hex_012;0;Lote con cobro;Auto;11:25;4952
+hex_012;0;Lote con cobro;Auto;11:30;4952
+hex_012;0;Lote con cobro;Auto;11:35;4952
+hex_012;0;Lote con cobro;Auto;11:40;4952
+hex_012;0;Lote con cobro;Auto;11:45;4952
+hex_012;0;Lote con cobro;Auto;11:50;4952
+hex_012;0;Lote con cobro;Auto;11:55;4952
+hex_012;0;Lote con cobro;Auto;12:00;4952
+hex_012;0;Lote con cobro;Auto;12:05;4952
+hex_012;0;Lote con cobro;Auto;12:10;4952
+hex_012;0;Lote con cobro;Auto;12:15;4952
+hex_012;0;Lote con cobro;Auto;12:20;4952
+hex_012;0;Lote con cobro;Auto;12:25;4952
+hex_012;0;Lote con cobro;Auto;12:30;4952
+hex_012;0;Lote con cobro;Auto;12:35;4952
+hex_012;0;Lote con cobro;Auto;12:40;4952
+hex_012;0;Lote con cobro;Auto;12:45;4952
+hex_012;0;Lote con cobro;Auto;12:50;4952
+hex_012;0;Lote con cobro;Auto;12:55;4952
+hex_012;0;Lote con cobro;Moto;11:00;2792
+hex_012;0;Lote con cobro;Moto;11:05;2792
+hex_012;0;Lote con cobro;Moto;11:10;2792
+hex_012;0;Lote con cobro;Moto;11:15;2792
+hex_012;0;Lote con cobro;Moto;11:20;2792
+hex_012;0;Lote con cobro;Moto;11:25;2792
+hex_012;0;Lote con cobro;Moto;11:30;2792
+hex_012;0;Lote con cobro;Moto;11:35;2792
+hex_012;0;Lote con cobro;Moto;11:40;2792
+hex_012;0;Lote con cobro;Moto;11:45;2792
+hex_012;0;Lote con cobro;Moto;11:50;2792
+hex_012;0;Lote con cobro;Moto;11:55;2792
+hex_012;0;Lote con cobro;Moto;12:00;2792
+hex_012;0;Lote con cobro;Moto;12:05;2792
+hex_012;0;Lote con cobro;Moto;12:10;2792
+hex_012;0;Lote con cobro;Moto;12:15;2792
+hex_012;0;Lote con cobro;Moto;12:20;2792
+hex_012;0;Lote con cobro;Moto;12:25;2792
+hex_012;0;Lote con cobro;Moto;12:30;2792
+hex_012;0;Lote con cobro;Moto;12:35;2792
+hex_012;0;Lote con cobro;Moto;12:40;2792
+hex_012;0;Lote con cobro;Moto;12:45;2792
+hex_012;0;Lote con cobro;Moto;12:50;2792
+hex_012;0;Lote con cobro;Moto;12:55;2792
+hex_013;0;Zer;Auto;11:00;4185
+hex_013;0;Zer;Auto;11:05;4185
+hex_013;0;Zer;Auto;11:10;4185
+hex_013;0;Zer;Auto;11:15;4185
+hex_013;0;Zer;Auto;11:20;4185
+hex_013;0;Zer;Auto;11:25;4185
+hex_013;0;Zer;Auto;11:30;4185
+hex_013;0;Zer;Auto;11:35;4185
+hex_013;0;Zer;Auto;11:40;4185
+hex_013;0;Zer;Auto;11:45;4185
+hex_013;0;Zer;Auto;11:50;4185
+hex_013;0;Zer;Auto;11:55;4185
+hex_013;0;Zer;Auto;12:00;4185
+hex_013;0;Zer;Auto;12:05;4185
+hex_013;0;Zer;Auto;12:10;4185
+hex_013;0;Zer;Auto;12:15;4185
+hex_013;0;Zer;Auto;12:20;4185
+hex_013;0;Zer;Auto;12:25;4185
+hex_013;0;Zer;Auto;12:30;4185
+hex_013;0;Zer;Auto;12:35;4185
+hex_013;0;Zer;Auto;12:40;4185
+hex_013;0;Zer;Auto;12:45;4185
+hex_013;0;Zer;Auto;12:50;4185
+hex_013;0;Zer;Auto;12:55;4185
+hex_013;0;Zer;Moto;11:00;2244
+hex_013;0;Zer;Moto;11:05;2244
+hex_013;0;Zer;Moto;11:10;2244
+hex_013;0;Zer;Moto;11:15;2244
+hex_013;0;Zer;Moto;11:20;2244
+hex_013;0;Zer;Moto;11:25;2244
+hex_013;0;Zer;Moto;11:30;2244
+hex_013;0;Zer;Moto;11:35;2244
+hex_013;0;Zer;Moto;11:40;2244
+hex_013;0;Zer;Moto;11:45;2244
+hex_013;0;Zer;Moto;11:50;2244
+hex_013;0;Zer;Moto;11:55;2244
+hex_013;0;Zer;Moto;12:00;2244
+hex_013;0;Zer;Moto;12:05;2244
+hex_013;0;Zer;Moto;12:10;2244
+hex_013;0;Zer;Moto;12:15;2244
+hex_013;0;Zer;Moto;12:20;2244
+hex_013;0;Zer;Moto;12:25;2244
+hex_013;0;Zer;Moto;12:30;2244
+hex_013;0;Zer;Moto;12:35;2244
+hex_013;0;Zer;Moto;12:40;2244
+hex_013;0;Zer;Moto;12:45;2244
+hex_013;0;Zer;Moto;12:50;2244
+hex_013;0;Zer;Moto;12:55;2244
+hex_013;1;Lote con cobro;Auto;11:00;3732
+hex_013;1;Lote con cobro;Auto;11:05;3732
+hex_013;1;Lote con cobro;Auto;11:10;3732
+hex_013;1;Lote con cobro;Auto;11:15;3732
+hex_013;1;Lote con cobro;Auto;11:20;3732
+hex_013;1;Lote con cobro;Auto;11:25;3732
+hex_013;1;Lote con cobro;Auto;11:30;3732
+hex_013;1;Lote con cobro;Auto;11:35;3732
+hex_013;1;Lote con cobro;Auto;11:40;3732
+hex_013;1;Lote con cobro;Auto;11:45;3732
+hex_013;1;Lote con cobro;Auto;11:50;3732
+hex_013;1;Lote con cobro;Auto;11:55;3732
+hex_013;1;Lote con cobro;Auto;12:00;3732
+hex_013;1;Lote con cobro;Auto;12:05;3732
+hex_013;1;Lote con cobro;Auto;12:10;3732
+hex_013;1;Lote con cobro;Auto;12:15;3732
+hex_013;1;Lote con cobro;Auto;12:20;3732
+hex_013;1;Lote con cobro;Auto;12:25;3732
+hex_013;1;Lote con cobro;Auto;12:30;3732
+hex_013;1;Lote con cobro;Auto;12:35;3732
+hex_013;1;Lote con cobro;Auto;12:40;3732
+hex_013;1;Lote con cobro;Auto;12:45;3732
+hex_013;1;Lote con cobro;Auto;12:50;3732
+hex_013;1;Lote con cobro;Auto;12:55;3732
+hex_013;1;Lote con cobro;Moto;11:00;2664
+hex_013;1;Lote con cobro;Moto;11:05;2664
+hex_013;1;Lote con cobro;Moto;11:10;2664
+hex_013;1;Lote con cobro;Moto;11:15;2664
+hex_013;1;Lote con cobro;Moto;11:20;2664
+hex_013;1;Lote con cobro;Moto;11:25;2664
+hex_013;1;Lote con cobro;Moto;11:30;2664
+hex_013;1;Lote con cobro;Moto;11:35;2664
+hex_013;1;Lote con cobro;Moto;11:40;2664
+hex_013;1;Lote con cobro;Moto;11:45;2664
+hex_013;1;Lote con cobro;Moto;11:50;2664
+hex_013;1;Lote con cobro;Moto;11:55;2664
+hex_013;1;Lote con cobro;Moto;12:00;2664
+hex_013;1;Lote con cobro;Moto;12:05;2664
+hex_013;1;Lote con cobro;Moto;12:10;2664
+hex_013;1;Lote con cobro;Moto;12:15;2664
+hex_013;1;Lote con cobro;Moto;12:20;2664
+hex_013;1;Lote con cobro;Moto;12:25;2664
+hex_013;1;Lote con cobro;Moto;12:30;2664
+hex_013;1;Lote con cobro;Moto;12:35;2664
+hex_013;1;Lote con cobro;Moto;12:40;2664
+hex_013;1;Lote con cobro;Moto;12:45;2664
+hex_013;1;Lote con cobro;Moto;12:50;2664
+hex_013;1;Lote con cobro;Moto;12:55;2664
+hex_014;0;Lote con cobro;Auto;11:00;4688
+hex_014;0;Lote con cobro;Auto;11:05;4688
+hex_014;0;Lote con cobro;Auto;11:10;4688
+hex_014;0;Lote con cobro;Auto;11:15;4688
+hex_014;0;Lote con cobro;Auto;11:20;4688
+hex_014;0;Lote con cobro;Auto;11:25;4688
+hex_014;0;Lote con cobro;Auto;11:30;4688
+hex_014;0;Lote con cobro;Auto;11:35;4688
+hex_014;0;Lote con cobro;Auto;11:40;4688
+hex_014;0;Lote con cobro;Auto;11:45;4688
+hex_014;0;Lote con cobro;Auto;11:50;4688
+hex_014;0;Lote con cobro;Auto;11:55;4688
+hex_014;0;Lote con cobro;Auto;12:00;4688
+hex_014;0;Lote con cobro;Auto;12:05;4688
+hex_014;0;Lote con cobro;Auto;12:10;4688
+hex_014;0;Lote con cobro;Auto;12:15;4688
+hex_014;0;Lote con cobro;Auto;12:20;4688
+hex_014;0;Lote con cobro;Auto;12:25;4688
+hex_014;0;Lote con cobro;Auto;12:30;4688
+hex_014;0;Lote con cobro;Auto;12:35;4688
+hex_014;0;Lote con cobro;Auto;12:40;4688
+hex_014;0;Lote con cobro;Auto;12:45;4688
+hex_014;0;Lote con cobro;Auto;12:50;4688
+hex_014;0;Lote con cobro;Auto;12:55;4688
+hex_014;0;Lote con cobro;Moto;11:00;2892
+hex_014;0;Lote con cobro;Moto;11:05;2892
+hex_014;0;Lote con cobro;Moto;11:10;2892
+hex_014;0;Lote con cobro;Moto;11:15;2892
+hex_014;0;Lote con cobro;Moto;11:20;2892
+hex_014;0;Lote con cobro;Moto;11:25;2892
+hex_014;0;Lote con cobro;Moto;11:30;2892
+hex_014;0;Lote con cobro;Moto;11:35;2892
+hex_014;0;Lote con cobro;Moto;11:40;2892
+hex_014;0;Lote con cobro;Moto;11:45;2892
+hex_014;0;Lote con cobro;Moto;11:50;2892
+hex_014;0;Lote con cobro;Moto;11:55;2892
+hex_014;0;Lote con cobro;Moto;12:00;2892
+hex_014;0;Lote con cobro;Moto;12:05;2892
+hex_014;0;Lote con cobro;Moto;12:10;2892
+hex_014;0;Lote con cobro;Moto;12:15;2892
+hex_014;0;Lote con cobro;Moto;12:20;2892
+hex_014;0;Lote con cobro;Moto;12:25;2892
+hex_014;0;Lote con cobro;Moto;12:30;2892
+hex_014;0;Lote con cobro;Moto;12:35;2892
+hex_014;0;Lote con cobro;Moto;12:40;2892
+hex_014;0;Lote con cobro;Moto;12:45;2892
+hex_014;0;Lote con cobro;Moto;12:50;2892
+hex_014;0;Lote con cobro;Moto;12:55;2892
+hex_014;1;Lote con cobro;Auto;11:00;3929
+hex_014;1;Lote con cobro;Auto;11:05;3929
+hex_014;1;Lote con cobro;Auto;11:10;3929
+hex_014;1;Lote con cobro;Auto;11:15;3929
+hex_014;1;Lote con cobro;Auto;11:20;3929
+hex_014;1;Lote con cobro;Auto;11:25;3929
+hex_014;1;Lote con cobro;Auto;11:30;3929
+hex_014;1;Lote con cobro;Auto;11:35;3929
+hex_014;1;Lote con cobro;Auto;11:40;3929
+hex_014;1;Lote con cobro;Auto;11:45;3929
+hex_014;1;Lote con cobro;Auto;11:50;3929
+hex_014;1;Lote con cobro;Auto;11:55;3929
+hex_014;1;Lote con cobro;Auto;12:00;3929
+hex_014;1;Lote con cobro;Auto;12:05;3929
+hex_014;1;Lote con cobro;Auto;12:10;3929
+hex_014;1;Lote con cobro;Auto;12:15;3929
+hex_014;1;Lote con cobro;Auto;12:20;3929
+hex_014;1;Lote con cobro;Auto;12:25;3929
+hex_014;1;Lote con cobro;Auto;12:30;3929
+hex_014;1;Lote con cobro;Auto;12:35;3929
+hex_014;1;Lote con cobro;Auto;12:40;3929
+hex_014;1;Lote con cobro;Auto;12:45;3929
+hex_014;1;Lote con cobro;Auto;12:50;3929
+hex_014;1;Lote con cobro;Auto;12:55;3929
+hex_014;1;Lote con cobro;Moto;11:00;2771
+hex_014;1;Lote con cobro;Moto;11:05;2771
+hex_014;1;Lote con cobro;Moto;11:10;2771
+hex_014;1;Lote con cobro;Moto;11:15;2771
+hex_014;1;Lote con cobro;Moto;11:20;2771
+hex_014;1;Lote con cobro;Moto;11:25;2771
+hex_014;1;Lote con cobro;Moto;11:30;2771
+hex_014;1;Lote con cobro;Moto;11:35;2771
+hex_014;1;Lote con cobro;Moto;11:40;2771
+hex_014;1;Lote con cobro;Moto;11:45;2771
+hex_014;1;Lote con cobro;Moto;11:50;2771
+hex_014;1;Lote con cobro;Moto;11:55;2771
+hex_014;1;Lote con cobro;Moto;12:00;2771
+hex_014;1;Lote con cobro;Moto;12:05;2771
+hex_014;1;Lote con cobro;Moto;12:10;2771
+hex_014;1;Lote con cobro;Moto;12:15;2771
+hex_014;1;Lote con cobro;Moto;12:20;2771
+hex_014;1;Lote con cobro;Moto;12:25;2771
+hex_014;1;Lote con cobro;Moto;12:30;2771
+hex_014;1;Lote con cobro;Moto;12:35;2771
+hex_014;1;Lote con cobro;Moto;12:40;2771
+hex_014;1;Lote con cobro;Moto;12:45;2771
+hex_014;1;Lote con cobro;Moto;12:50;2771
+hex_014;1;Lote con cobro;Moto;12:55;2771
+hex_014;2;Lote con cobro;Auto;11:00;3961
+hex_014;2;Lote con cobro;Auto;11:05;3961
+hex_014;2;Lote con cobro;Auto;11:10;3961
+hex_014;2;Lote con cobro;Auto;11:15;3961
+hex_014;2;Lote con cobro;Auto;11:20;3961
+hex_014;2;Lote con cobro;Auto;11:25;3961
+hex_014;2;Lote con cobro;Auto;11:30;3961
+hex_014;2;Lote con cobro;Auto;11:35;3961
+hex_014;2;Lote con cobro;Auto;11:40;3961
+hex_014;2;Lote con cobro;Auto;11:45;3961
+hex_014;2;Lote con cobro;Auto;11:50;3961
+hex_014;2;Lote con cobro;Auto;11:55;3961
+hex_014;2;Lote con cobro;Auto;12:00;3961
+hex_014;2;Lote con cobro;Auto;12:05;3961
+hex_014;2;Lote con cobro;Auto;12:10;3961
+hex_014;2;Lote con cobro;Auto;12:15;3961
+hex_014;2;Lote con cobro;Auto;12:20;3961
+hex_014;2;Lote con cobro;Auto;12:25;3961
+hex_014;2;Lote con cobro;Auto;12:30;3961
+hex_014;2;Lote con cobro;Auto;12:35;3961
+hex_014;2;Lote con cobro;Auto;12:40;3961
+hex_014;2;Lote con cobro;Auto;12:45;3961
+hex_014;2;Lote con cobro;Auto;12:50;3961
+hex_014;2;Lote con cobro;Auto;12:55;3961
+hex_014;2;Lote con cobro;Moto;11:00;2328
+hex_014;2;Lote con cobro;Moto;11:05;2328
+hex_014;2;Lote con cobro;Moto;11:10;2328
+hex_014;2;Lote con cobro;Moto;11:15;2328
+hex_014;2;Lote con cobro;Moto;11:20;2328
+hex_014;2;Lote con cobro;Moto;11:25;2328
+hex_014;2;Lote con cobro;Moto;11:30;2328
+hex_014;2;Lote con cobro;Moto;11:35;2328
+hex_014;2;Lote con cobro;Moto;11:40;2328
+hex_014;2;Lote con cobro;Moto;11:45;2328
+hex_014;2;Lote con cobro;Moto;11:50;2328
+hex_014;2;Lote con cobro;Moto;11:55;2328
+hex_014;2;Lote con cobro;Moto;12:00;2328
+hex_014;2;Lote con cobro;Moto;12:05;2328
+hex_014;2;Lote con cobro;Moto;12:10;2328
+hex_014;2;Lote con cobro;Moto;12:15;2328
+hex_014;2;Lote con cobro;Moto;12:20;2328
+hex_014;2;Lote con cobro;Moto;12:25;2328
+hex_014;2;Lote con cobro;Moto;12:30;2328
+hex_014;2;Lote con cobro;Moto;12:35;2328
+hex_014;2;Lote con cobro;Moto;12:40;2328
+hex_014;2;Lote con cobro;Moto;12:45;2328
+hex_014;2;Lote con cobro;Moto;12:50;2328
+hex_014;2;Lote con cobro;Moto;12:55;2328
+hex_014;3;Lote gratuito;Auto;11:00;$ -   
+hex_014;3;Lote gratuito;Auto;11:05;$ -   
+hex_014;3;Lote gratuito;Auto;11:10;$ -   
+hex_014;3;Lote gratuito;Auto;11:15;$ -   
+hex_014;3;Lote gratuito;Auto;11:20;$ -   
+hex_014;3;Lote gratuito;Auto;11:25;$ -   
+hex_014;3;Lote gratuito;Auto;11:30;$ -   
+hex_014;3;Lote gratuito;Auto;11:35;$ -   
+hex_014;3;Lote gratuito;Auto;11:40;$ -   
+hex_014;3;Lote gratuito;Auto;11:45;$ -   
+hex_014;3;Lote gratuito;Auto;11:50;$ -   
+hex_014;3;Lote gratuito;Auto;11:55;$ -   
+hex_014;3;Lote gratuito;Auto;12:00;$ -   
+hex_014;3;Lote gratuito;Auto;12:05;$ -   
+hex_014;3;Lote gratuito;Auto;12:10;$ -   
+hex_014;3;Lote gratuito;Auto;12:15;$ -   
+hex_014;3;Lote gratuito;Auto;12:20;$ -   
+hex_014;3;Lote gratuito;Auto;12:25;$ -   
+hex_014;3;Lote gratuito;Auto;12:30;$ -   
+hex_014;3;Lote gratuito;Auto;12:35;$ -   
+hex_014;3;Lote gratuito;Auto;12:40;$ -   
+hex_014;3;Lote gratuito;Auto;12:45;$ -   
+hex_014;3;Lote gratuito;Auto;12:50;$ -   
+hex_014;3;Lote gratuito;Auto;12:55;$ -   
+hex_014;3;Lote gratuito;Moto;11:00;$ -   
+hex_014;3;Lote gratuito;Moto;11:05;$ -   
+hex_014;3;Lote gratuito;Moto;11:10;$ -   
+hex_014;3;Lote gratuito;Moto;11:15;$ -   
+hex_014;3;Lote gratuito;Moto;11:20;$ -   
+hex_014;3;Lote gratuito;Moto;11:25;$ -   
+hex_014;3;Lote gratuito;Moto;11:30;$ -   
+hex_014;3;Lote gratuito;Moto;11:35;$ -   
+hex_014;3;Lote gratuito;Moto;11:40;$ -   
+hex_014;3;Lote gratuito;Moto;11:45;$ -   
+hex_014;3;Lote gratuito;Moto;11:50;$ -   
+hex_014;3;Lote gratuito;Moto;11:55;$ -   
+hex_014;3;Lote gratuito;Moto;12:00;$ -   
+hex_014;3;Lote gratuito;Moto;12:05;$ -   
+hex_014;3;Lote gratuito;Moto;12:10;$ -   
+hex_014;3;Lote gratuito;Moto;12:15;$ -   
+hex_014;3;Lote gratuito;Moto;12:20;$ -   
+hex_014;3;Lote gratuito;Moto;12:25;$ -   
+hex_014;3;Lote gratuito;Moto;12:30;$ -   
+hex_014;3;Lote gratuito;Moto;12:35;$ -   
+hex_014;3;Lote gratuito;Moto;12:40;$ -   
+hex_014;3;Lote gratuito;Moto;12:45;$ -   
+hex_014;3;Lote gratuito;Moto;12:50;$ -   
+hex_014;3;Lote gratuito;Moto;12:55;$ -   
+hex_015;0;Lote gratuito;Auto;11:00;$ -   
+hex_015;0;Lote gratuito;Auto;11:05;$ -   
+hex_015;0;Lote gratuito;Auto;11:10;$ -   
+hex_015;0;Lote gratuito;Auto;11:15;$ -   
+hex_015;0;Lote gratuito;Auto;11:20;$ -   
+hex_015;0;Lote gratuito;Auto;11:25;$ -   
+hex_015;0;Lote gratuito;Auto;11:30;$ -   
+hex_015;0;Lote gratuito;Auto;11:35;$ -   
+hex_015;0;Lote gratuito;Auto;11:40;$ -   
+hex_015;0;Lote gratuito;Auto;11:45;$ -   
+hex_015;0;Lote gratuito;Auto;11:50;$ -   
+hex_015;0;Lote gratuito;Auto;11:55;$ -   
+hex_015;0;Lote gratuito;Auto;12:00;$ -   
+hex_015;0;Lote gratuito;Auto;12:05;$ -   
+hex_015;0;Lote gratuito;Auto;12:10;$ -   
+hex_015;0;Lote gratuito;Auto;12:15;$ -   
+hex_015;0;Lote gratuito;Auto;12:20;$ -   
+hex_015;0;Lote gratuito;Auto;12:25;$ -   
+hex_015;0;Lote gratuito;Auto;12:30;$ -   
+hex_015;0;Lote gratuito;Auto;12:35;$ -   
+hex_015;0;Lote gratuito;Auto;12:40;$ -   
+hex_015;0;Lote gratuito;Auto;12:45;$ -   
+hex_015;0;Lote gratuito;Auto;12:50;$ -   
+hex_015;0;Lote gratuito;Auto;12:55;$ -   
+hex_015;0;Lote gratuito;Moto;11:00;$ -   
+hex_015;0;Lote gratuito;Moto;11:05;$ -   
+hex_015;0;Lote gratuito;Moto;11:10;$ -   
+hex_015;0;Lote gratuito;Moto;11:15;$ -   
+hex_015;0;Lote gratuito;Moto;11:20;$ -   
+hex_015;0;Lote gratuito;Moto;11:25;$ -   
+hex_015;0;Lote gratuito;Moto;11:30;$ -   
+hex_015;0;Lote gratuito;Moto;11:35;$ -   
+hex_015;0;Lote gratuito;Moto;11:40;$ -   
+hex_015;0;Lote gratuito;Moto;11:45;$ -   
+hex_015;0;Lote gratuito;Moto;11:50;$ -   
+hex_015;0;Lote gratuito;Moto;11:55;$ -   
+hex_015;0;Lote gratuito;Moto;12:00;$ -   
+hex_015;0;Lote gratuito;Moto;12:05;$ -   
+hex_015;0;Lote gratuito;Moto;12:10;$ -   
+hex_015;0;Lote gratuito;Moto;12:15;$ -   
+hex_015;0;Lote gratuito;Moto;12:20;$ -   
+hex_015;0;Lote gratuito;Moto;12:25;$ -   
+hex_015;0;Lote gratuito;Moto;12:30;$ -   
+hex_015;0;Lote gratuito;Moto;12:35;$ -   
+hex_015;0;Lote gratuito;Moto;12:40;$ -   
+hex_015;0;Lote gratuito;Moto;12:45;$ -   
+hex_015;0;Lote gratuito;Moto;12:50;$ -   
+hex_015;0;Lote gratuito;Moto;12:55;$ -   
+hex_015;1;Lote gratuito;Auto;11:00;$ -   
+hex_015;1;Lote gratuito;Auto;11:05;$ -   
+hex_015;1;Lote gratuito;Auto;11:10;$ -   
+hex_015;1;Lote gratuito;Auto;11:15;$ -   
+hex_015;1;Lote gratuito;Auto;11:20;$ -   
+hex_015;1;Lote gratuito;Auto;11:25;$ -   
+hex_015;1;Lote gratuito;Auto;11:30;$ -   
+hex_015;1;Lote gratuito;Auto;11:35;$ -   
+hex_015;1;Lote gratuito;Auto;11:40;$ -   
+hex_015;1;Lote gratuito;Auto;11:45;$ -   
+hex_015;1;Lote gratuito;Auto;11:50;$ -   
+hex_015;1;Lote gratuito;Auto;11:55;$ -   
+hex_015;1;Lote gratuito;Auto;12:00;$ -   
+hex_015;1;Lote gratuito;Auto;12:05;$ -   
+hex_015;1;Lote gratuito;Auto;12:10;$ -   
+hex_015;1;Lote gratuito;Auto;12:15;$ -   
+hex_015;1;Lote gratuito;Auto;12:20;$ -   
+hex_015;1;Lote gratuito;Auto;12:25;$ -   
+hex_015;1;Lote gratuito;Auto;12:30;$ -   
+hex_015;1;Lote gratuito;Auto;12:35;$ -   
+hex_015;1;Lote gratuito;Auto;12:40;$ -   
+hex_015;1;Lote gratuito;Auto;12:45;$ -   
+hex_015;1;Lote gratuito;Auto;12:50;$ -   
+hex_015;1;Lote gratuito;Auto;12:55;$ -   
+hex_015;1;Lote gratuito;Moto;11:00;$ -   
+hex_015;1;Lote gratuito;Moto;11:05;$ -   
+hex_015;1;Lote gratuito;Moto;11:10;$ -   
+hex_015;1;Lote gratuito;Moto;11:15;$ -   
+hex_015;1;Lote gratuito;Moto;11:20;$ -   
+hex_015;1;Lote gratuito;Moto;11:25;$ -   
+hex_015;1;Lote gratuito;Moto;11:30;$ -   
+hex_015;1;Lote gratuito;Moto;11:35;$ -   
+hex_015;1;Lote gratuito;Moto;11:40;$ -   
+hex_015;1;Lote gratuito;Moto;11:45;$ -   
+hex_015;1;Lote gratuito;Moto;11:50;$ -   
+hex_015;1;Lote gratuito;Moto;11:55;$ -   
+hex_015;1;Lote gratuito;Moto;12:00;$ -   
+hex_015;1;Lote gratuito;Moto;12:05;$ -   
+hex_015;1;Lote gratuito;Moto;12:10;$ -   
+hex_015;1;Lote gratuito;Moto;12:15;$ -   
+hex_015;1;Lote gratuito;Moto;12:20;$ -   
+hex_015;1;Lote gratuito;Moto;12:25;$ -   
+hex_015;1;Lote gratuito;Moto;12:30;$ -   
+hex_015;1;Lote gratuito;Moto;12:35;$ -   
+hex_015;1;Lote gratuito;Moto;12:40;$ -   
+hex_015;1;Lote gratuito;Moto;12:45;$ -   
+hex_015;1;Lote gratuito;Moto;12:50;$ -   
+hex_015;1;Lote gratuito;Moto;12:55;$ -   
+hex_015;2;Lote gratuito;Auto;11:00;$ -   
+hex_015;2;Lote gratuito;Auto;11:05;$ -   
+hex_015;2;Lote gratuito;Auto;11:10;$ -   
+hex_015;2;Lote gratuito;Auto;11:15;$ -   
+hex_015;2;Lote gratuito;Auto;11:20;$ -   
+hex_015;2;Lote gratuito;Auto;11:25;$ -   
+hex_015;2;Lote gratuito;Auto;11:30;$ -   
+hex_015;2;Lote gratuito;Auto;11:35;$ -   
+hex_015;2;Lote gratuito;Auto;11:40;$ -   
+hex_015;2;Lote gratuito;Auto;11:45;$ -   
+hex_015;2;Lote gratuito;Auto;11:50;$ -   
+hex_015;2;Lote gratuito;Auto;11:55;$ -   
+hex_015;2;Lote gratuito;Auto;12:00;$ -   
+hex_015;2;Lote gratuito;Auto;12:05;$ -   
+hex_015;2;Lote gratuito;Auto;12:10;$ -   
+hex_015;2;Lote gratuito;Auto;12:15;$ -   
+hex_015;2;Lote gratuito;Auto;12:20;$ -   
+hex_015;2;Lote gratuito;Auto;12:25;$ -   
+hex_015;2;Lote gratuito;Auto;12:30;$ -   
+hex_015;2;Lote gratuito;Auto;12:35;$ -   
+hex_015;2;Lote gratuito;Auto;12:40;$ -   
+hex_015;2;Lote gratuito;Auto;12:45;$ -   
+hex_015;2;Lote gratuito;Auto;12:50;$ -   
+hex_015;2;Lote gratuito;Auto;12:55;$ -   
+hex_015;2;Lote gratuito;Moto;11:00;$ -   
+hex_015;2;Lote gratuito;Moto;11:05;$ -   
+hex_015;2;Lote gratuito;Moto;11:10;$ -   
+hex_015;2;Lote gratuito;Moto;11:15;$ -   
+hex_015;2;Lote gratuito;Moto;11:20;$ -   
+hex_015;2;Lote gratuito;Moto;11:25;$ -   
+hex_015;2;Lote gratuito;Moto;11:30;$ -   
+hex_015;2;Lote gratuito;Moto;11:35;$ -   
+hex_015;2;Lote gratuito;Moto;11:40;$ -   
+hex_015;2;Lote gratuito;Moto;11:45;$ -   
+hex_015;2;Lote gratuito;Moto;11:50;$ -   
+hex_015;2;Lote gratuito;Moto;11:55;$ -   
+hex_015;2;Lote gratuito;Moto;12:00;$ -   
+hex_015;2;Lote gratuito;Moto;12:05;$ -   
+hex_015;2;Lote gratuito;Moto;12:10;$ -   
+hex_015;2;Lote gratuito;Moto;12:15;$ -   
+hex_015;2;Lote gratuito;Moto;12:20;$ -   
+hex_015;2;Lote gratuito;Moto;12:25;$ -   
+hex_015;2;Lote gratuito;Moto;12:30;$ -   
+hex_015;2;Lote gratuito;Moto;12:35;$ -   
+hex_015;2;Lote gratuito;Moto;12:40;$ -   
+hex_015;2;Lote gratuito;Moto;12:45;$ -   
+hex_015;2;Lote gratuito;Moto;12:50;$ -   
+hex_015;2;Lote gratuito;Moto;12:55;$ -   
+hex_015;3;Zer;Auto;11:00;4462
+hex_015;3;Zer;Auto;11:05;4462
+hex_015;3;Zer;Auto;11:10;4462
+hex_015;3;Zer;Auto;11:15;4462
+hex_015;3;Zer;Auto;11:20;4462
+hex_015;3;Zer;Auto;11:25;4462
+hex_015;3;Zer;Auto;11:30;4462
+hex_015;3;Zer;Auto;11:35;4462
+hex_015;3;Zer;Auto;11:40;4462
+hex_015;3;Zer;Auto;11:45;4462
+hex_015;3;Zer;Auto;11:50;4462
+hex_015;3;Zer;Auto;11:55;4462
+hex_015;3;Zer;Auto;12:00;4462
+hex_015;3;Zer;Auto;12:05;4462
+hex_015;3;Zer;Auto;12:10;4462
+hex_015;3;Zer;Auto;12:15;4462
+hex_015;3;Zer;Auto;12:20;4462
+hex_015;3;Zer;Auto;12:25;4462
+hex_015;3;Zer;Auto;12:30;4462
+hex_015;3;Zer;Auto;12:35;4462
+hex_015;3;Zer;Auto;12:40;4462
+hex_015;3;Zer;Auto;12:45;4462
+hex_015;3;Zer;Auto;12:50;4462
+hex_015;3;Zer;Auto;12:55;4462
+hex_015;3;Zer;Moto;11:00;2726
+hex_015;3;Zer;Moto;11:05;2726
+hex_015;3;Zer;Moto;11:10;2726
+hex_015;3;Zer;Moto;11:15;2726
+hex_015;3;Zer;Moto;11:20;2726
+hex_015;3;Zer;Moto;11:25;2726
+hex_015;3;Zer;Moto;11:30;2726
+hex_015;3;Zer;Moto;11:35;2726
+hex_015;3;Zer;Moto;11:40;2726
+hex_015;3;Zer;Moto;11:45;2726
+hex_015;3;Zer;Moto;11:50;2726
+hex_015;3;Zer;Moto;11:55;2726
+hex_015;3;Zer;Moto;12:00;2726
+hex_015;3;Zer;Moto;12:05;2726
+hex_015;3;Zer;Moto;12:10;2726
+hex_015;3;Zer;Moto;12:15;2726
+hex_015;3;Zer;Moto;12:20;2726
+hex_015;3;Zer;Moto;12:25;2726
+hex_015;3;Zer;Moto;12:30;2726
+hex_015;3;Zer;Moto;12:35;2726
+hex_015;3;Zer;Moto;12:40;2726
+hex_015;3;Zer;Moto;12:45;2726
+hex_015;3;Zer;Moto;12:50;2726
+hex_015;3;Zer;Moto;12:55;2726
+hex_016;0;Lote con cobro;Auto;11:00;4591
+hex_016;0;Lote con cobro;Auto;11:05;4591
+hex_016;0;Lote con cobro;Auto;11:10;4591
+hex_016;0;Lote con cobro;Auto;11:15;4591
+hex_016;0;Lote con cobro;Auto;11:20;4591
+hex_016;0;Lote con cobro;Auto;11:25;4591
+hex_016;0;Lote con cobro;Auto;11:30;4591
+hex_016;0;Lote con cobro;Auto;11:35;4591
+hex_016;0;Lote con cobro;Auto;11:40;4591
+hex_016;0;Lote con cobro;Auto;11:45;4591
+hex_016;0;Lote con cobro;Auto;11:50;4591
+hex_016;0;Lote con cobro;Auto;11:55;4591
+hex_016;0;Lote con cobro;Auto;12:00;4591
+hex_016;0;Lote con cobro;Auto;12:05;4591
+hex_016;0;Lote con cobro;Auto;12:10;4591
+hex_016;0;Lote con cobro;Auto;12:15;4591
+hex_016;0;Lote con cobro;Auto;12:20;4591
+hex_016;0;Lote con cobro;Auto;12:25;4591
+hex_016;0;Lote con cobro;Auto;12:30;4591
+hex_016;0;Lote con cobro;Auto;12:35;4591
+hex_016;0;Lote con cobro;Auto;12:40;4591
+hex_016;0;Lote con cobro;Auto;12:45;4591
+hex_016;0;Lote con cobro;Auto;12:50;4591
+hex_016;0;Lote con cobro;Auto;12:55;4591
+hex_016;0;Lote con cobro;Moto;11:00;2921
+hex_016;0;Lote con cobro;Moto;11:05;2921
+hex_016;0;Lote con cobro;Moto;11:10;2921
+hex_016;0;Lote con cobro;Moto;11:15;2921
+hex_016;0;Lote con cobro;Moto;11:20;2921
+hex_016;0;Lote con cobro;Moto;11:25;2921
+hex_016;0;Lote con cobro;Moto;11:30;2921
+hex_016;0;Lote con cobro;Moto;11:35;2921
+hex_016;0;Lote con cobro;Moto;11:40;2921
+hex_016;0;Lote con cobro;Moto;11:45;2921
+hex_016;0;Lote con cobro;Moto;11:50;2921
+hex_016;0;Lote con cobro;Moto;11:55;2921
+hex_016;0;Lote con cobro;Moto;12:00;2921
+hex_016;0;Lote con cobro;Moto;12:05;2921
+hex_016;0;Lote con cobro;Moto;12:10;2921
+hex_016;0;Lote con cobro;Moto;12:15;2921
+hex_016;0;Lote con cobro;Moto;12:20;2921
+hex_016;0;Lote con cobro;Moto;12:25;2921
+hex_016;0;Lote con cobro;Moto;12:30;2921
+hex_016;0;Lote con cobro;Moto;12:35;2921
+hex_016;0;Lote con cobro;Moto;12:40;2921
+hex_016;0;Lote con cobro;Moto;12:45;2921
+hex_016;0;Lote con cobro;Moto;12:50;2921
+hex_016;0;Lote con cobro;Moto;12:55;2921
+hex_016;1;Lote gratuito;Auto;11:00;$ -   
+hex_016;1;Lote gratuito;Auto;11:05;$ -   
+hex_016;1;Lote gratuito;Auto;11:10;$ -   
+hex_016;1;Lote gratuito;Auto;11:15;$ -   
+hex_016;1;Lote gratuito;Auto;11:20;$ -   
+hex_016;1;Lote gratuito;Auto;11:25;$ -   
+hex_016;1;Lote gratuito;Auto;11:30;$ -   
+hex_016;1;Lote gratuito;Auto;11:35;$ -   
+hex_016;1;Lote gratuito;Auto;11:40;$ -   
+hex_016;1;Lote gratuito;Auto;11:45;$ -   
+hex_016;1;Lote gratuito;Auto;11:50;$ -   
+hex_016;1;Lote gratuito;Auto;11:55;$ -   
+hex_016;1;Lote gratuito;Auto;12:00;$ -   
+hex_016;1;Lote gratuito;Auto;12:05;$ -   
+hex_016;1;Lote gratuito;Auto;12:10;$ -   
+hex_016;1;Lote gratuito;Auto;12:15;$ -   
+hex_016;1;Lote gratuito;Auto;12:20;$ -   
+hex_016;1;Lote gratuito;Auto;12:25;$ -   
+hex_016;1;Lote gratuito;Auto;12:30;$ -   
+hex_016;1;Lote gratuito;Auto;12:35;$ -   
+hex_016;1;Lote gratuito;Auto;12:40;$ -   
+hex_016;1;Lote gratuito;Auto;12:45;$ -   
+hex_016;1;Lote gratuito;Auto;12:50;$ -   
+hex_016;1;Lote gratuito;Auto;12:55;$ -   
+hex_016;1;Lote gratuito;Moto;11:00;$ -   
+hex_016;1;Lote gratuito;Moto;11:05;$ -   
+hex_016;1;Lote gratuito;Moto;11:10;$ -   
+hex_016;1;Lote gratuito;Moto;11:15;$ -   
+hex_016;1;Lote gratuito;Moto;11:20;$ -   
+hex_016;1;Lote gratuito;Moto;11:25;$ -   
+hex_016;1;Lote gratuito;Moto;11:30;$ -   
+hex_016;1;Lote gratuito;Moto;11:35;$ -   
+hex_016;1;Lote gratuito;Moto;11:40;$ -   
+hex_016;1;Lote gratuito;Moto;11:45;$ -   
+hex_016;1;Lote gratuito;Moto;11:50;$ -   
+hex_016;1;Lote gratuito;Moto;11:55;$ -   
+hex_016;1;Lote gratuito;Moto;12:00;$ -   
+hex_016;1;Lote gratuito;Moto;12:05;$ -   
+hex_016;1;Lote gratuito;Moto;12:10;$ -   
+hex_016;1;Lote gratuito;Moto;12:15;$ -   
+hex_016;1;Lote gratuito;Moto;12:20;$ -   
+hex_016;1;Lote gratuito;Moto;12:25;$ -   
+hex_016;1;Lote gratuito;Moto;12:30;$ -   
+hex_016;1;Lote gratuito;Moto;12:35;$ -   
+hex_016;1;Lote gratuito;Moto;12:40;$ -   
+hex_016;1;Lote gratuito;Moto;12:45;$ -   
+hex_016;1;Lote gratuito;Moto;12:50;$ -   
+hex_016;1;Lote gratuito;Moto;12:55;$ -   
+hex_016;2;Lote gratuito;Auto;11:00;$ -   
+hex_016;2;Lote gratuito;Auto;11:05;$ -   
+hex_016;2;Lote gratuito;Auto;11:10;$ -   
+hex_016;2;Lote gratuito;Auto;11:15;$ -   
+hex_016;2;Lote gratuito;Auto;11:20;$ -   
+hex_016;2;Lote gratuito;Auto;11:25;$ -   
+hex_016;2;Lote gratuito;Auto;11:30;$ -   
+hex_016;2;Lote gratuito;Auto;11:35;$ -   
+hex_016;2;Lote gratuito;Auto;11:40;$ -   
+hex_016;2;Lote gratuito;Auto;11:45;$ -   
+hex_016;2;Lote gratuito;Auto;11:50;$ -   
+hex_016;2;Lote gratuito;Auto;11:55;$ -   
+hex_016;2;Lote gratuito;Auto;12:00;$ -   
+hex_016;2;Lote gratuito;Auto;12:05;$ -   
+hex_016;2;Lote gratuito;Auto;12:10;$ -   
+hex_016;2;Lote gratuito;Auto;12:15;$ -   
+hex_016;2;Lote gratuito;Auto;12:20;$ -   
+hex_016;2;Lote gratuito;Auto;12:25;$ -   
+hex_016;2;Lote gratuito;Auto;12:30;$ -   
+hex_016;2;Lote gratuito;Auto;12:35;$ -   
+hex_016;2;Lote gratuito;Auto;12:40;$ -   
+hex_016;2;Lote gratuito;Auto;12:45;$ -   
+hex_016;2;Lote gratuito;Auto;12:50;$ -   
+hex_016;2;Lote gratuito;Auto;12:55;$ -   
+hex_016;2;Lote gratuito;Moto;11:00;$ -   
+hex_016;2;Lote gratuito;Moto;11:05;$ -   
+hex_016;2;Lote gratuito;Moto;11:10;$ -   
+hex_016;2;Lote gratuito;Moto;11:15;$ -   
+hex_016;2;Lote gratuito;Moto;11:20;$ -   
+hex_016;2;Lote gratuito;Moto;11:25;$ -   
+hex_016;2;Lote gratuito;Moto;11:30;$ -   
+hex_016;2;Lote gratuito;Moto;11:35;$ -   
+hex_016;2;Lote gratuito;Moto;11:40;$ -   
+hex_016;2;Lote gratuito;Moto;11:45;$ -   
+hex_016;2;Lote gratuito;Moto;11:50;$ -   
+hex_016;2;Lote gratuito;Moto;11:55;$ -   
+hex_016;2;Lote gratuito;Moto;12:00;$ -   
+hex_016;2;Lote gratuito;Moto;12:05;$ -   
+hex_016;2;Lote gratuito;Moto;12:10;$ -   
+hex_016;2;Lote gratuito;Moto;12:15;$ -   
+hex_016;2;Lote gratuito;Moto;12:20;$ -   
+hex_016;2;Lote gratuito;Moto;12:25;$ -   
+hex_016;2;Lote gratuito;Moto;12:30;$ -   
+hex_016;2;Lote gratuito;Moto;12:35;$ -   
+hex_016;2;Lote gratuito;Moto;12:40;$ -   
+hex_016;2;Lote gratuito;Moto;12:45;$ -   
+hex_016;2;Lote gratuito;Moto;12:50;$ -   
+hex_016;2;Lote gratuito;Moto;12:55;$ -   
+hex_016;3;Lote con cobro;Auto;11:00;3634
+hex_016;3;Lote con cobro;Auto;11:05;3634
+hex_016;3;Lote con cobro;Auto;11:10;3634
+hex_016;3;Lote con cobro;Auto;11:15;3634
+hex_016;3;Lote con cobro;Auto;11:20;3634
+hex_016;3;Lote con cobro;Auto;11:25;3634
+hex_016;3;Lote con cobro;Auto;11:30;3634
+hex_016;3;Lote con cobro;Auto;11:35;3634
+hex_016;3;Lote con cobro;Auto;11:40;3634
+hex_016;3;Lote con cobro;Auto;11:45;3634
+hex_016;3;Lote con cobro;Auto;11:50;3634
+hex_016;3;Lote con cobro;Auto;11:55;3634
+hex_016;3;Lote con cobro;Auto;12:00;3634
+hex_016;3;Lote con cobro;Auto;12:05;3634
+hex_016;3;Lote con cobro;Auto;12:10;3634
+hex_016;3;Lote con cobro;Auto;12:15;3634
+hex_016;3;Lote con cobro;Auto;12:20;3634
+hex_016;3;Lote con cobro;Auto;12:25;3634
+hex_016;3;Lote con cobro;Auto;12:30;3634
+hex_016;3;Lote con cobro;Auto;12:35;3634
+hex_016;3;Lote con cobro;Auto;12:40;3634
+hex_016;3;Lote con cobro;Auto;12:45;3634
+hex_016;3;Lote con cobro;Auto;12:50;3634
+hex_016;3;Lote con cobro;Auto;12:55;3634
+hex_016;3;Lote con cobro;Moto;11:00;2192
+hex_016;3;Lote con cobro;Moto;11:05;2192
+hex_016;3;Lote con cobro;Moto;11:10;2192
+hex_016;3;Lote con cobro;Moto;11:15;2192
+hex_016;3;Lote con cobro;Moto;11:20;2192
+hex_016;3;Lote con cobro;Moto;11:25;2192
+hex_016;3;Lote con cobro;Moto;11:30;2192
+hex_016;3;Lote con cobro;Moto;11:35;2192
+hex_016;3;Lote con cobro;Moto;11:40;2192
+hex_016;3;Lote con cobro;Moto;11:45;2192
+hex_016;3;Lote con cobro;Moto;11:50;2192
+hex_016;3;Lote con cobro;Moto;11:55;2192
+hex_016;3;Lote con cobro;Moto;12:00;2192
+hex_016;3;Lote con cobro;Moto;12:05;2192
+hex_016;3;Lote con cobro;Moto;12:10;2192
+hex_016;3;Lote con cobro;Moto;12:15;2192
+hex_016;3;Lote con cobro;Moto;12:20;2192
+hex_016;3;Lote con cobro;Moto;12:25;2192
+hex_016;3;Lote con cobro;Moto;12:30;2192
+hex_016;3;Lote con cobro;Moto;12:35;2192
+hex_016;3;Lote con cobro;Moto;12:40;2192
+hex_016;3;Lote con cobro;Moto;12:45;2192
+hex_016;3;Lote con cobro;Moto;12:50;2192
+hex_016;3;Lote con cobro;Moto;12:55;2192
+hex_016;4;Lote gratuito;Auto;11:00;$ -   
+hex_016;4;Lote gratuito;Auto;11:05;$ -   
+hex_016;4;Lote gratuito;Auto;11:10;$ -   
+hex_016;4;Lote gratuito;Auto;11:15;$ -   
+hex_016;4;Lote gratuito;Auto;11:20;$ -   
+hex_016;4;Lote gratuito;Auto;11:25;$ -   
+hex_016;4;Lote gratuito;Auto;11:30;$ -   
+hex_016;4;Lote gratuito;Auto;11:35;$ -   
+hex_016;4;Lote gratuito;Auto;11:40;$ -   
+hex_016;4;Lote gratuito;Auto;11:45;$ -   
+hex_016;4;Lote gratuito;Auto;11:50;$ -   
+hex_016;4;Lote gratuito;Auto;11:55;$ -   
+hex_016;4;Lote gratuito;Auto;12:00;$ -   
+hex_016;4;Lote gratuito;Auto;12:05;$ -   
+hex_016;4;Lote gratuito;Auto;12:10;$ -   
+hex_016;4;Lote gratuito;Auto;12:15;$ -   
+hex_016;4;Lote gratuito;Auto;12:20;$ -   
+hex_016;4;Lote gratuito;Auto;12:25;$ -   
+hex_016;4;Lote gratuito;Auto;12:30;$ -   
+hex_016;4;Lote gratuito;Auto;12:35;$ -   
+hex_016;4;Lote gratuito;Auto;12:40;$ -   
+hex_016;4;Lote gratuito;Auto;12:45;$ -   
+hex_016;4;Lote gratuito;Auto;12:50;$ -   
+hex_016;4;Lote gratuito;Auto;12:55;$ -   
+hex_016;4;Lote gratuito;Moto;11:00;$ -   
+hex_016;4;Lote gratuito;Moto;11:05;$ -   
+hex_016;4;Lote gratuito;Moto;11:10;$ -   
+hex_016;4;Lote gratuito;Moto;11:15;$ -   
+hex_016;4;Lote gratuito;Moto;11:20;$ -   
+hex_016;4;Lote gratuito;Moto;11:25;$ -   
+hex_016;4;Lote gratuito;Moto;11:30;$ -   
+hex_016;4;Lote gratuito;Moto;11:35;$ -   
+hex_016;4;Lote gratuito;Moto;11:40;$ -   
+hex_016;4;Lote gratuito;Moto;11:45;$ -   
+hex_016;4;Lote gratuito;Moto;11:50;$ -   
+hex_016;4;Lote gratuito;Moto;11:55;$ -   
+hex_016;4;Lote gratuito;Moto;12:00;$ -   
+hex_016;4;Lote gratuito;Moto;12:05;$ -   
+hex_016;4;Lote gratuito;Moto;12:10;$ -   
+hex_016;4;Lote gratuito;Moto;12:15;$ -   
+hex_016;4;Lote gratuito;Moto;12:20;$ -   
+hex_016;4;Lote gratuito;Moto;12:25;$ -   
+hex_016;4;Lote gratuito;Moto;12:30;$ -   
+hex_016;4;Lote gratuito;Moto;12:35;$ -   
+hex_016;4;Lote gratuito;Moto;12:40;$ -   
+hex_016;4;Lote gratuito;Moto;12:45;$ -   
+hex_016;4;Lote gratuito;Moto;12:50;$ -   
+hex_016;4;Lote gratuito;Moto;12:55;$ -   
+hex_017;0;Zer;Auto;11:00;4090
+hex_017;0;Zer;Auto;11:05;4090
+hex_017;0;Zer;Auto;11:10;4090
+hex_017;0;Zer;Auto;11:15;4090
+hex_017;0;Zer;Auto;11:20;4090
+hex_017;0;Zer;Auto;11:25;4090
+hex_017;0;Zer;Auto;11:30;4090
+hex_017;0;Zer;Auto;11:35;4090
+hex_017;0;Zer;Auto;11:40;4090
+hex_017;0;Zer;Auto;11:45;4090
+hex_017;0;Zer;Auto;11:50;4090
+hex_017;0;Zer;Auto;11:55;4090
+hex_017;0;Zer;Auto;12:00;4090
+hex_017;0;Zer;Auto;12:05;4090
+hex_017;0;Zer;Auto;12:10;4090
+hex_017;0;Zer;Auto;12:15;4090
+hex_017;0;Zer;Auto;12:20;4090
+hex_017;0;Zer;Auto;12:25;4090
+hex_017;0;Zer;Auto;12:30;4090
+hex_017;0;Zer;Auto;12:35;4090
+hex_017;0;Zer;Auto;12:40;4090
+hex_017;0;Zer;Auto;12:45;4090
+hex_017;0;Zer;Auto;12:50;4090
+hex_017;0;Zer;Auto;12:55;4090
+hex_017;0;Zer;Moto;11:00;2981
+hex_017;0;Zer;Moto;11:05;2981
+hex_017;0;Zer;Moto;11:10;2981
+hex_017;0;Zer;Moto;11:15;2981
+hex_017;0;Zer;Moto;11:20;2981
+hex_017;0;Zer;Moto;11:25;2981
+hex_017;0;Zer;Moto;11:30;2981
+hex_017;0;Zer;Moto;11:35;2981
+hex_017;0;Zer;Moto;11:40;2981
+hex_017;0;Zer;Moto;11:45;2981
+hex_017;0;Zer;Moto;11:50;2981
+hex_017;0;Zer;Moto;11:55;2981
+hex_017;0;Zer;Moto;12:00;2981
+hex_017;0;Zer;Moto;12:05;2981
+hex_017;0;Zer;Moto;12:10;2981
+hex_017;0;Zer;Moto;12:15;2981
+hex_017;0;Zer;Moto;12:20;2981
+hex_017;0;Zer;Moto;12:25;2981
+hex_017;0;Zer;Moto;12:30;2981
+hex_017;0;Zer;Moto;12:35;2981
+hex_017;0;Zer;Moto;12:40;2981
+hex_017;0;Zer;Moto;12:45;2981
+hex_017;0;Zer;Moto;12:50;2981
+hex_017;0;Zer;Moto;12:55;2981
+hex_017;1;Zer;Auto;11:00;3723
+hex_017;1;Zer;Auto;11:05;3723
+hex_017;1;Zer;Auto;11:10;3723
+hex_017;1;Zer;Auto;11:15;3723
+hex_017;1;Zer;Auto;11:20;3723
+hex_017;1;Zer;Auto;11:25;3723
+hex_017;1;Zer;Auto;11:30;3723
+hex_017;1;Zer;Auto;11:35;3723
+hex_017;1;Zer;Auto;11:40;3723
+hex_017;1;Zer;Auto;11:45;3723
+hex_017;1;Zer;Auto;11:50;3723
+hex_017;1;Zer;Auto;11:55;3723
+hex_017;1;Zer;Auto;12:00;3723
+hex_017;1;Zer;Auto;12:05;3723
+hex_017;1;Zer;Auto;12:10;3723
+hex_017;1;Zer;Auto;12:15;3723
+hex_017;1;Zer;Auto;12:20;3723
+hex_017;1;Zer;Auto;12:25;3723
+hex_017;1;Zer;Auto;12:30;3723
+hex_017;1;Zer;Auto;12:35;3723
+hex_017;1;Zer;Auto;12:40;3723
+hex_017;1;Zer;Auto;12:45;3723
+hex_017;1;Zer;Auto;12:50;3723
+hex_017;1;Zer;Auto;12:55;3723
+hex_017;1;Zer;Moto;11:00;2168
+hex_017;1;Zer;Moto;11:05;2168
+hex_017;1;Zer;Moto;11:10;2168
+hex_017;1;Zer;Moto;11:15;2168
+hex_017;1;Zer;Moto;11:20;2168
+hex_017;1;Zer;Moto;11:25;2168
+hex_017;1;Zer;Moto;11:30;2168
+hex_017;1;Zer;Moto;11:35;2168
+hex_017;1;Zer;Moto;11:40;2168
+hex_017;1;Zer;Moto;11:45;2168
+hex_017;1;Zer;Moto;11:50;2168
+hex_017;1;Zer;Moto;11:55;2168
+hex_017;1;Zer;Moto;12:00;2168
+hex_017;1;Zer;Moto;12:05;2168
+hex_017;1;Zer;Moto;12:10;2168
+hex_017;1;Zer;Moto;12:15;2168
+hex_017;1;Zer;Moto;12:20;2168
+hex_017;1;Zer;Moto;12:25;2168
+hex_017;1;Zer;Moto;12:30;2168
+hex_017;1;Zer;Moto;12:35;2168
+hex_017;1;Zer;Moto;12:40;2168
+hex_017;1;Zer;Moto;12:45;2168
+hex_017;1;Zer;Moto;12:50;2168
+hex_017;1;Zer;Moto;12:55;2168
+hex_017;2;Lote gratuito;Auto;11:00;$ -   
+hex_017;2;Lote gratuito;Auto;11:05;$ -   
+hex_017;2;Lote gratuito;Auto;11:10;$ -   
+hex_017;2;Lote gratuito;Auto;11:15;$ -   
+hex_017;2;Lote gratuito;Auto;11:20;$ -   
+hex_017;2;Lote gratuito;Auto;11:25;$ -   
+hex_017;2;Lote gratuito;Auto;11:30;$ -   
+hex_017;2;Lote gratuito;Auto;11:35;$ -   
+hex_017;2;Lote gratuito;Auto;11:40;$ -   
+hex_017;2;Lote gratuito;Auto;11:45;$ -   
+hex_017;2;Lote gratuito;Auto;11:50;$ -   
+hex_017;2;Lote gratuito;Auto;11:55;$ -   
+hex_017;2;Lote gratuito;Auto;12:00;$ -   
+hex_017;2;Lote gratuito;Auto;12:05;$ -   
+hex_017;2;Lote gratuito;Auto;12:10;$ -   
+hex_017;2;Lote gratuito;Auto;12:15;$ -   
+hex_017;2;Lote gratuito;Auto;12:20;$ -   
+hex_017;2;Lote gratuito;Auto;12:25;$ -   
+hex_017;2;Lote gratuito;Auto;12:30;$ -   
+hex_017;2;Lote gratuito;Auto;12:35;$ -   
+hex_017;2;Lote gratuito;Auto;12:40;$ -   
+hex_017;2;Lote gratuito;Auto;12:45;$ -   
+hex_017;2;Lote gratuito;Auto;12:50;$ -   
+hex_017;2;Lote gratuito;Auto;12:55;$ -   
+hex_017;2;Lote gratuito;Moto;11:00;$ -   
+hex_017;2;Lote gratuito;Moto;11:05;$ -   
+hex_017;2;Lote gratuito;Moto;11:10;$ -   
+hex_017;2;Lote gratuito;Moto;11:15;$ -   
+hex_017;2;Lote gratuito;Moto;11:20;$ -   
+hex_017;2;Lote gratuito;Moto;11:25;$ -   
+hex_017;2;Lote gratuito;Moto;11:30;$ -   
+hex_017;2;Lote gratuito;Moto;11:35;$ -   
+hex_017;2;Lote gratuito;Moto;11:40;$ -   
+hex_017;2;Lote gratuito;Moto;11:45;$ -   
+hex_017;2;Lote gratuito;Moto;11:50;$ -   
+hex_017;2;Lote gratuito;Moto;11:55;$ -   
+hex_017;2;Lote gratuito;Moto;12:00;$ -   
+hex_017;2;Lote gratuito;Moto;12:05;$ -   
+hex_017;2;Lote gratuito;Moto;12:10;$ -   
+hex_017;2;Lote gratuito;Moto;12:15;$ -   
+hex_017;2;Lote gratuito;Moto;12:20;$ -   
+hex_017;2;Lote gratuito;Moto;12:25;$ -   
+hex_017;2;Lote gratuito;Moto;12:30;$ -   
+hex_017;2;Lote gratuito;Moto;12:35;$ -   
+hex_017;2;Lote gratuito;Moto;12:40;$ -   
+hex_017;2;Lote gratuito;Moto;12:45;$ -   
+hex_017;2;Lote gratuito;Moto;12:50;$ -   
+hex_017;2;Lote gratuito;Moto;12:55;$ -   
+hex_017;3;Zer;Auto;11:00;4516
+hex_017;3;Zer;Auto;11:05;4516
+hex_017;3;Zer;Auto;11:10;4516
+hex_017;3;Zer;Auto;11:15;4516
+hex_017;3;Zer;Auto;11:20;4516
+hex_017;3;Zer;Auto;11:25;4516
+hex_017;3;Zer;Auto;11:30;4516
+hex_017;3;Zer;Auto;11:35;4516
+hex_017;3;Zer;Auto;11:40;4516
+hex_017;3;Zer;Auto;11:45;4516
+hex_017;3;Zer;Auto;11:50;4516
+hex_017;3;Zer;Auto;11:55;4516
+hex_017;3;Zer;Auto;12:00;4516
+hex_017;3;Zer;Auto;12:05;4516
+hex_017;3;Zer;Auto;12:10;4516
+hex_017;3;Zer;Auto;12:15;4516
+hex_017;3;Zer;Auto;12:20;4516
+hex_017;3;Zer;Auto;12:25;4516
+hex_017;3;Zer;Auto;12:30;4516
+hex_017;3;Zer;Auto;12:35;4516
+hex_017;3;Zer;Auto;12:40;4516
+hex_017;3;Zer;Auto;12:45;4516
+hex_017;3;Zer;Auto;12:50;4516
+hex_017;3;Zer;Auto;12:55;4516
+hex_017;3;Zer;Moto;11:00;2154
+hex_017;3;Zer;Moto;11:05;2154
+hex_017;3;Zer;Moto;11:10;2154
+hex_017;3;Zer;Moto;11:15;2154
+hex_017;3;Zer;Moto;11:20;2154
+hex_017;3;Zer;Moto;11:25;2154
+hex_017;3;Zer;Moto;11:30;2154
+hex_017;3;Zer;Moto;11:35;2154
+hex_017;3;Zer;Moto;11:40;2154
+hex_017;3;Zer;Moto;11:45;2154
+hex_017;3;Zer;Moto;11:50;2154
+hex_017;3;Zer;Moto;11:55;2154
+hex_017;3;Zer;Moto;12:00;2154
+hex_017;3;Zer;Moto;12:05;2154
+hex_017;3;Zer;Moto;12:10;2154
+hex_017;3;Zer;Moto;12:15;2154
+hex_017;3;Zer;Moto;12:20;2154
+hex_017;3;Zer;Moto;12:25;2154
+hex_017;3;Zer;Moto;12:30;2154
+hex_017;3;Zer;Moto;12:35;2154
+hex_017;3;Zer;Moto;12:40;2154
+hex_017;3;Zer;Moto;12:45;2154
+hex_017;3;Zer;Moto;12:50;2154
+hex_017;3;Zer;Moto;12:55;2154
+hex_018;0;Lote con cobro;Auto;11:00;4784
+hex_018;0;Lote con cobro;Auto;11:05;4784
+hex_018;0;Lote con cobro;Auto;11:10;4784
+hex_018;0;Lote con cobro;Auto;11:15;4784
+hex_018;0;Lote con cobro;Auto;11:20;4784
+hex_018;0;Lote con cobro;Auto;11:25;4784
+hex_018;0;Lote con cobro;Auto;11:30;4784
+hex_018;0;Lote con cobro;Auto;11:35;4784
+hex_018;0;Lote con cobro;Auto;11:40;4784
+hex_018;0;Lote con cobro;Auto;11:45;4784
+hex_018;0;Lote con cobro;Auto;11:50;4784
+hex_018;0;Lote con cobro;Auto;11:55;4784
+hex_018;0;Lote con cobro;Auto;12:00;4784
+hex_018;0;Lote con cobro;Auto;12:05;4784
+hex_018;0;Lote con cobro;Auto;12:10;4784
+hex_018;0;Lote con cobro;Auto;12:15;4784
+hex_018;0;Lote con cobro;Auto;12:20;4784
+hex_018;0;Lote con cobro;Auto;12:25;4784
+hex_018;0;Lote con cobro;Auto;12:30;4784
+hex_018;0;Lote con cobro;Auto;12:35;4784
+hex_018;0;Lote con cobro;Auto;12:40;4784
+hex_018;0;Lote con cobro;Auto;12:45;4784
+hex_018;0;Lote con cobro;Auto;12:50;4784
+hex_018;0;Lote con cobro;Auto;12:55;4784
+hex_018;0;Lote con cobro;Moto;11:00;2023
+hex_018;0;Lote con cobro;Moto;11:05;2023
+hex_018;0;Lote con cobro;Moto;11:10;2023
+hex_018;0;Lote con cobro;Moto;11:15;2023
+hex_018;0;Lote con cobro;Moto;11:20;2023
+hex_018;0;Lote con cobro;Moto;11:25;2023
+hex_018;0;Lote con cobro;Moto;11:30;2023
+hex_018;0;Lote con cobro;Moto;11:35;2023
+hex_018;0;Lote con cobro;Moto;11:40;2023
+hex_018;0;Lote con cobro;Moto;11:45;2023
+hex_018;0;Lote con cobro;Moto;11:50;2023
+hex_018;0;Lote con cobro;Moto;11:55;2023
+hex_018;0;Lote con cobro;Moto;12:00;2023
+hex_018;0;Lote con cobro;Moto;12:05;2023
+hex_018;0;Lote con cobro;Moto;12:10;2023
+hex_018;0;Lote con cobro;Moto;12:15;2023
+hex_018;0;Lote con cobro;Moto;12:20;2023
+hex_018;0;Lote con cobro;Moto;12:25;2023
+hex_018;0;Lote con cobro;Moto;12:30;2023
+hex_018;0;Lote con cobro;Moto;12:35;2023
+hex_018;0;Lote con cobro;Moto;12:40;2023
+hex_018;0;Lote con cobro;Moto;12:45;2023
+hex_018;0;Lote con cobro;Moto;12:50;2023
+hex_018;0;Lote con cobro;Moto;12:55;2023
+hex_018;1;Lote gratuito;Auto;11:00;$ -   
+hex_018;1;Lote gratuito;Auto;11:05;$ -   
+hex_018;1;Lote gratuito;Auto;11:10;$ -   
+hex_018;1;Lote gratuito;Auto;11:15;$ -   
+hex_018;1;Lote gratuito;Auto;11:20;$ -   
+hex_018;1;Lote gratuito;Auto;11:25;$ -   
+hex_018;1;Lote gratuito;Auto;11:30;$ -   
+hex_018;1;Lote gratuito;Auto;11:35;$ -   
+hex_018;1;Lote gratuito;Auto;11:40;$ -   
+hex_018;1;Lote gratuito;Auto;11:45;$ -   
+hex_018;1;Lote gratuito;Auto;11:50;$ -   
+hex_018;1;Lote gratuito;Auto;11:55;$ -   
+hex_018;1;Lote gratuito;Auto;12:00;$ -   
+hex_018;1;Lote gratuito;Auto;12:05;$ -   
+hex_018;1;Lote gratuito;Auto;12:10;$ -   
+hex_018;1;Lote gratuito;Auto;12:15;$ -   
+hex_018;1;Lote gratuito;Auto;12:20;$ -   
+hex_018;1;Lote gratuito;Auto;12:25;$ -   
+hex_018;1;Lote gratuito;Auto;12:30;$ -   
+hex_018;1;Lote gratuito;Auto;12:35;$ -   
+hex_018;1;Lote gratuito;Auto;12:40;$ -   
+hex_018;1;Lote gratuito;Auto;12:45;$ -   
+hex_018;1;Lote gratuito;Auto;12:50;$ -   
+hex_018;1;Lote gratuito;Auto;12:55;$ -   
+hex_018;1;Lote gratuito;Moto;11:00;$ -   
+hex_018;1;Lote gratuito;Moto;11:05;$ -   
+hex_018;1;Lote gratuito;Moto;11:10;$ -   
+hex_018;1;Lote gratuito;Moto;11:15;$ -   
+hex_018;1;Lote gratuito;Moto;11:20;$ -   
+hex_018;1;Lote gratuito;Moto;11:25;$ -   
+hex_018;1;Lote gratuito;Moto;11:30;$ -   
+hex_018;1;Lote gratuito;Moto;11:35;$ -   
+hex_018;1;Lote gratuito;Moto;11:40;$ -   
+hex_018;1;Lote gratuito;Moto;11:45;$ -   
+hex_018;1;Lote gratuito;Moto;11:50;$ -   
+hex_018;1;Lote gratuito;Moto;11:55;$ -   
+hex_018;1;Lote gratuito;Moto;12:00;$ -   
+hex_018;1;Lote gratuito;Moto;12:05;$ -   
+hex_018;1;Lote gratuito;Moto;12:10;$ -   
+hex_018;1;Lote gratuito;Moto;12:15;$ -   
+hex_018;1;Lote gratuito;Moto;12:20;$ -   
+hex_018;1;Lote gratuito;Moto;12:25;$ -   
+hex_018;1;Lote gratuito;Moto;12:30;$ -   
+hex_018;1;Lote gratuito;Moto;12:35;$ -   
+hex_018;1;Lote gratuito;Moto;12:40;$ -   
+hex_018;1;Lote gratuito;Moto;12:45;$ -   
+hex_018;1;Lote gratuito;Moto;12:50;$ -   
+hex_018;1;Lote gratuito;Moto;12:55;$ -   
+hex_019;0;Zer;Auto;11:00;4470
+hex_019;0;Zer;Auto;11:05;4470
+hex_019;0;Zer;Auto;11:10;4470
+hex_019;0;Zer;Auto;11:15;4470
+hex_019;0;Zer;Auto;11:20;4470
+hex_019;0;Zer;Auto;11:25;4470
+hex_019;0;Zer;Auto;11:30;4470
+hex_019;0;Zer;Auto;11:35;4470
+hex_019;0;Zer;Auto;11:40;4470
+hex_019;0;Zer;Auto;11:45;4470
+hex_019;0;Zer;Auto;11:50;4470
+hex_019;0;Zer;Auto;11:55;4470
+hex_019;0;Zer;Auto;12:00;4470
+hex_019;0;Zer;Auto;12:05;4470
+hex_019;0;Zer;Auto;12:10;4470
+hex_019;0;Zer;Auto;12:15;4470
+hex_019;0;Zer;Auto;12:20;4470
+hex_019;0;Zer;Auto;12:25;4470
+hex_019;0;Zer;Auto;12:30;4470
+hex_019;0;Zer;Auto;12:35;4470
+hex_019;0;Zer;Auto;12:40;4470
+hex_019;0;Zer;Auto;12:45;4470
+hex_019;0;Zer;Auto;12:50;4470
+hex_019;0;Zer;Auto;12:55;4470
+hex_019;0;Zer;Moto;11:00;2355
+hex_019;0;Zer;Moto;11:05;2355
+hex_019;0;Zer;Moto;11:10;2355
+hex_019;0;Zer;Moto;11:15;2355
+hex_019;0;Zer;Moto;11:20;2355
+hex_019;0;Zer;Moto;11:25;2355
+hex_019;0;Zer;Moto;11:30;2355
+hex_019;0;Zer;Moto;11:35;2355
+hex_019;0;Zer;Moto;11:40;2355
+hex_019;0;Zer;Moto;11:45;2355
+hex_019;0;Zer;Moto;11:50;2355
+hex_019;0;Zer;Moto;11:55;2355
+hex_019;0;Zer;Moto;12:00;2355
+hex_019;0;Zer;Moto;12:05;2355
+hex_019;0;Zer;Moto;12:10;2355
+hex_019;0;Zer;Moto;12:15;2355
+hex_019;0;Zer;Moto;12:20;2355
+hex_019;0;Zer;Moto;12:25;2355
+hex_019;0;Zer;Moto;12:30;2355
+hex_019;0;Zer;Moto;12:35;2355
+hex_019;0;Zer;Moto;12:40;2355
+hex_019;0;Zer;Moto;12:45;2355
+hex_019;0;Zer;Moto;12:50;2355
+hex_019;0;Zer;Moto;12:55;2355
+hex_019;1;Lote gratuito;Auto;11:00;$ -   
+hex_019;1;Lote gratuito;Auto;11:05;$ -   
+hex_019;1;Lote gratuito;Auto;11:10;$ -   
+hex_019;1;Lote gratuito;Auto;11:15;$ -   
+hex_019;1;Lote gratuito;Auto;11:20;$ -   
+hex_019;1;Lote gratuito;Auto;11:25;$ -   
+hex_019;1;Lote gratuito;Auto;11:30;$ -   
+hex_019;1;Lote gratuito;Auto;11:35;$ -   
+hex_019;1;Lote gratuito;Auto;11:40;$ -   
+hex_019;1;Lote gratuito;Auto;11:45;$ -   
+hex_019;1;Lote gratuito;Auto;11:50;$ -   
+hex_019;1;Lote gratuito;Auto;11:55;$ -   
+hex_019;1;Lote gratuito;Auto;12:00;$ -   
+hex_019;1;Lote gratuito;Auto;12:05;$ -   
+hex_019;1;Lote gratuito;Auto;12:10;$ -   
+hex_019;1;Lote gratuito;Auto;12:15;$ -   
+hex_019;1;Lote gratuito;Auto;12:20;$ -   
+hex_019;1;Lote gratuito;Auto;12:25;$ -   
+hex_019;1;Lote gratuito;Auto;12:30;$ -   
+hex_019;1;Lote gratuito;Auto;12:35;$ -   
+hex_019;1;Lote gratuito;Auto;12:40;$ -   
+hex_019;1;Lote gratuito;Auto;12:45;$ -   
+hex_019;1;Lote gratuito;Auto;12:50;$ -   
+hex_019;1;Lote gratuito;Auto;12:55;$ -   
+hex_019;1;Lote gratuito;Moto;11:00;$ -   
+hex_019;1;Lote gratuito;Moto;11:05;$ -   
+hex_019;1;Lote gratuito;Moto;11:10;$ -   
+hex_019;1;Lote gratuito;Moto;11:15;$ -   
+hex_019;1;Lote gratuito;Moto;11:20;$ -   
+hex_019;1;Lote gratuito;Moto;11:25;$ -   
+hex_019;1;Lote gratuito;Moto;11:30;$ -   
+hex_019;1;Lote gratuito;Moto;11:35;$ -   
+hex_019;1;Lote gratuito;Moto;11:40;$ -   
+hex_019;1;Lote gratuito;Moto;11:45;$ -   
+hex_019;1;Lote gratuito;Moto;11:50;$ -   
+hex_019;1;Lote gratuito;Moto;11:55;$ -   
+hex_019;1;Lote gratuito;Moto;12:00;$ -   
+hex_019;1;Lote gratuito;Moto;12:05;$ -   
+hex_019;1;Lote gratuito;Moto;12:10;$ -   
+hex_019;1;Lote gratuito;Moto;12:15;$ -   
+hex_019;1;Lote gratuito;Moto;12:20;$ -   
+hex_019;1;Lote gratuito;Moto;12:25;$ -   
+hex_019;1;Lote gratuito;Moto;12:30;$ -   
+hex_019;1;Lote gratuito;Moto;12:35;$ -   
+hex_019;1;Lote gratuito;Moto;12:40;$ -   
+hex_019;1;Lote gratuito;Moto;12:45;$ -   
+hex_019;1;Lote gratuito;Moto;12:50;$ -   
+hex_019;1;Lote gratuito;Moto;12:55;$ -   
+hex_019;2;Lote con cobro;Auto;11:00;3543
+hex_019;2;Lote con cobro;Auto;11:05;3543
+hex_019;2;Lote con cobro;Auto;11:10;3543
+hex_019;2;Lote con cobro;Auto;11:15;3543
+hex_019;2;Lote con cobro;Auto;11:20;3543
+hex_019;2;Lote con cobro;Auto;11:25;3543
+hex_019;2;Lote con cobro;Auto;11:30;3543
+hex_019;2;Lote con cobro;Auto;11:35;3543
+hex_019;2;Lote con cobro;Auto;11:40;3543
+hex_019;2;Lote con cobro;Auto;11:45;3543
+hex_019;2;Lote con cobro;Auto;11:50;3543
+hex_019;2;Lote con cobro;Auto;11:55;3543
+hex_019;2;Lote con cobro;Auto;12:00;3543
+hex_019;2;Lote con cobro;Auto;12:05;3543
+hex_019;2;Lote con cobro;Auto;12:10;3543
+hex_019;2;Lote con cobro;Auto;12:15;3543
+hex_019;2;Lote con cobro;Auto;12:20;3543
+hex_019;2;Lote con cobro;Auto;12:25;3543
+hex_019;2;Lote con cobro;Auto;12:30;3543
+hex_019;2;Lote con cobro;Auto;12:35;3543
+hex_019;2;Lote con cobro;Auto;12:40;3543
+hex_019;2;Lote con cobro;Auto;12:45;3543
+hex_019;2;Lote con cobro;Auto;12:50;3543
+hex_019;2;Lote con cobro;Auto;12:55;3543
+hex_019;2;Lote con cobro;Moto;11:00;2298
+hex_019;2;Lote con cobro;Moto;11:05;2298
+hex_019;2;Lote con cobro;Moto;11:10;2298
+hex_019;2;Lote con cobro;Moto;11:15;2298
+hex_019;2;Lote con cobro;Moto;11:20;2298
+hex_019;2;Lote con cobro;Moto;11:25;2298
+hex_019;2;Lote con cobro;Moto;11:30;2298
+hex_019;2;Lote con cobro;Moto;11:35;2298
+hex_019;2;Lote con cobro;Moto;11:40;2298
+hex_019;2;Lote con cobro;Moto;11:45;2298
+hex_019;2;Lote con cobro;Moto;11:50;2298
+hex_019;2;Lote con cobro;Moto;11:55;2298
+hex_019;2;Lote con cobro;Moto;12:00;2298
+hex_019;2;Lote con cobro;Moto;12:05;2298
+hex_019;2;Lote con cobro;Moto;12:10;2298
+hex_019;2;Lote con cobro;Moto;12:15;2298
+hex_019;2;Lote con cobro;Moto;12:20;2298
+hex_019;2;Lote con cobro;Moto;12:25;2298
+hex_019;2;Lote con cobro;Moto;12:30;2298
+hex_019;2;Lote con cobro;Moto;12:35;2298
+hex_019;2;Lote con cobro;Moto;12:40;2298
+hex_019;2;Lote con cobro;Moto;12:45;2298
+hex_019;2;Lote con cobro;Moto;12:50;2298
+hex_019;2;Lote con cobro;Moto;12:55;2298
+hex_019;3;Zer;Auto;11:00;3628
+hex_019;3;Zer;Auto;11:05;3628
+hex_019;3;Zer;Auto;11:10;3628
+hex_019;3;Zer;Auto;11:15;3628
+hex_019;3;Zer;Auto;11:20;3628
+hex_019;3;Zer;Auto;11:25;3628
+hex_019;3;Zer;Auto;11:30;3628
+hex_019;3;Zer;Auto;11:35;3628
+hex_019;3;Zer;Auto;11:40;3628
+hex_019;3;Zer;Auto;11:45;3628
+hex_019;3;Zer;Auto;11:50;3628
+hex_019;3;Zer;Auto;11:55;3628
+hex_019;3;Zer;Auto;12:00;3628
+hex_019;3;Zer;Auto;12:05;3628
+hex_019;3;Zer;Auto;12:10;3628
+hex_019;3;Zer;Auto;12:15;3628
+hex_019;3;Zer;Auto;12:20;3628
+hex_019;3;Zer;Auto;12:25;3628
+hex_019;3;Zer;Auto;12:30;3628
+hex_019;3;Zer;Auto;12:35;3628
+hex_019;3;Zer;Auto;12:40;3628
+hex_019;3;Zer;Auto;12:45;3628
+hex_019;3;Zer;Auto;12:50;3628
+hex_019;3;Zer;Auto;12:55;3628
+hex_019;3;Zer;Moto;11:00;2022
+hex_019;3;Zer;Moto;11:05;2022
+hex_019;3;Zer;Moto;11:10;2022
+hex_019;3;Zer;Moto;11:15;2022
+hex_019;3;Zer;Moto;11:20;2022
+hex_019;3;Zer;Moto;11:25;2022
+hex_019;3;Zer;Moto;11:30;2022
+hex_019;3;Zer;Moto;11:35;2022
+hex_019;3;Zer;Moto;11:40;2022
+hex_019;3;Zer;Moto;11:45;2022
+hex_019;3;Zer;Moto;11:50;2022
+hex_019;3;Zer;Moto;11:55;2022
+hex_019;3;Zer;Moto;12:00;2022
+hex_019;3;Zer;Moto;12:05;2022
+hex_019;3;Zer;Moto;12:10;2022
+hex_019;3;Zer;Moto;12:15;2022
+hex_019;3;Zer;Moto;12:20;2022
+hex_019;3;Zer;Moto;12:25;2022
+hex_019;3;Zer;Moto;12:30;2022
+hex_019;3;Zer;Moto;12:35;2022
+hex_019;3;Zer;Moto;12:40;2022
+hex_019;3;Zer;Moto;12:45;2022
+hex_019;3;Zer;Moto;12:50;2022
+hex_019;3;Zer;Moto;12:55;2022
+hex_019;4;Zer;Auto;11:00;4564
+hex_019;4;Zer;Auto;11:05;4564
+hex_019;4;Zer;Auto;11:10;4564
+hex_019;4;Zer;Auto;11:15;4564
+hex_019;4;Zer;Auto;11:20;4564
+hex_019;4;Zer;Auto;11:25;4564
+hex_019;4;Zer;Auto;11:30;4564
+hex_019;4;Zer;Auto;11:35;4564
+hex_019;4;Zer;Auto;11:40;4564
+hex_019;4;Zer;Auto;11:45;4564
+hex_019;4;Zer;Auto;11:50;4564
+hex_019;4;Zer;Auto;11:55;4564
+hex_019;4;Zer;Auto;12:00;4564
+hex_019;4;Zer;Auto;12:05;4564
+hex_019;4;Zer;Auto;12:10;4564
+hex_019;4;Zer;Auto;12:15;4564
+hex_019;4;Zer;Auto;12:20;4564
+hex_019;4;Zer;Auto;12:25;4564
+hex_019;4;Zer;Auto;12:30;4564
+hex_019;4;Zer;Auto;12:35;4564
+hex_019;4;Zer;Auto;12:40;4564
+hex_019;4;Zer;Auto;12:45;4564
+hex_019;4;Zer;Auto;12:50;4564
+hex_019;4;Zer;Auto;12:55;4564
+hex_019;4;Zer;Moto;11:00;2660
+hex_019;4;Zer;Moto;11:05;2660
+hex_019;4;Zer;Moto;11:10;2660
+hex_019;4;Zer;Moto;11:15;2660
+hex_019;4;Zer;Moto;11:20;2660
+hex_019;4;Zer;Moto;11:25;2660
+hex_019;4;Zer;Moto;11:30;2660
+hex_019;4;Zer;Moto;11:35;2660
+hex_019;4;Zer;Moto;11:40;2660
+hex_019;4;Zer;Moto;11:45;2660
+hex_019;4;Zer;Moto;11:50;2660
+hex_019;4;Zer;Moto;11:55;2660
+hex_019;4;Zer;Moto;12:00;2660
+hex_019;4;Zer;Moto;12:05;2660
+hex_019;4;Zer;Moto;12:10;2660
+hex_019;4;Zer;Moto;12:15;2660
+hex_019;4;Zer;Moto;12:20;2660
+hex_019;4;Zer;Moto;12:25;2660
+hex_019;4;Zer;Moto;12:30;2660
+hex_019;4;Zer;Moto;12:35;2660
+hex_019;4;Zer;Moto;12:40;2660
+hex_019;4;Zer;Moto;12:45;2660
+hex_019;4;Zer;Moto;12:50;2660
+hex_019;4;Zer;Moto;12:55;2660
+hex_020;0;Lote gratuito;Auto;11:00;$ -   
+hex_020;0;Lote gratuito;Auto;11:05;$ -   
+hex_020;0;Lote gratuito;Auto;11:10;$ -   
+hex_020;0;Lote gratuito;Auto;11:15;$ -   
+hex_020;0;Lote gratuito;Auto;11:20;$ -   
+hex_020;0;Lote gratuito;Auto;11:25;$ -   
+hex_020;0;Lote gratuito;Auto;11:30;$ -   
+hex_020;0;Lote gratuito;Auto;11:35;$ -   
+hex_020;0;Lote gratuito;Auto;11:40;$ -   
+hex_020;0;Lote gratuito;Auto;11:45;$ -   
+hex_020;0;Lote gratuito;Auto;11:50;$ -   
+hex_020;0;Lote gratuito;Auto;11:55;$ -   
+hex_020;0;Lote gratuito;Auto;12:00;$ -   
+hex_020;0;Lote gratuito;Auto;12:05;$ -   
+hex_020;0;Lote gratuito;Auto;12:10;$ -   
+hex_020;0;Lote gratuito;Auto;12:15;$ -   
+hex_020;0;Lote gratuito;Auto;12:20;$ -   
+hex_020;0;Lote gratuito;Auto;12:25;$ -   
+hex_020;0;Lote gratuito;Auto;12:30;$ -   
+hex_020;0;Lote gratuito;Auto;12:35;$ -   
+hex_020;0;Lote gratuito;Auto;12:40;$ -   
+hex_020;0;Lote gratuito;Auto;12:45;$ -   
+hex_020;0;Lote gratuito;Auto;12:50;$ -   
+hex_020;0;Lote gratuito;Auto;12:55;$ -   
+hex_020;0;Lote gratuito;Moto;11:00;$ -   
+hex_020;0;Lote gratuito;Moto;11:05;$ -   
+hex_020;0;Lote gratuito;Moto;11:10;$ -   
+hex_020;0;Lote gratuito;Moto;11:15;$ -   
+hex_020;0;Lote gratuito;Moto;11:20;$ -   
+hex_020;0;Lote gratuito;Moto;11:25;$ -   
+hex_020;0;Lote gratuito;Moto;11:30;$ -   
+hex_020;0;Lote gratuito;Moto;11:35;$ -   
+hex_020;0;Lote gratuito;Moto;11:40;$ -   
+hex_020;0;Lote gratuito;Moto;11:45;$ -   
+hex_020;0;Lote gratuito;Moto;11:50;$ -   
+hex_020;0;Lote gratuito;Moto;11:55;$ -   
+hex_020;0;Lote gratuito;Moto;12:00;$ -   
+hex_020;0;Lote gratuito;Moto;12:05;$ -   
+hex_020;0;Lote gratuito;Moto;12:10;$ -   
+hex_020;0;Lote gratuito;Moto;12:15;$ -   
+hex_020;0;Lote gratuito;Moto;12:20;$ -   
+hex_020;0;Lote gratuito;Moto;12:25;$ -   
+hex_020;0;Lote gratuito;Moto;12:30;$ -   
+hex_020;0;Lote gratuito;Moto;12:35;$ -   
+hex_020;0;Lote gratuito;Moto;12:40;$ -   
+hex_020;0;Lote gratuito;Moto;12:45;$ -   
+hex_020;0;Lote gratuito;Moto;12:50;$ -   
+hex_020;0;Lote gratuito;Moto;12:55;$ -   
+hex_020;1;Lote con cobro;Auto;11:00;4823
+hex_020;1;Lote con cobro;Auto;11:05;4823
+hex_020;1;Lote con cobro;Auto;11:10;4823
+hex_020;1;Lote con cobro;Auto;11:15;4823
+hex_020;1;Lote con cobro;Auto;11:20;4823
+hex_020;1;Lote con cobro;Auto;11:25;4823
+hex_020;1;Lote con cobro;Auto;11:30;4823
+hex_020;1;Lote con cobro;Auto;11:35;4823
+hex_020;1;Lote con cobro;Auto;11:40;4823
+hex_020;1;Lote con cobro;Auto;11:45;4823
+hex_020;1;Lote con cobro;Auto;11:50;4823
+hex_020;1;Lote con cobro;Auto;11:55;4823
+hex_020;1;Lote con cobro;Auto;12:00;4823
+hex_020;1;Lote con cobro;Auto;12:05;4823
+hex_020;1;Lote con cobro;Auto;12:10;4823
+hex_020;1;Lote con cobro;Auto;12:15;4823
+hex_020;1;Lote con cobro;Auto;12:20;4823
+hex_020;1;Lote con cobro;Auto;12:25;4823
+hex_020;1;Lote con cobro;Auto;12:30;4823
+hex_020;1;Lote con cobro;Auto;12:35;4823
+hex_020;1;Lote con cobro;Auto;12:40;4823
+hex_020;1;Lote con cobro;Auto;12:45;4823
+hex_020;1;Lote con cobro;Auto;12:50;4823
+hex_020;1;Lote con cobro;Auto;12:55;4823
+hex_020;1;Lote con cobro;Moto;11:00;2805
+hex_020;1;Lote con cobro;Moto;11:05;2805
+hex_020;1;Lote con cobro;Moto;11:10;2805
+hex_020;1;Lote con cobro;Moto;11:15;2805
+hex_020;1;Lote con cobro;Moto;11:20;2805
+hex_020;1;Lote con cobro;Moto;11:25;2805
+hex_020;1;Lote con cobro;Moto;11:30;2805
+hex_020;1;Lote con cobro;Moto;11:35;2805
+hex_020;1;Lote con cobro;Moto;11:40;2805
+hex_020;1;Lote con cobro;Moto;11:45;2805
+hex_020;1;Lote con cobro;Moto;11:50;2805
+hex_020;1;Lote con cobro;Moto;11:55;2805
+hex_020;1;Lote con cobro;Moto;12:00;2805
+hex_020;1;Lote con cobro;Moto;12:05;2805
+hex_020;1;Lote con cobro;Moto;12:10;2805
+hex_020;1;Lote con cobro;Moto;12:15;2805
+hex_020;1;Lote con cobro;Moto;12:20;2805
+hex_020;1;Lote con cobro;Moto;12:25;2805
+hex_020;1;Lote con cobro;Moto;12:30;2805
+hex_020;1;Lote con cobro;Moto;12:35;2805
+hex_020;1;Lote con cobro;Moto;12:40;2805
+hex_020;1;Lote con cobro;Moto;12:45;2805
+hex_020;1;Lote con cobro;Moto;12:50;2805
+hex_020;1;Lote con cobro;Moto;12:55;2805
+hex_020;2;Lote gratuito;Auto;11:00;$ -   
+hex_020;2;Lote gratuito;Auto;11:05;$ -   
+hex_020;2;Lote gratuito;Auto;11:10;$ -   
+hex_020;2;Lote gratuito;Auto;11:15;$ -   
+hex_020;2;Lote gratuito;Auto;11:20;$ -   
+hex_020;2;Lote gratuito;Auto;11:25;$ -   
+hex_020;2;Lote gratuito;Auto;11:30;$ -   
+hex_020;2;Lote gratuito;Auto;11:35;$ -   
+hex_020;2;Lote gratuito;Auto;11:40;$ -   
+hex_020;2;Lote gratuito;Auto;11:45;$ -   
+hex_020;2;Lote gratuito;Auto;11:50;$ -   
+hex_020;2;Lote gratuito;Auto;11:55;$ -   
+hex_020;2;Lote gratuito;Auto;12:00;$ -   
+hex_020;2;Lote gratuito;Auto;12:05;$ -   
+hex_020;2;Lote gratuito;Auto;12:10;$ -   
+hex_020;2;Lote gratuito;Auto;12:15;$ -   
+hex_020;2;Lote gratuito;Auto;12:20;$ -   
+hex_020;2;Lote gratuito;Auto;12:25;$ -   
+hex_020;2;Lote gratuito;Auto;12:30;$ -   
+hex_020;2;Lote gratuito;Auto;12:35;$ -   
+hex_020;2;Lote gratuito;Auto;12:40;$ -   
+hex_020;2;Lote gratuito;Auto;12:45;$ -   
+hex_020;2;Lote gratuito;Auto;12:50;$ -   
+hex_020;2;Lote gratuito;Auto;12:55;$ -   
+hex_020;2;Lote gratuito;Moto;11:00;$ -   
+hex_020;2;Lote gratuito;Moto;11:05;$ -   
+hex_020;2;Lote gratuito;Moto;11:10;$ -   
+hex_020;2;Lote gratuito;Moto;11:15;$ -   
+hex_020;2;Lote gratuito;Moto;11:20;$ -   
+hex_020;2;Lote gratuito;Moto;11:25;$ -   
+hex_020;2;Lote gratuito;Moto;11:30;$ -   
+hex_020;2;Lote gratuito;Moto;11:35;$ -   
+hex_020;2;Lote gratuito;Moto;11:40;$ -   
+hex_020;2;Lote gratuito;Moto;11:45;$ -   
+hex_020;2;Lote gratuito;Moto;11:50;$ -   
+hex_020;2;Lote gratuito;Moto;11:55;$ -   
+hex_020;2;Lote gratuito;Moto;12:00;$ -   
+hex_020;2;Lote gratuito;Moto;12:05;$ -   
+hex_020;2;Lote gratuito;Moto;12:10;$ -   
+hex_020;2;Lote gratuito;Moto;12:15;$ -   
+hex_020;2;Lote gratuito;Moto;12:20;$ -   
+hex_020;2;Lote gratuito;Moto;12:25;$ -   
+hex_020;2;Lote gratuito;Moto;12:30;$ -   
+hex_020;2;Lote gratuito;Moto;12:35;$ -   
+hex_020;2;Lote gratuito;Moto;12:40;$ -   
+hex_020;2;Lote gratuito;Moto;12:45;$ -   
+hex_020;2;Lote gratuito;Moto;12:50;$ -   
+hex_020;2;Lote gratuito;Moto;12:55;$ -   
+hex_021;0;Lote con cobro;Auto;11:00;4411
+hex_021;0;Lote con cobro;Auto;11:05;4411
+hex_021;0;Lote con cobro;Auto;11:10;4411
+hex_021;0;Lote con cobro;Auto;11:15;4411
+hex_021;0;Lote con cobro;Auto;11:20;4411
+hex_021;0;Lote con cobro;Auto;11:25;4411
+hex_021;0;Lote con cobro;Auto;11:30;4411
+hex_021;0;Lote con cobro;Auto;11:35;4411
+hex_021;0;Lote con cobro;Auto;11:40;4411
+hex_021;0;Lote con cobro;Auto;11:45;4411
+hex_021;0;Lote con cobro;Auto;11:50;4411
+hex_021;0;Lote con cobro;Auto;11:55;4411
+hex_021;0;Lote con cobro;Auto;12:00;4411
+hex_021;0;Lote con cobro;Auto;12:05;4411
+hex_021;0;Lote con cobro;Auto;12:10;4411
+hex_021;0;Lote con cobro;Auto;12:15;4411
+hex_021;0;Lote con cobro;Auto;12:20;4411
+hex_021;0;Lote con cobro;Auto;12:25;4411
+hex_021;0;Lote con cobro;Auto;12:30;4411
+hex_021;0;Lote con cobro;Auto;12:35;4411
+hex_021;0;Lote con cobro;Auto;12:40;4411
+hex_021;0;Lote con cobro;Auto;12:45;4411
+hex_021;0;Lote con cobro;Auto;12:50;4411
+hex_021;0;Lote con cobro;Auto;12:55;4411
+hex_021;0;Lote con cobro;Moto;11:00;2468
+hex_021;0;Lote con cobro;Moto;11:05;2468
+hex_021;0;Lote con cobro;Moto;11:10;2468
+hex_021;0;Lote con cobro;Moto;11:15;2468
+hex_021;0;Lote con cobro;Moto;11:20;2468
+hex_021;0;Lote con cobro;Moto;11:25;2468
+hex_021;0;Lote con cobro;Moto;11:30;2468
+hex_021;0;Lote con cobro;Moto;11:35;2468
+hex_021;0;Lote con cobro;Moto;11:40;2468
+hex_021;0;Lote con cobro;Moto;11:45;2468
+hex_021;0;Lote con cobro;Moto;11:50;2468
+hex_021;0;Lote con cobro;Moto;11:55;2468
+hex_021;0;Lote con cobro;Moto;12:00;2468
+hex_021;0;Lote con cobro;Moto;12:05;2468
+hex_021;0;Lote con cobro;Moto;12:10;2468
+hex_021;0;Lote con cobro;Moto;12:15;2468
+hex_021;0;Lote con cobro;Moto;12:20;2468
+hex_021;0;Lote con cobro;Moto;12:25;2468
+hex_021;0;Lote con cobro;Moto;12:30;2468
+hex_021;0;Lote con cobro;Moto;12:35;2468
+hex_021;0;Lote con cobro;Moto;12:40;2468
+hex_021;0;Lote con cobro;Moto;12:45;2468
+hex_021;0;Lote con cobro;Moto;12:50;2468
+hex_021;0;Lote con cobro;Moto;12:55;2468
+hex_021;1;Lote gratuito;Auto;11:00;$ -   
+hex_021;1;Lote gratuito;Auto;11:05;$ -   
+hex_021;1;Lote gratuito;Auto;11:10;$ -   
+hex_021;1;Lote gratuito;Auto;11:15;$ -   
+hex_021;1;Lote gratuito;Auto;11:20;$ -   
+hex_021;1;Lote gratuito;Auto;11:25;$ -   
+hex_021;1;Lote gratuito;Auto;11:30;$ -   
+hex_021;1;Lote gratuito;Auto;11:35;$ -   
+hex_021;1;Lote gratuito;Auto;11:40;$ -   
+hex_021;1;Lote gratuito;Auto;11:45;$ -   
+hex_021;1;Lote gratuito;Auto;11:50;$ -   
+hex_021;1;Lote gratuito;Auto;11:55;$ -   
+hex_021;1;Lote gratuito;Auto;12:00;$ -   
+hex_021;1;Lote gratuito;Auto;12:05;$ -   
+hex_021;1;Lote gratuito;Auto;12:10;$ -   
+hex_021;1;Lote gratuito;Auto;12:15;$ -   
+hex_021;1;Lote gratuito;Auto;12:20;$ -   
+hex_021;1;Lote gratuito;Auto;12:25;$ -   
+hex_021;1;Lote gratuito;Auto;12:30;$ -   
+hex_021;1;Lote gratuito;Auto;12:35;$ -   
+hex_021;1;Lote gratuito;Auto;12:40;$ -   
+hex_021;1;Lote gratuito;Auto;12:45;$ -   
+hex_021;1;Lote gratuito;Auto;12:50;$ -   
+hex_021;1;Lote gratuito;Auto;12:55;$ -   
+hex_021;1;Lote gratuito;Moto;11:00;$ -   
+hex_021;1;Lote gratuito;Moto;11:05;$ -   
+hex_021;1;Lote gratuito;Moto;11:10;$ -   
+hex_021;1;Lote gratuito;Moto;11:15;$ -   
+hex_021;1;Lote gratuito;Moto;11:20;$ -   
+hex_021;1;Lote gratuito;Moto;11:25;$ -   
+hex_021;1;Lote gratuito;Moto;11:30;$ -   
+hex_021;1;Lote gratuito;Moto;11:35;$ -   
+hex_021;1;Lote gratuito;Moto;11:40;$ -   
+hex_021;1;Lote gratuito;Moto;11:45;$ -   
+hex_021;1;Lote gratuito;Moto;11:50;$ -   
+hex_021;1;Lote gratuito;Moto;11:55;$ -   
+hex_021;1;Lote gratuito;Moto;12:00;$ -   
+hex_021;1;Lote gratuito;Moto;12:05;$ -   
+hex_021;1;Lote gratuito;Moto;12:10;$ -   
+hex_021;1;Lote gratuito;Moto;12:15;$ -   
+hex_021;1;Lote gratuito;Moto;12:20;$ -   
+hex_021;1;Lote gratuito;Moto;12:25;$ -   
+hex_021;1;Lote gratuito;Moto;12:30;$ -   
+hex_021;1;Lote gratuito;Moto;12:35;$ -   
+hex_021;1;Lote gratuito;Moto;12:40;$ -   
+hex_021;1;Lote gratuito;Moto;12:45;$ -   
+hex_021;1;Lote gratuito;Moto;12:50;$ -   
+hex_021;1;Lote gratuito;Moto;12:55;$ -   
+hex_021;2;Lote gratuito;Auto;11:00;$ -   
+hex_021;2;Lote gratuito;Auto;11:05;$ -   
+hex_021;2;Lote gratuito;Auto;11:10;$ -   
+hex_021;2;Lote gratuito;Auto;11:15;$ -   
+hex_021;2;Lote gratuito;Auto;11:20;$ -   
+hex_021;2;Lote gratuito;Auto;11:25;$ -   
+hex_021;2;Lote gratuito;Auto;11:30;$ -   
+hex_021;2;Lote gratuito;Auto;11:35;$ -   
+hex_021;2;Lote gratuito;Auto;11:40;$ -   
+hex_021;2;Lote gratuito;Auto;11:45;$ -   
+hex_021;2;Lote gratuito;Auto;11:50;$ -   
+hex_021;2;Lote gratuito;Auto;11:55;$ -   
+hex_021;2;Lote gratuito;Auto;12:00;$ -   
+hex_021;2;Lote gratuito;Auto;12:05;$ -   
+hex_021;2;Lote gratuito;Auto;12:10;$ -   
+hex_021;2;Lote gratuito;Auto;12:15;$ -   
+hex_021;2;Lote gratuito;Auto;12:20;$ -   
+hex_021;2;Lote gratuito;Auto;12:25;$ -   
+hex_021;2;Lote gratuito;Auto;12:30;$ -   
+hex_021;2;Lote gratuito;Auto;12:35;$ -   
+hex_021;2;Lote gratuito;Auto;12:40;$ -   
+hex_021;2;Lote gratuito;Auto;12:45;$ -   
+hex_021;2;Lote gratuito;Auto;12:50;$ -   
+hex_021;2;Lote gratuito;Auto;12:55;$ -   
+hex_021;2;Lote gratuito;Moto;11:00;$ -   
+hex_021;2;Lote gratuito;Moto;11:05;$ -   
+hex_021;2;Lote gratuito;Moto;11:10;$ -   
+hex_021;2;Lote gratuito;Moto;11:15;$ -   
+hex_021;2;Lote gratuito;Moto;11:20;$ -   
+hex_021;2;Lote gratuito;Moto;11:25;$ -   
+hex_021;2;Lote gratuito;Moto;11:30;$ -   
+hex_021;2;Lote gratuito;Moto;11:35;$ -   
+hex_021;2;Lote gratuito;Moto;11:40;$ -   
+hex_021;2;Lote gratuito;Moto;11:45;$ -   
+hex_021;2;Lote gratuito;Moto;11:50;$ -   
+hex_021;2;Lote gratuito;Moto;11:55;$ -   
+hex_021;2;Lote gratuito;Moto;12:00;$ -   
+hex_021;2;Lote gratuito;Moto;12:05;$ -   
+hex_021;2;Lote gratuito;Moto;12:10;$ -   
+hex_021;2;Lote gratuito;Moto;12:15;$ -   
+hex_021;2;Lote gratuito;Moto;12:20;$ -   
+hex_021;2;Lote gratuito;Moto;12:25;$ -   
+hex_021;2;Lote gratuito;Moto;12:30;$ -   
+hex_021;2;Lote gratuito;Moto;12:35;$ -   
+hex_021;2;Lote gratuito;Moto;12:40;$ -   
+hex_021;2;Lote gratuito;Moto;12:45;$ -   
+hex_021;2;Lote gratuito;Moto;12:50;$ -   
+hex_021;2;Lote gratuito;Moto;12:55;$ -   
+hex_021;3;Lote gratuito;Auto;11:00;$ -   
+hex_021;3;Lote gratuito;Auto;11:05;$ -   
+hex_021;3;Lote gratuito;Auto;11:10;$ -   
+hex_021;3;Lote gratuito;Auto;11:15;$ -   
+hex_021;3;Lote gratuito;Auto;11:20;$ -   
+hex_021;3;Lote gratuito;Auto;11:25;$ -   
+hex_021;3;Lote gratuito;Auto;11:30;$ -   
+hex_021;3;Lote gratuito;Auto;11:35;$ -   
+hex_021;3;Lote gratuito;Auto;11:40;$ -   
+hex_021;3;Lote gratuito;Auto;11:45;$ -   
+hex_021;3;Lote gratuito;Auto;11:50;$ -   
+hex_021;3;Lote gratuito;Auto;11:55;$ -   
+hex_021;3;Lote gratuito;Auto;12:00;$ -   
+hex_021;3;Lote gratuito;Auto;12:05;$ -   
+hex_021;3;Lote gratuito;Auto;12:10;$ -   
+hex_021;3;Lote gratuito;Auto;12:15;$ -   
+hex_021;3;Lote gratuito;Auto;12:20;$ -   
+hex_021;3;Lote gratuito;Auto;12:25;$ -   
+hex_021;3;Lote gratuito;Auto;12:30;$ -   
+hex_021;3;Lote gratuito;Auto;12:35;$ -   
+hex_021;3;Lote gratuito;Auto;12:40;$ -   
+hex_021;3;Lote gratuito;Auto;12:45;$ -   
+hex_021;3;Lote gratuito;Auto;12:50;$ -   
+hex_021;3;Lote gratuito;Auto;12:55;$ -   
+hex_021;3;Lote gratuito;Moto;11:00;$ -   
+hex_021;3;Lote gratuito;Moto;11:05;$ -   
+hex_021;3;Lote gratuito;Moto;11:10;$ -   
+hex_021;3;Lote gratuito;Moto;11:15;$ -   
+hex_021;3;Lote gratuito;Moto;11:20;$ -   
+hex_021;3;Lote gratuito;Moto;11:25;$ -   
+hex_021;3;Lote gratuito;Moto;11:30;$ -   
+hex_021;3;Lote gratuito;Moto;11:35;$ -   
+hex_021;3;Lote gratuito;Moto;11:40;$ -   
+hex_021;3;Lote gratuito;Moto;11:45;$ -   
+hex_021;3;Lote gratuito;Moto;11:50;$ -   
+hex_021;3;Lote gratuito;Moto;11:55;$ -   
+hex_021;3;Lote gratuito;Moto;12:00;$ -   
+hex_021;3;Lote gratuito;Moto;12:05;$ -   
+hex_021;3;Lote gratuito;Moto;12:10;$ -   
+hex_021;3;Lote gratuito;Moto;12:15;$ -   
+hex_021;3;Lote gratuito;Moto;12:20;$ -   
+hex_021;3;Lote gratuito;Moto;12:25;$ -   
+hex_021;3;Lote gratuito;Moto;12:30;$ -   
+hex_021;3;Lote gratuito;Moto;12:35;$ -   
+hex_021;3;Lote gratuito;Moto;12:40;$ -   
+hex_021;3;Lote gratuito;Moto;12:45;$ -   
+hex_021;3;Lote gratuito;Moto;12:50;$ -   
+hex_021;3;Lote gratuito;Moto;12:55;$ -   
+hex_021;4;Lote gratuito;Auto;11:00;$ -   
+hex_021;4;Lote gratuito;Auto;11:05;$ -   
+hex_021;4;Lote gratuito;Auto;11:10;$ -   
+hex_021;4;Lote gratuito;Auto;11:15;$ -   
+hex_021;4;Lote gratuito;Auto;11:20;$ -   
+hex_021;4;Lote gratuito;Auto;11:25;$ -   
+hex_021;4;Lote gratuito;Auto;11:30;$ -   
+hex_021;4;Lote gratuito;Auto;11:35;$ -   
+hex_021;4;Lote gratuito;Auto;11:40;$ -   
+hex_021;4;Lote gratuito;Auto;11:45;$ -   
+hex_021;4;Lote gratuito;Auto;11:50;$ -   
+hex_021;4;Lote gratuito;Auto;11:55;$ -   
+hex_021;4;Lote gratuito;Auto;12:00;$ -   
+hex_021;4;Lote gratuito;Auto;12:05;$ -   
+hex_021;4;Lote gratuito;Auto;12:10;$ -   
+hex_021;4;Lote gratuito;Auto;12:15;$ -   
+hex_021;4;Lote gratuito;Auto;12:20;$ -   
+hex_021;4;Lote gratuito;Auto;12:25;$ -   
+hex_021;4;Lote gratuito;Auto;12:30;$ -   
+hex_021;4;Lote gratuito;Auto;12:35;$ -   
+hex_021;4;Lote gratuito;Auto;12:40;$ -   
+hex_021;4;Lote gratuito;Auto;12:45;$ -   
+hex_021;4;Lote gratuito;Auto;12:50;$ -   
+hex_021;4;Lote gratuito;Auto;12:55;$ -   
+hex_021;4;Lote gratuito;Moto;11:00;$ -   
+hex_021;4;Lote gratuito;Moto;11:05;$ -   
+hex_021;4;Lote gratuito;Moto;11:10;$ -   
+hex_021;4;Lote gratuito;Moto;11:15;$ -   
+hex_021;4;Lote gratuito;Moto;11:20;$ -   
+hex_021;4;Lote gratuito;Moto;11:25;$ -   
+hex_021;4;Lote gratuito;Moto;11:30;$ -   
+hex_021;4;Lote gratuito;Moto;11:35;$ -   
+hex_021;4;Lote gratuito;Moto;11:40;$ -   
+hex_021;4;Lote gratuito;Moto;11:45;$ -   
+hex_021;4;Lote gratuito;Moto;11:50;$ -   
+hex_021;4;Lote gratuito;Moto;11:55;$ -   
+hex_021;4;Lote gratuito;Moto;12:00;$ -   
+hex_021;4;Lote gratuito;Moto;12:05;$ -   
+hex_021;4;Lote gratuito;Moto;12:10;$ -   
+hex_021;4;Lote gratuito;Moto;12:15;$ -   
+hex_021;4;Lote gratuito;Moto;12:20;$ -   
+hex_021;4;Lote gratuito;Moto;12:25;$ -   
+hex_021;4;Lote gratuito;Moto;12:30;$ -   
+hex_021;4;Lote gratuito;Moto;12:35;$ -   
+hex_021;4;Lote gratuito;Moto;12:40;$ -   
+hex_021;4;Lote gratuito;Moto;12:45;$ -   
+hex_021;4;Lote gratuito;Moto;12:50;$ -   
+hex_021;4;Lote gratuito;Moto;12:55;$ -   
+hex_022;0;Zer;Auto;11:00;4223
+hex_022;0;Zer;Auto;11:05;4223
+hex_022;0;Zer;Auto;11:10;4223
+hex_022;0;Zer;Auto;11:15;4223
+hex_022;0;Zer;Auto;11:20;4223
+hex_022;0;Zer;Auto;11:25;4223
+hex_022;0;Zer;Auto;11:30;4223
+hex_022;0;Zer;Auto;11:35;4223
+hex_022;0;Zer;Auto;11:40;4223
+hex_022;0;Zer;Auto;11:45;4223
+hex_022;0;Zer;Auto;11:50;4223
+hex_022;0;Zer;Auto;11:55;4223
+hex_022;0;Zer;Auto;12:00;4223
+hex_022;0;Zer;Auto;12:05;4223
+hex_022;0;Zer;Auto;12:10;4223
+hex_022;0;Zer;Auto;12:15;4223
+hex_022;0;Zer;Auto;12:20;4223
+hex_022;0;Zer;Auto;12:25;4223
+hex_022;0;Zer;Auto;12:30;4223
+hex_022;0;Zer;Auto;12:35;4223
+hex_022;0;Zer;Auto;12:40;4223
+hex_022;0;Zer;Auto;12:45;4223
+hex_022;0;Zer;Auto;12:50;4223
+hex_022;0;Zer;Auto;12:55;4223
+hex_022;0;Zer;Moto;11:00;2291
+hex_022;0;Zer;Moto;11:05;2291
+hex_022;0;Zer;Moto;11:10;2291
+hex_022;0;Zer;Moto;11:15;2291
+hex_022;0;Zer;Moto;11:20;2291
+hex_022;0;Zer;Moto;11:25;2291
+hex_022;0;Zer;Moto;11:30;2291
+hex_022;0;Zer;Moto;11:35;2291
+hex_022;0;Zer;Moto;11:40;2291
+hex_022;0;Zer;Moto;11:45;2291
+hex_022;0;Zer;Moto;11:50;2291
+hex_022;0;Zer;Moto;11:55;2291
+hex_022;0;Zer;Moto;12:00;2291
+hex_022;0;Zer;Moto;12:05;2291
+hex_022;0;Zer;Moto;12:10;2291
+hex_022;0;Zer;Moto;12:15;2291
+hex_022;0;Zer;Moto;12:20;2291
+hex_022;0;Zer;Moto;12:25;2291
+hex_022;0;Zer;Moto;12:30;2291
+hex_022;0;Zer;Moto;12:35;2291
+hex_022;0;Zer;Moto;12:40;2291
+hex_022;0;Zer;Moto;12:45;2291
+hex_022;0;Zer;Moto;12:50;2291
+hex_022;0;Zer;Moto;12:55;2291
+hex_023;0;Zer;Auto;11:00;4766
+hex_023;0;Zer;Auto;11:05;4766
+hex_023;0;Zer;Auto;11:10;4766
+hex_023;0;Zer;Auto;11:15;4766
+hex_023;0;Zer;Auto;11:20;4766
+hex_023;0;Zer;Auto;11:25;4766
+hex_023;0;Zer;Auto;11:30;4766
+hex_023;0;Zer;Auto;11:35;4766
+hex_023;0;Zer;Auto;11:40;4766
+hex_023;0;Zer;Auto;11:45;4766
+hex_023;0;Zer;Auto;11:50;4766
+hex_023;0;Zer;Auto;11:55;4766
+hex_023;0;Zer;Auto;12:00;4766
+hex_023;0;Zer;Auto;12:05;4766
+hex_023;0;Zer;Auto;12:10;4766
+hex_023;0;Zer;Auto;12:15;4766
+hex_023;0;Zer;Auto;12:20;4766
+hex_023;0;Zer;Auto;12:25;4766
+hex_023;0;Zer;Auto;12:30;4766
+hex_023;0;Zer;Auto;12:35;4766
+hex_023;0;Zer;Auto;12:40;4766
+hex_023;0;Zer;Auto;12:45;4766
+hex_023;0;Zer;Auto;12:50;4766
+hex_023;0;Zer;Auto;12:55;4766
+hex_023;0;Zer;Moto;11:00;2946
+hex_023;0;Zer;Moto;11:05;2946
+hex_023;0;Zer;Moto;11:10;2946
+hex_023;0;Zer;Moto;11:15;2946
+hex_023;0;Zer;Moto;11:20;2946
+hex_023;0;Zer;Moto;11:25;2946
+hex_023;0;Zer;Moto;11:30;2946
+hex_023;0;Zer;Moto;11:35;2946
+hex_023;0;Zer;Moto;11:40;2946
+hex_023;0;Zer;Moto;11:45;2946
+hex_023;0;Zer;Moto;11:50;2946
+hex_023;0;Zer;Moto;11:55;2946
+hex_023;0;Zer;Moto;12:00;2946
+hex_023;0;Zer;Moto;12:05;2946
+hex_023;0;Zer;Moto;12:10;2946
+hex_023;0;Zer;Moto;12:15;2946
+hex_023;0;Zer;Moto;12:20;2946
+hex_023;0;Zer;Moto;12:25;2946
+hex_023;0;Zer;Moto;12:30;2946
+hex_023;0;Zer;Moto;12:35;2946
+hex_023;0;Zer;Moto;12:40;2946
+hex_023;0;Zer;Moto;12:45;2946
+hex_023;0;Zer;Moto;12:50;2946
+hex_023;0;Zer;Moto;12:55;2946
+hex_023;1;Zer;Auto;11:00;4957
+hex_023;1;Zer;Auto;11:05;4957
+hex_023;1;Zer;Auto;11:10;4957
+hex_023;1;Zer;Auto;11:15;4957
+hex_023;1;Zer;Auto;11:20;4957
+hex_023;1;Zer;Auto;11:25;4957
+hex_023;1;Zer;Auto;11:30;4957
+hex_023;1;Zer;Auto;11:35;4957
+hex_023;1;Zer;Auto;11:40;4957
+hex_023;1;Zer;Auto;11:45;4957
+hex_023;1;Zer;Auto;11:50;4957
+hex_023;1;Zer;Auto;11:55;4957
+hex_023;1;Zer;Auto;12:00;4957
+hex_023;1;Zer;Auto;12:05;4957
+hex_023;1;Zer;Auto;12:10;4957
+hex_023;1;Zer;Auto;12:15;4957
+hex_023;1;Zer;Auto;12:20;4957
+hex_023;1;Zer;Auto;12:25;4957
+hex_023;1;Zer;Auto;12:30;4957
+hex_023;1;Zer;Auto;12:35;4957
+hex_023;1;Zer;Auto;12:40;4957
+hex_023;1;Zer;Auto;12:45;4957
+hex_023;1;Zer;Auto;12:50;4957
+hex_023;1;Zer;Auto;12:55;4957
+hex_023;1;Zer;Moto;11:00;2548
+hex_023;1;Zer;Moto;11:05;2548
+hex_023;1;Zer;Moto;11:10;2548
+hex_023;1;Zer;Moto;11:15;2548
+hex_023;1;Zer;Moto;11:20;2548
+hex_023;1;Zer;Moto;11:25;2548
+hex_023;1;Zer;Moto;11:30;2548
+hex_023;1;Zer;Moto;11:35;2548
+hex_023;1;Zer;Moto;11:40;2548
+hex_023;1;Zer;Moto;11:45;2548
+hex_023;1;Zer;Moto;11:50;2548
+hex_023;1;Zer;Moto;11:55;2548
+hex_023;1;Zer;Moto;12:00;2548
+hex_023;1;Zer;Moto;12:05;2548
+hex_023;1;Zer;Moto;12:10;2548
+hex_023;1;Zer;Moto;12:15;2548
+hex_023;1;Zer;Moto;12:20;2548
+hex_023;1;Zer;Moto;12:25;2548
+hex_023;1;Zer;Moto;12:30;2548
+hex_023;1;Zer;Moto;12:35;2548
+hex_023;1;Zer;Moto;12:40;2548
+hex_023;1;Zer;Moto;12:45;2548
+hex_023;1;Zer;Moto;12:50;2548
+hex_023;1;Zer;Moto;12:55;2548
+hex_023;2;Lote gratuito;Auto;11:00;$ -   
+hex_023;2;Lote gratuito;Auto;11:05;$ -   
+hex_023;2;Lote gratuito;Auto;11:10;$ -   
+hex_023;2;Lote gratuito;Auto;11:15;$ -   
+hex_023;2;Lote gratuito;Auto;11:20;$ -   
+hex_023;2;Lote gratuito;Auto;11:25;$ -   
+hex_023;2;Lote gratuito;Auto;11:30;$ -   
+hex_023;2;Lote gratuito;Auto;11:35;$ -   
+hex_023;2;Lote gratuito;Auto;11:40;$ -   
+hex_023;2;Lote gratuito;Auto;11:45;$ -   
+hex_023;2;Lote gratuito;Auto;11:50;$ -   
+hex_023;2;Lote gratuito;Auto;11:55;$ -   
+hex_023;2;Lote gratuito;Auto;12:00;$ -   
+hex_023;2;Lote gratuito;Auto;12:05;$ -   
+hex_023;2;Lote gratuito;Auto;12:10;$ -   
+hex_023;2;Lote gratuito;Auto;12:15;$ -   
+hex_023;2;Lote gratuito;Auto;12:20;$ -   
+hex_023;2;Lote gratuito;Auto;12:25;$ -   
+hex_023;2;Lote gratuito;Auto;12:30;$ -   
+hex_023;2;Lote gratuito;Auto;12:35;$ -   
+hex_023;2;Lote gratuito;Auto;12:40;$ -   
+hex_023;2;Lote gratuito;Auto;12:45;$ -   
+hex_023;2;Lote gratuito;Auto;12:50;$ -   
+hex_023;2;Lote gratuito;Auto;12:55;$ -   
+hex_023;2;Lote gratuito;Moto;11:00;$ -   
+hex_023;2;Lote gratuito;Moto;11:05;$ -   
+hex_023;2;Lote gratuito;Moto;11:10;$ -   
+hex_023;2;Lote gratuito;Moto;11:15;$ -   
+hex_023;2;Lote gratuito;Moto;11:20;$ -   
+hex_023;2;Lote gratuito;Moto;11:25;$ -   
+hex_023;2;Lote gratuito;Moto;11:30;$ -   
+hex_023;2;Lote gratuito;Moto;11:35;$ -   
+hex_023;2;Lote gratuito;Moto;11:40;$ -   
+hex_023;2;Lote gratuito;Moto;11:45;$ -   
+hex_023;2;Lote gratuito;Moto;11:50;$ -   
+hex_023;2;Lote gratuito;Moto;11:55;$ -   
+hex_023;2;Lote gratuito;Moto;12:00;$ -   
+hex_023;2;Lote gratuito;Moto;12:05;$ -   
+hex_023;2;Lote gratuito;Moto;12:10;$ -   
+hex_023;2;Lote gratuito;Moto;12:15;$ -   
+hex_023;2;Lote gratuito;Moto;12:20;$ -   
+hex_023;2;Lote gratuito;Moto;12:25;$ -   
+hex_023;2;Lote gratuito;Moto;12:30;$ -   
+hex_023;2;Lote gratuito;Moto;12:35;$ -   
+hex_023;2;Lote gratuito;Moto;12:40;$ -   
+hex_023;2;Lote gratuito;Moto;12:45;$ -   
+hex_023;2;Lote gratuito;Moto;12:50;$ -   
+hex_023;2;Lote gratuito;Moto;12:55;$ -   
+hex_023;3;Zer;Auto;11:00;4950
+hex_023;3;Zer;Auto;11:05;4950
+hex_023;3;Zer;Auto;11:10;4950
+hex_023;3;Zer;Auto;11:15;4950
+hex_023;3;Zer;Auto;11:20;4950
+hex_023;3;Zer;Auto;11:25;4950
+hex_023;3;Zer;Auto;11:30;4950
+hex_023;3;Zer;Auto;11:35;4950
+hex_023;3;Zer;Auto;11:40;4950
+hex_023;3;Zer;Auto;11:45;4950
+hex_023;3;Zer;Auto;11:50;4950
+hex_023;3;Zer;Auto;11:55;4950
+hex_023;3;Zer;Auto;12:00;4950
+hex_023;3;Zer;Auto;12:05;4950
+hex_023;3;Zer;Auto;12:10;4950
+hex_023;3;Zer;Auto;12:15;4950
+hex_023;3;Zer;Auto;12:20;4950
+hex_023;3;Zer;Auto;12:25;4950
+hex_023;3;Zer;Auto;12:30;4950
+hex_023;3;Zer;Auto;12:35;4950
+hex_023;3;Zer;Auto;12:40;4950
+hex_023;3;Zer;Auto;12:45;4950
+hex_023;3;Zer;Auto;12:50;4950
+hex_023;3;Zer;Auto;12:55;4950
+hex_023;3;Zer;Moto;11:00;2709
+hex_023;3;Zer;Moto;11:05;2709
+hex_023;3;Zer;Moto;11:10;2709
+hex_023;3;Zer;Moto;11:15;2709
+hex_023;3;Zer;Moto;11:20;2709
+hex_023;3;Zer;Moto;11:25;2709
+hex_023;3;Zer;Moto;11:30;2709
+hex_023;3;Zer;Moto;11:35;2709
+hex_023;3;Zer;Moto;11:40;2709
+hex_023;3;Zer;Moto;11:45;2709
+hex_023;3;Zer;Moto;11:50;2709
+hex_023;3;Zer;Moto;11:55;2709
+hex_023;3;Zer;Moto;12:00;2709
+hex_023;3;Zer;Moto;12:05;2709
+hex_023;3;Zer;Moto;12:10;2709
+hex_023;3;Zer;Moto;12:15;2709
+hex_023;3;Zer;Moto;12:20;2709
+hex_023;3;Zer;Moto;12:25;2709
+hex_023;3;Zer;Moto;12:30;2709
+hex_023;3;Zer;Moto;12:35;2709
+hex_023;3;Zer;Moto;12:40;2709
+hex_023;3;Zer;Moto;12:45;2709
+hex_023;3;Zer;Moto;12:50;2709
+hex_023;3;Zer;Moto;12:55;2709
+hex_024;0;Zer;Auto;11:00;3987
+hex_024;0;Zer;Auto;11:05;3987
+hex_024;0;Zer;Auto;11:10;3987
+hex_024;0;Zer;Auto;11:15;3987
+hex_024;0;Zer;Auto;11:20;3987
+hex_024;0;Zer;Auto;11:25;3987
+hex_024;0;Zer;Auto;11:30;3987
+hex_024;0;Zer;Auto;11:35;3987
+hex_024;0;Zer;Auto;11:40;3987
+hex_024;0;Zer;Auto;11:45;3987
+hex_024;0;Zer;Auto;11:50;3987
+hex_024;0;Zer;Auto;11:55;3987
+hex_024;0;Zer;Auto;12:00;3987
+hex_024;0;Zer;Auto;12:05;3987
+hex_024;0;Zer;Auto;12:10;3987
+hex_024;0;Zer;Auto;12:15;3987
+hex_024;0;Zer;Auto;12:20;3987
+hex_024;0;Zer;Auto;12:25;3987
+hex_024;0;Zer;Auto;12:30;3987
+hex_024;0;Zer;Auto;12:35;3987
+hex_024;0;Zer;Auto;12:40;3987
+hex_024;0;Zer;Auto;12:45;3987
+hex_024;0;Zer;Auto;12:50;3987
+hex_024;0;Zer;Auto;12:55;3987
+hex_024;0;Zer;Moto;11:00;2119
+hex_024;0;Zer;Moto;11:05;2119
+hex_024;0;Zer;Moto;11:10;2119
+hex_024;0;Zer;Moto;11:15;2119
+hex_024;0;Zer;Moto;11:20;2119
+hex_024;0;Zer;Moto;11:25;2119
+hex_024;0;Zer;Moto;11:30;2119
+hex_024;0;Zer;Moto;11:35;2119
+hex_024;0;Zer;Moto;11:40;2119
+hex_024;0;Zer;Moto;11:45;2119
+hex_024;0;Zer;Moto;11:50;2119
+hex_024;0;Zer;Moto;11:55;2119
+hex_024;0;Zer;Moto;12:00;2119
+hex_024;0;Zer;Moto;12:05;2119
+hex_024;0;Zer;Moto;12:10;2119
+hex_024;0;Zer;Moto;12:15;2119
+hex_024;0;Zer;Moto;12:20;2119
+hex_024;0;Zer;Moto;12:25;2119
+hex_024;0;Zer;Moto;12:30;2119
+hex_024;0;Zer;Moto;12:35;2119
+hex_024;0;Zer;Moto;12:40;2119
+hex_024;0;Zer;Moto;12:45;2119
+hex_024;0;Zer;Moto;12:50;2119
+hex_024;0;Zer;Moto;12:55;2119
+hex_024;1;Zer;Auto;11:00;4148
+hex_024;1;Zer;Auto;11:05;4148
+hex_024;1;Zer;Auto;11:10;4148
+hex_024;1;Zer;Auto;11:15;4148
+hex_024;1;Zer;Auto;11:20;4148
+hex_024;1;Zer;Auto;11:25;4148
+hex_024;1;Zer;Auto;11:30;4148
+hex_024;1;Zer;Auto;11:35;4148
+hex_024;1;Zer;Auto;11:40;4148
+hex_024;1;Zer;Auto;11:45;4148
+hex_024;1;Zer;Auto;11:50;4148
+hex_024;1;Zer;Auto;11:55;4148
+hex_024;1;Zer;Auto;12:00;4148
+hex_024;1;Zer;Auto;12:05;4148
+hex_024;1;Zer;Auto;12:10;4148
+hex_024;1;Zer;Auto;12:15;4148
+hex_024;1;Zer;Auto;12:20;4148
+hex_024;1;Zer;Auto;12:25;4148
+hex_024;1;Zer;Auto;12:30;4148
+hex_024;1;Zer;Auto;12:35;4148
+hex_024;1;Zer;Auto;12:40;4148
+hex_024;1;Zer;Auto;12:45;4148
+hex_024;1;Zer;Auto;12:50;4148
+hex_024;1;Zer;Auto;12:55;4148
+hex_024;1;Zer;Moto;11:00;2588
+hex_024;1;Zer;Moto;11:05;2588
+hex_024;1;Zer;Moto;11:10;2588
+hex_024;1;Zer;Moto;11:15;2588
+hex_024;1;Zer;Moto;11:20;2588
+hex_024;1;Zer;Moto;11:25;2588
+hex_024;1;Zer;Moto;11:30;2588
+hex_024;1;Zer;Moto;11:35;2588
+hex_024;1;Zer;Moto;11:40;2588
+hex_024;1;Zer;Moto;11:45;2588
+hex_024;1;Zer;Moto;11:50;2588
+hex_024;1;Zer;Moto;11:55;2588
+hex_024;1;Zer;Moto;12:00;2588
+hex_024;1;Zer;Moto;12:05;2588
+hex_024;1;Zer;Moto;12:10;2588
+hex_024;1;Zer;Moto;12:15;2588
+hex_024;1;Zer;Moto;12:20;2588
+hex_024;1;Zer;Moto;12:25;2588
+hex_024;1;Zer;Moto;12:30;2588
+hex_024;1;Zer;Moto;12:35;2588
+hex_024;1;Zer;Moto;12:40;2588
+hex_024;1;Zer;Moto;12:45;2588
+hex_024;1;Zer;Moto;12:50;2588
+hex_024;1;Zer;Moto;12:55;2588
+hex_025;0;Lote gratuito;Auto;11:00;$ -   
+hex_025;0;Lote gratuito;Auto;11:05;$ -   
+hex_025;0;Lote gratuito;Auto;11:10;$ -   
+hex_025;0;Lote gratuito;Auto;11:15;$ -   
+hex_025;0;Lote gratuito;Auto;11:20;$ -   
+hex_025;0;Lote gratuito;Auto;11:25;$ -   
+hex_025;0;Lote gratuito;Auto;11:30;$ -   
+hex_025;0;Lote gratuito;Auto;11:35;$ -   
+hex_025;0;Lote gratuito;Auto;11:40;$ -   
+hex_025;0;Lote gratuito;Auto;11:45;$ -   
+hex_025;0;Lote gratuito;Auto;11:50;$ -   
+hex_025;0;Lote gratuito;Auto;11:55;$ -   
+hex_025;0;Lote gratuito;Auto;12:00;$ -   
+hex_025;0;Lote gratuito;Auto;12:05;$ -   
+hex_025;0;Lote gratuito;Auto;12:10;$ -   
+hex_025;0;Lote gratuito;Auto;12:15;$ -   
+hex_025;0;Lote gratuito;Auto;12:20;$ -   
+hex_025;0;Lote gratuito;Auto;12:25;$ -   
+hex_025;0;Lote gratuito;Auto;12:30;$ -   
+hex_025;0;Lote gratuito;Auto;12:35;$ -   
+hex_025;0;Lote gratuito;Auto;12:40;$ -   
+hex_025;0;Lote gratuito;Auto;12:45;$ -   
+hex_025;0;Lote gratuito;Auto;12:50;$ -   
+hex_025;0;Lote gratuito;Auto;12:55;$ -   
+hex_025;0;Lote gratuito;Moto;11:00;$ -   
+hex_025;0;Lote gratuito;Moto;11:05;$ -   
+hex_025;0;Lote gratuito;Moto;11:10;$ -   
+hex_025;0;Lote gratuito;Moto;11:15;$ -   
+hex_025;0;Lote gratuito;Moto;11:20;$ -   
+hex_025;0;Lote gratuito;Moto;11:25;$ -   
+hex_025;0;Lote gratuito;Moto;11:30;$ -   
+hex_025;0;Lote gratuito;Moto;11:35;$ -   
+hex_025;0;Lote gratuito;Moto;11:40;$ -   
+hex_025;0;Lote gratuito;Moto;11:45;$ -   
+hex_025;0;Lote gratuito;Moto;11:50;$ -   
+hex_025;0;Lote gratuito;Moto;11:55;$ -   
+hex_025;0;Lote gratuito;Moto;12:00;$ -   
+hex_025;0;Lote gratuito;Moto;12:05;$ -   
+hex_025;0;Lote gratuito;Moto;12:10;$ -   
+hex_025;0;Lote gratuito;Moto;12:15;$ -   
+hex_025;0;Lote gratuito;Moto;12:20;$ -   
+hex_025;0;Lote gratuito;Moto;12:25;$ -   
+hex_025;0;Lote gratuito;Moto;12:30;$ -   
+hex_025;0;Lote gratuito;Moto;12:35;$ -   
+hex_025;0;Lote gratuito;Moto;12:40;$ -   
+hex_025;0;Lote gratuito;Moto;12:45;$ -   
+hex_025;0;Lote gratuito;Moto;12:50;$ -   
+hex_025;0;Lote gratuito;Moto;12:55;$ -   
+hex_025;1;Zer;Auto;11:00;3920
+hex_025;1;Zer;Auto;11:05;3920
+hex_025;1;Zer;Auto;11:10;3920
+hex_025;1;Zer;Auto;11:15;3920
+hex_025;1;Zer;Auto;11:20;3920
+hex_025;1;Zer;Auto;11:25;3920
+hex_025;1;Zer;Auto;11:30;3920
+hex_025;1;Zer;Auto;11:35;3920
+hex_025;1;Zer;Auto;11:40;3920
+hex_025;1;Zer;Auto;11:45;3920
+hex_025;1;Zer;Auto;11:50;3920
+hex_025;1;Zer;Auto;11:55;3920
+hex_025;1;Zer;Auto;12:00;3920
+hex_025;1;Zer;Auto;12:05;3920
+hex_025;1;Zer;Auto;12:10;3920
+hex_025;1;Zer;Auto;12:15;3920
+hex_025;1;Zer;Auto;12:20;3920
+hex_025;1;Zer;Auto;12:25;3920
+hex_025;1;Zer;Auto;12:30;3920
+hex_025;1;Zer;Auto;12:35;3920
+hex_025;1;Zer;Auto;12:40;3920
+hex_025;1;Zer;Auto;12:45;3920
+hex_025;1;Zer;Auto;12:50;3920
+hex_025;1;Zer;Auto;12:55;3920
+hex_025;1;Zer;Moto;11:00;2575
+hex_025;1;Zer;Moto;11:05;2575
+hex_025;1;Zer;Moto;11:10;2575
+hex_025;1;Zer;Moto;11:15;2575
+hex_025;1;Zer;Moto;11:20;2575
+hex_025;1;Zer;Moto;11:25;2575
+hex_025;1;Zer;Moto;11:30;2575
+hex_025;1;Zer;Moto;11:35;2575
+hex_025;1;Zer;Moto;11:40;2575
+hex_025;1;Zer;Moto;11:45;2575
+hex_025;1;Zer;Moto;11:50;2575
+hex_025;1;Zer;Moto;11:55;2575
+hex_025;1;Zer;Moto;12:00;2575
+hex_025;1;Zer;Moto;12:05;2575
+hex_025;1;Zer;Moto;12:10;2575
+hex_025;1;Zer;Moto;12:15;2575
+hex_025;1;Zer;Moto;12:20;2575
+hex_025;1;Zer;Moto;12:25;2575
+hex_025;1;Zer;Moto;12:30;2575
+hex_025;1;Zer;Moto;12:35;2575
+hex_025;1;Zer;Moto;12:40;2575
+hex_025;1;Zer;Moto;12:45;2575
+hex_025;1;Zer;Moto;12:50;2575
+hex_025;1;Zer;Moto;12:55;2575
+hex_026;0;Lote con cobro;Auto;11:00;4149
+hex_026;0;Lote con cobro;Auto;11:05;4149
+hex_026;0;Lote con cobro;Auto;11:10;4149
+hex_026;0;Lote con cobro;Auto;11:15;4149
+hex_026;0;Lote con cobro;Auto;11:20;4149
+hex_026;0;Lote con cobro;Auto;11:25;4149
+hex_026;0;Lote con cobro;Auto;11:30;4149
+hex_026;0;Lote con cobro;Auto;11:35;4149
+hex_026;0;Lote con cobro;Auto;11:40;4149
+hex_026;0;Lote con cobro;Auto;11:45;4149
+hex_026;0;Lote con cobro;Auto;11:50;4149
+hex_026;0;Lote con cobro;Auto;11:55;4149
+hex_026;0;Lote con cobro;Auto;12:00;4149
+hex_026;0;Lote con cobro;Auto;12:05;4149
+hex_026;0;Lote con cobro;Auto;12:10;4149
+hex_026;0;Lote con cobro;Auto;12:15;4149
+hex_026;0;Lote con cobro;Auto;12:20;4149
+hex_026;0;Lote con cobro;Auto;12:25;4149
+hex_026;0;Lote con cobro;Auto;12:30;4149
+hex_026;0;Lote con cobro;Auto;12:35;4149
+hex_026;0;Lote con cobro;Auto;12:40;4149
+hex_026;0;Lote con cobro;Auto;12:45;4149
+hex_026;0;Lote con cobro;Auto;12:50;4149
+hex_026;0;Lote con cobro;Auto;12:55;4149
+hex_026;0;Lote con cobro;Moto;11:00;2352
+hex_026;0;Lote con cobro;Moto;11:05;2352
+hex_026;0;Lote con cobro;Moto;11:10;2352
+hex_026;0;Lote con cobro;Moto;11:15;2352
+hex_026;0;Lote con cobro;Moto;11:20;2352
+hex_026;0;Lote con cobro;Moto;11:25;2352
+hex_026;0;Lote con cobro;Moto;11:30;2352
+hex_026;0;Lote con cobro;Moto;11:35;2352
+hex_026;0;Lote con cobro;Moto;11:40;2352
+hex_026;0;Lote con cobro;Moto;11:45;2352
+hex_026;0;Lote con cobro;Moto;11:50;2352
+hex_026;0;Lote con cobro;Moto;11:55;2352
+hex_026;0;Lote con cobro;Moto;12:00;2352
+hex_026;0;Lote con cobro;Moto;12:05;2352
+hex_026;0;Lote con cobro;Moto;12:10;2352
+hex_026;0;Lote con cobro;Moto;12:15;2352
+hex_026;0;Lote con cobro;Moto;12:20;2352
+hex_026;0;Lote con cobro;Moto;12:25;2352
+hex_026;0;Lote con cobro;Moto;12:30;2352
+hex_026;0;Lote con cobro;Moto;12:35;2352
+hex_026;0;Lote con cobro;Moto;12:40;2352
+hex_026;0;Lote con cobro;Moto;12:45;2352
+hex_026;0;Lote con cobro;Moto;12:50;2352
+hex_026;0;Lote con cobro;Moto;12:55;2352
+hex_027;0;Lote gratuito;Auto;11:00;$ -   
+hex_027;0;Lote gratuito;Auto;11:05;$ -   
+hex_027;0;Lote gratuito;Auto;11:10;$ -   
+hex_027;0;Lote gratuito;Auto;11:15;$ -   
+hex_027;0;Lote gratuito;Auto;11:20;$ -   
+hex_027;0;Lote gratuito;Auto;11:25;$ -   
+hex_027;0;Lote gratuito;Auto;11:30;$ -   
+hex_027;0;Lote gratuito;Auto;11:35;$ -   
+hex_027;0;Lote gratuito;Auto;11:40;$ -   
+hex_027;0;Lote gratuito;Auto;11:45;$ -   
+hex_027;0;Lote gratuito;Auto;11:50;$ -   
+hex_027;0;Lote gratuito;Auto;11:55;$ -   
+hex_027;0;Lote gratuito;Auto;12:00;$ -   
+hex_027;0;Lote gratuito;Auto;12:05;$ -   
+hex_027;0;Lote gratuito;Auto;12:10;$ -   
+hex_027;0;Lote gratuito;Auto;12:15;$ -   
+hex_027;0;Lote gratuito;Auto;12:20;$ -   
+hex_027;0;Lote gratuito;Auto;12:25;$ -   
+hex_027;0;Lote gratuito;Auto;12:30;$ -   
+hex_027;0;Lote gratuito;Auto;12:35;$ -   
+hex_027;0;Lote gratuito;Auto;12:40;$ -   
+hex_027;0;Lote gratuito;Auto;12:45;$ -   
+hex_027;0;Lote gratuito;Auto;12:50;$ -   
+hex_027;0;Lote gratuito;Auto;12:55;$ -   
+hex_027;0;Lote gratuito;Moto;11:00;$ -   
+hex_027;0;Lote gratuito;Moto;11:05;$ -   
+hex_027;0;Lote gratuito;Moto;11:10;$ -   
+hex_027;0;Lote gratuito;Moto;11:15;$ -   
+hex_027;0;Lote gratuito;Moto;11:20;$ -   
+hex_027;0;Lote gratuito;Moto;11:25;$ -   
+hex_027;0;Lote gratuito;Moto;11:30;$ -   
+hex_027;0;Lote gratuito;Moto;11:35;$ -   
+hex_027;0;Lote gratuito;Moto;11:40;$ -   
+hex_027;0;Lote gratuito;Moto;11:45;$ -   
+hex_027;0;Lote gratuito;Moto;11:50;$ -   
+hex_027;0;Lote gratuito;Moto;11:55;$ -   
+hex_027;0;Lote gratuito;Moto;12:00;$ -   
+hex_027;0;Lote gratuito;Moto;12:05;$ -   
+hex_027;0;Lote gratuito;Moto;12:10;$ -   
+hex_027;0;Lote gratuito;Moto;12:15;$ -   
+hex_027;0;Lote gratuito;Moto;12:20;$ -   
+hex_027;0;Lote gratuito;Moto;12:25;$ -   
+hex_027;0;Lote gratuito;Moto;12:30;$ -   
+hex_027;0;Lote gratuito;Moto;12:35;$ -   
+hex_027;0;Lote gratuito;Moto;12:40;$ -   
+hex_027;0;Lote gratuito;Moto;12:45;$ -   
+hex_027;0;Lote gratuito;Moto;12:50;$ -   
+hex_027;0;Lote gratuito;Moto;12:55;$ -   
+hex_027;1;Zer;Auto;11:00;4592
+hex_027;1;Zer;Auto;11:05;4592
+hex_027;1;Zer;Auto;11:10;4592
+hex_027;1;Zer;Auto;11:15;4592
+hex_027;1;Zer;Auto;11:20;4592
+hex_027;1;Zer;Auto;11:25;4592
+hex_027;1;Zer;Auto;11:30;4592
+hex_027;1;Zer;Auto;11:35;4592
+hex_027;1;Zer;Auto;11:40;4592
+hex_027;1;Zer;Auto;11:45;4592
+hex_027;1;Zer;Auto;11:50;4592
+hex_027;1;Zer;Auto;11:55;4592
+hex_027;1;Zer;Auto;12:00;4592
+hex_027;1;Zer;Auto;12:05;4592
+hex_027;1;Zer;Auto;12:10;4592
+hex_027;1;Zer;Auto;12:15;4592
+hex_027;1;Zer;Auto;12:20;4592
+hex_027;1;Zer;Auto;12:25;4592
+hex_027;1;Zer;Auto;12:30;4592
+hex_027;1;Zer;Auto;12:35;4592
+hex_027;1;Zer;Auto;12:40;4592
+hex_027;1;Zer;Auto;12:45;4592
+hex_027;1;Zer;Auto;12:50;4592
+hex_027;1;Zer;Auto;12:55;4592
+hex_027;1;Zer;Moto;11:00;2308
+hex_027;1;Zer;Moto;11:05;2308
+hex_027;1;Zer;Moto;11:10;2308
+hex_027;1;Zer;Moto;11:15;2308
+hex_027;1;Zer;Moto;11:20;2308
+hex_027;1;Zer;Moto;11:25;2308
+hex_027;1;Zer;Moto;11:30;2308
+hex_027;1;Zer;Moto;11:35;2308
+hex_027;1;Zer;Moto;11:40;2308
+hex_027;1;Zer;Moto;11:45;2308
+hex_027;1;Zer;Moto;11:50;2308
+hex_027;1;Zer;Moto;11:55;2308
+hex_027;1;Zer;Moto;12:00;2308
+hex_027;1;Zer;Moto;12:05;2308
+hex_027;1;Zer;Moto;12:10;2308
+hex_027;1;Zer;Moto;12:15;2308
+hex_027;1;Zer;Moto;12:20;2308
+hex_027;1;Zer;Moto;12:25;2308
+hex_027;1;Zer;Moto;12:30;2308
+hex_027;1;Zer;Moto;12:35;2308
+hex_027;1;Zer;Moto;12:40;2308
+hex_027;1;Zer;Moto;12:45;2308
+hex_027;1;Zer;Moto;12:50;2308
+hex_027;1;Zer;Moto;12:55;2308
+hex_028;0;Zer;Auto;11:00;4328
+hex_028;0;Zer;Auto;11:05;4328
+hex_028;0;Zer;Auto;11:10;4328
+hex_028;0;Zer;Auto;11:15;4328
+hex_028;0;Zer;Auto;11:20;4328
+hex_028;0;Zer;Auto;11:25;4328
+hex_028;0;Zer;Auto;11:30;4328
+hex_028;0;Zer;Auto;11:35;4328
+hex_028;0;Zer;Auto;11:40;4328
+hex_028;0;Zer;Auto;11:45;4328
+hex_028;0;Zer;Auto;11:50;4328
+hex_028;0;Zer;Auto;11:55;4328
+hex_028;0;Zer;Auto;12:00;4328
+hex_028;0;Zer;Auto;12:05;4328
+hex_028;0;Zer;Auto;12:10;4328
+hex_028;0;Zer;Auto;12:15;4328
+hex_028;0;Zer;Auto;12:20;4328
+hex_028;0;Zer;Auto;12:25;4328
+hex_028;0;Zer;Auto;12:30;4328
+hex_028;0;Zer;Auto;12:35;4328
+hex_028;0;Zer;Auto;12:40;4328
+hex_028;0;Zer;Auto;12:45;4328
+hex_028;0;Zer;Auto;12:50;4328
+hex_028;0;Zer;Auto;12:55;4328
+hex_028;0;Zer;Moto;11:00;2953
+hex_028;0;Zer;Moto;11:05;2953
+hex_028;0;Zer;Moto;11:10;2953
+hex_028;0;Zer;Moto;11:15;2953
+hex_028;0;Zer;Moto;11:20;2953
+hex_028;0;Zer;Moto;11:25;2953
+hex_028;0;Zer;Moto;11:30;2953
+hex_028;0;Zer;Moto;11:35;2953
+hex_028;0;Zer;Moto;11:40;2953
+hex_028;0;Zer;Moto;11:45;2953
+hex_028;0;Zer;Moto;11:50;2953
+hex_028;0;Zer;Moto;11:55;2953
+hex_028;0;Zer;Moto;12:00;2953
+hex_028;0;Zer;Moto;12:05;2953
+hex_028;0;Zer;Moto;12:10;2953
+hex_028;0;Zer;Moto;12:15;2953
+hex_028;0;Zer;Moto;12:20;2953
+hex_028;0;Zer;Moto;12:25;2953
+hex_028;0;Zer;Moto;12:30;2953
+hex_028;0;Zer;Moto;12:35;2953
+hex_028;0;Zer;Moto;12:40;2953
+hex_028;0;Zer;Moto;12:45;2953
+hex_028;0;Zer;Moto;12:50;2953
+hex_028;0;Zer;Moto;12:55;2953
+hex_029;0;Zer;Auto;11:00;4438
+hex_029;0;Zer;Auto;11:05;4438
+hex_029;0;Zer;Auto;11:10;4438
+hex_029;0;Zer;Auto;11:15;4438
+hex_029;0;Zer;Auto;11:20;4438
+hex_029;0;Zer;Auto;11:25;4438
+hex_029;0;Zer;Auto;11:30;4438
+hex_029;0;Zer;Auto;11:35;4438
+hex_029;0;Zer;Auto;11:40;4438
+hex_029;0;Zer;Auto;11:45;4438
+hex_029;0;Zer;Auto;11:50;4438
+hex_029;0;Zer;Auto;11:55;4438
+hex_029;0;Zer;Auto;12:00;4438
+hex_029;0;Zer;Auto;12:05;4438
+hex_029;0;Zer;Auto;12:10;4438
+hex_029;0;Zer;Auto;12:15;4438
+hex_029;0;Zer;Auto;12:20;4438
+hex_029;0;Zer;Auto;12:25;4438
+hex_029;0;Zer;Auto;12:30;4438
+hex_029;0;Zer;Auto;12:35;4438
+hex_029;0;Zer;Auto;12:40;4438
+hex_029;0;Zer;Auto;12:45;4438
+hex_029;0;Zer;Auto;12:50;4438
+hex_029;0;Zer;Auto;12:55;4438
+hex_029;0;Zer;Moto;11:00;2950
+hex_029;0;Zer;Moto;11:05;2950
+hex_029;0;Zer;Moto;11:10;2950
+hex_029;0;Zer;Moto;11:15;2950
+hex_029;0;Zer;Moto;11:20;2950
+hex_029;0;Zer;Moto;11:25;2950
+hex_029;0;Zer;Moto;11:30;2950
+hex_029;0;Zer;Moto;11:35;2950
+hex_029;0;Zer;Moto;11:40;2950
+hex_029;0;Zer;Moto;11:45;2950
+hex_029;0;Zer;Moto;11:50;2950
+hex_029;0;Zer;Moto;11:55;2950
+hex_029;0;Zer;Moto;12:00;2950
+hex_029;0;Zer;Moto;12:05;2950
+hex_029;0;Zer;Moto;12:10;2950
+hex_029;0;Zer;Moto;12:15;2950
+hex_029;0;Zer;Moto;12:20;2950
+hex_029;0;Zer;Moto;12:25;2950
+hex_029;0;Zer;Moto;12:30;2950
+hex_029;0;Zer;Moto;12:35;2950
+hex_029;0;Zer;Moto;12:40;2950
+hex_029;0;Zer;Moto;12:45;2950
+hex_029;0;Zer;Moto;12:50;2950
+hex_029;0;Zer;Moto;12:55;2950
+hex_029;1;Lote gratuito;Auto;11:00;$ -   
+hex_029;1;Lote gratuito;Auto;11:05;$ -   
+hex_029;1;Lote gratuito;Auto;11:10;$ -   
+hex_029;1;Lote gratuito;Auto;11:15;$ -   
+hex_029;1;Lote gratuito;Auto;11:20;$ -   
+hex_029;1;Lote gratuito;Auto;11:25;$ -   
+hex_029;1;Lote gratuito;Auto;11:30;$ -   
+hex_029;1;Lote gratuito;Auto;11:35;$ -   
+hex_029;1;Lote gratuito;Auto;11:40;$ -   
+hex_029;1;Lote gratuito;Auto;11:45;$ -   
+hex_029;1;Lote gratuito;Auto;11:50;$ -   
+hex_029;1;Lote gratuito;Auto;11:55;$ -   
+hex_029;1;Lote gratuito;Auto;12:00;$ -   
+hex_029;1;Lote gratuito;Auto;12:05;$ -   
+hex_029;1;Lote gratuito;Auto;12:10;$ -   
+hex_029;1;Lote gratuito;Auto;12:15;$ -   
+hex_029;1;Lote gratuito;Auto;12:20;$ -   
+hex_029;1;Lote gratuito;Auto;12:25;$ -   
+hex_029;1;Lote gratuito;Auto;12:30;$ -   
+hex_029;1;Lote gratuito;Auto;12:35;$ -   
+hex_029;1;Lote gratuito;Auto;12:40;$ -   
+hex_029;1;Lote gratuito;Auto;12:45;$ -   
+hex_029;1;Lote gratuito;Auto;12:50;$ -   
+hex_029;1;Lote gratuito;Auto;12:55;$ -   
+hex_029;1;Lote gratuito;Moto;11:00;$ -   
+hex_029;1;Lote gratuito;Moto;11:05;$ -   
+hex_029;1;Lote gratuito;Moto;11:10;$ -   
+hex_029;1;Lote gratuito;Moto;11:15;$ -   
+hex_029;1;Lote gratuito;Moto;11:20;$ -   
+hex_029;1;Lote gratuito;Moto;11:25;$ -   
+hex_029;1;Lote gratuito;Moto;11:30;$ -   
+hex_029;1;Lote gratuito;Moto;11:35;$ -   
+hex_029;1;Lote gratuito;Moto;11:40;$ -   
+hex_029;1;Lote gratuito;Moto;11:45;$ -   
+hex_029;1;Lote gratuito;Moto;11:50;$ -   
+hex_029;1;Lote gratuito;Moto;11:55;$ -   
+hex_029;1;Lote gratuito;Moto;12:00;$ -   
+hex_029;1;Lote gratuito;Moto;12:05;$ -   
+hex_029;1;Lote gratuito;Moto;12:10;$ -   
+hex_029;1;Lote gratuito;Moto;12:15;$ -   
+hex_029;1;Lote gratuito;Moto;12:20;$ -   
+hex_029;1;Lote gratuito;Moto;12:25;$ -   
+hex_029;1;Lote gratuito;Moto;12:30;$ -   
+hex_029;1;Lote gratuito;Moto;12:35;$ -   
+hex_029;1;Lote gratuito;Moto;12:40;$ -   
+hex_029;1;Lote gratuito;Moto;12:45;$ -   
+hex_029;1;Lote gratuito;Moto;12:50;$ -   
+hex_029;1;Lote gratuito;Moto;12:55;$ -   
+hex_029;2;Lote con cobro;Auto;11:00;4618
+hex_029;2;Lote con cobro;Auto;11:05;4618
+hex_029;2;Lote con cobro;Auto;11:10;4618
+hex_029;2;Lote con cobro;Auto;11:15;4618
+hex_029;2;Lote con cobro;Auto;11:20;4618
+hex_029;2;Lote con cobro;Auto;11:25;4618
+hex_029;2;Lote con cobro;Auto;11:30;4618
+hex_029;2;Lote con cobro;Auto;11:35;4618
+hex_029;2;Lote con cobro;Auto;11:40;4618
+hex_029;2;Lote con cobro;Auto;11:45;4618
+hex_029;2;Lote con cobro;Auto;11:50;4618
+hex_029;2;Lote con cobro;Auto;11:55;4618
+hex_029;2;Lote con cobro;Auto;12:00;4618
+hex_029;2;Lote con cobro;Auto;12:05;4618
+hex_029;2;Lote con cobro;Auto;12:10;4618
+hex_029;2;Lote con cobro;Auto;12:15;4618
+hex_029;2;Lote con cobro;Auto;12:20;4618
+hex_029;2;Lote con cobro;Auto;12:25;4618
+hex_029;2;Lote con cobro;Auto;12:30;4618
+hex_029;2;Lote con cobro;Auto;12:35;4618
+hex_029;2;Lote con cobro;Auto;12:40;4618
+hex_029;2;Lote con cobro;Auto;12:45;4618
+hex_029;2;Lote con cobro;Auto;12:50;4618
+hex_029;2;Lote con cobro;Auto;12:55;4618
+hex_029;2;Lote con cobro;Moto;11:00;2999
+hex_029;2;Lote con cobro;Moto;11:05;2999
+hex_029;2;Lote con cobro;Moto;11:10;2999
+hex_029;2;Lote con cobro;Moto;11:15;2999
+hex_029;2;Lote con cobro;Moto;11:20;2999
+hex_029;2;Lote con cobro;Moto;11:25;2999
+hex_029;2;Lote con cobro;Moto;11:30;2999
+hex_029;2;Lote con cobro;Moto;11:35;2999
+hex_029;2;Lote con cobro;Moto;11:40;2999
+hex_029;2;Lote con cobro;Moto;11:45;2999
+hex_029;2;Lote con cobro;Moto;11:50;2999
+hex_029;2;Lote con cobro;Moto;11:55;2999
+hex_029;2;Lote con cobro;Moto;12:00;2999
+hex_029;2;Lote con cobro;Moto;12:05;2999
+hex_029;2;Lote con cobro;Moto;12:10;2999
+hex_029;2;Lote con cobro;Moto;12:15;2999
+hex_029;2;Lote con cobro;Moto;12:20;2999
+hex_029;2;Lote con cobro;Moto;12:25;2999
+hex_029;2;Lote con cobro;Moto;12:30;2999
+hex_029;2;Lote con cobro;Moto;12:35;2999
+hex_029;2;Lote con cobro;Moto;12:40;2999
+hex_029;2;Lote con cobro;Moto;12:45;2999
+hex_029;2;Lote con cobro;Moto;12:50;2999
+hex_029;2;Lote con cobro;Moto;12:55;2999
+hex_029;3;Lote con cobro;Auto;11:00;4178
+hex_029;3;Lote con cobro;Auto;11:05;4178
+hex_029;3;Lote con cobro;Auto;11:10;4178
+hex_029;3;Lote con cobro;Auto;11:15;4178
+hex_029;3;Lote con cobro;Auto;11:20;4178
+hex_029;3;Lote con cobro;Auto;11:25;4178
+hex_029;3;Lote con cobro;Auto;11:30;4178
+hex_029;3;Lote con cobro;Auto;11:35;4178
+hex_029;3;Lote con cobro;Auto;11:40;4178
+hex_029;3;Lote con cobro;Auto;11:45;4178
+hex_029;3;Lote con cobro;Auto;11:50;4178
+hex_029;3;Lote con cobro;Auto;11:55;4178
+hex_029;3;Lote con cobro;Auto;12:00;4178
+hex_029;3;Lote con cobro;Auto;12:05;4178
+hex_029;3;Lote con cobro;Auto;12:10;4178
+hex_029;3;Lote con cobro;Auto;12:15;4178
+hex_029;3;Lote con cobro;Auto;12:20;4178
+hex_029;3;Lote con cobro;Auto;12:25;4178
+hex_029;3;Lote con cobro;Auto;12:30;4178
+hex_029;3;Lote con cobro;Auto;12:35;4178
+hex_029;3;Lote con cobro;Auto;12:40;4178
+hex_029;3;Lote con cobro;Auto;12:45;4178
+hex_029;3;Lote con cobro;Auto;12:50;4178
+hex_029;3;Lote con cobro;Auto;12:55;4178
+hex_029;3;Lote con cobro;Moto;11:00;2662
+hex_029;3;Lote con cobro;Moto;11:05;2662
+hex_029;3;Lote con cobro;Moto;11:10;2662
+hex_029;3;Lote con cobro;Moto;11:15;2662
+hex_029;3;Lote con cobro;Moto;11:20;2662
+hex_029;3;Lote con cobro;Moto;11:25;2662
+hex_029;3;Lote con cobro;Moto;11:30;2662
+hex_029;3;Lote con cobro;Moto;11:35;2662
+hex_029;3;Lote con cobro;Moto;11:40;2662
+hex_029;3;Lote con cobro;Moto;11:45;2662
+hex_029;3;Lote con cobro;Moto;11:50;2662
+hex_029;3;Lote con cobro;Moto;11:55;2662
+hex_029;3;Lote con cobro;Moto;12:00;2662
+hex_029;3;Lote con cobro;Moto;12:05;2662
+hex_029;3;Lote con cobro;Moto;12:10;2662
+hex_029;3;Lote con cobro;Moto;12:15;2662
+hex_029;3;Lote con cobro;Moto;12:20;2662
+hex_029;3;Lote con cobro;Moto;12:25;2662
+hex_029;3;Lote con cobro;Moto;12:30;2662
+hex_029;3;Lote con cobro;Moto;12:35;2662
+hex_029;3;Lote con cobro;Moto;12:40;2662
+hex_029;3;Lote con cobro;Moto;12:45;2662
+hex_029;3;Lote con cobro;Moto;12:50;2662
+hex_029;3;Lote con cobro;Moto;12:55;2662

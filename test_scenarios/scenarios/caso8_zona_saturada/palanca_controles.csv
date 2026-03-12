@@ -1,0 +1,6 @@
+id_hexagono,tipo_vehiculo,franja,prob_multa,valor_multa
+9991,Auto,0800,0.05,700000.0
+9991,Auto,0805,0.05,700000.0
+9991,Auto,0810,0.05,700000.0
+9991,Auto,0815,0.05,700000.0
+9991,Auto,0820,0.05,700000.0

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Validación de Pruebas - Simulador de Estacionamiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card.passed {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .stat-card.failed {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .case-result {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 25px 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .case-result.passed {
+            border-left-color: #27ae60;
+        }
+
+        .case-result.failed {
+            border-left-color: #e74c3c;
+        }
+
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .case-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .case-result.passed .case-name {
+            color: #27ae60;
+        }
+
+        .case-result.failed .case-name {
+            color: #e74c3c;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .status-badge.passed {
+            background: #27ae60;
+            color: white;
+        }
+
+        .status-badge.failed {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .validation-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #95a5a6;
+        }
+
+        .validation-item.passed {
+            border-left-color: #27ae60;
+        }
+
+        .validation-item.failed {
+            border-left-color: #e74c3c;
+        }
+
+        .validation-icon {
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .error-box {
+            background: #ffe6e6;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Reporte de Validación de Pruebas</h1>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Resultados de validación automática de casos de prueba</p>
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 10px;">Generado: 2025-12-19 16:49:49</p>
+        </header>
+
+        <div class="summary-stats">
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div>Total de Casos</div>
+            </div>
+            <div class="stat-card passed">
+                <div class="stat-number">5</div>
+                <div>Exitosos</div>
+            </div>
+            <div class="stat-card failed">
+                <div class="stat-number">5</div>
+                <div>Fallidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50%</div>
+                <div>Tasa de Éxito</div>
+            </div>
+        </div>
+
+        <div class="case-result passed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso1 Migracion Inmediata</span>
+                </div>
+                <span class="status-badge passed">✓ EXITOSO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente migró inmediatamente en tick 480</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'tick': 480, 'event': 'MIGRATE_IMMEDIATE', 'first_event': {'time_min': 480, 'agent_id': 0, 'zone': 9999, 'state': 'migrating', 'event': 'MIGRATE_IMMEDIATE', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9999, 'new_zone': 9994}}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Evento MIGRATE_IMMEDIATE registrado (1 vez/veces)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'events': [{'time_min': 480, 'agent_id': 0, 'zone': 9999, 'state': 'migrating', 'event': 'MIGRATE_IMMEDIATE', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9999, 'new_zone': 9994}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Migración a zona 9994 confirmada en eventos (ya procesada)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'migrate_event': True, 'arrival_event': True, 'note': 'scheduled_relocs está vacío porque la migración ya se procesó'}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>NO hay eventos QUEUE o ENTER antes de MIGRATE_IMMEDIATE</strong>
+
+            </div>
+
+        </div>
+
+        <div class="case-result passed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso2 Salida Sistema</span>
+                </div>
+                <span class="status-badge passed">✓ EXITOSO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente tiene state == 'exiting'</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'events': [{'time_min': 480, 'agent_id': 0, 'zone': 9998, 'state': 'exiting', 'event': 'EXIT', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9998, 'new_zone': None}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>exit_reason correcto: no_valid_neighbors_with_capacity</strong>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Evento EXIT registrado</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'event': {'time_min': 480, 'agent_id': 0, 'zone': 9998, 'state': 'exiting', 'event': 'EXIT', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9998, 'new_zone': None}}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente programado para salir en tick 485</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'tick': 485, 'zone': 9998}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="case-result failed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso3 Parqueo Directo</span>
+                </div>
+                <span class="status-badge failed">✗ FALLIDO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Agente NO parqueó inmediatamente (llegó: None, parqueó: 485)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'arrive_tick': None, 'enter_tick': 485}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Evento ENTER registrado</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'event': {'time_min': 485, 'agent_id': 0, 'zone': 9997, 'state': 'parked', 'event': 'ENTER', 'vehicle_type': 'Car', 'parking_class': 'ZER', 'origin_zone': None, 'new_zone': None}}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Se encontraron eventos QUEUE: 1</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'queue_events': [{'time_min': 485, 'agent_id': 0, 'zone': 9997, 'state': 'waiting', 'event': 'QUEUE', 'vehicle_type': 'Car', 'parking_class': 'ZER', 'origin_zone': 9997, 'new_zone': 9997}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente NO está en cola de la zona</strong>
+
+            </div>
+
+        </div>
+
+        <div class="case-result failed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso4 Entrada Cola</span>
+                </div>
+                <span class="status-badge failed">✗ FALLIDO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Solo 0 agente(s) parquearon (esperado: al menos 2)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'parked_agents': [], 'total_agents': 5}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Solo 2 agente(s) están en cola (esperado: al menos 3)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'waiting_agents': [1, 4], 'total_agents': 5}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Se registraron 3 eventos QUEUE</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'queue_events_count': 3}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Solo 1 agente(s) están en la cola de la zona (esperado: al menos 3)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'queue': [1], 'waiting_agents': [1, 4]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="case-result failed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso5 Migracion Desde Cola</span>
+                </div>
+                <span class="status-badge failed">✗ FALLIDO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Agente NO entró en cola inicialmente</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'events_found': ['MIGRATE_IMMEDIATE', 'ENTER', 'RELOCATE ARRIVAL', 'LEAVE']}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente migró (pero no se encontró evento QUEUE)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'migrate_events': [{'time_min': 480, 'agent_id': 0, 'zone': 9995, 'state': 'migrating', 'event': 'MIGRATE_IMMEDIATE', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9995, 'new_zone': 9994}, {'time_min': 485, 'agent_id': 0, 'zone': 9994, 'state': 'waiting', 'event': 'RELOCATE ARRIVAL', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9995, 'new_zone': 9994}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente migró a zona 9994</strong>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente tiene estado migrating o llegó a zona 9994</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'arrival_9994': True, 'migrating_state': True}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="case-result passed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso6 Cambio Ilegal</span>
+                </div>
+                <span class="status-badge passed">✓ EXITOSO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente entró en cola</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'queue_events': [{'time_min': 485, 'agent_id': 0, 'zone': 9993, 'state': 'waiting', 'event': 'QUEUE', 'vehicle_type': 'Car', 'parking_class': 'ZER', 'origin_zone': 9993, 'new_zone': 9993}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Evento RECLASS registrado (1 vez/veces)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'reclass_events': [{'time_min': 480, 'agent_id': 0, 'zone': 9993, 'state': 'searching', 'event': 'RECLASS', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9993, 'new_zone': 9993}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente tiene parking_class == 'Unregulated'</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'parking_class': 'Unregulated', 'unregulated_events': 3}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente parqueó en Unregulated</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'enter_events': [{'time_min': 535, 'agent_id': 0, 'zone': 9993, 'state': 'parked', 'event': 'ENTER', 'vehicle_type': 'Car', 'parking_class': 'Unregulated', 'origin_zone': None, 'new_zone': None}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="case-result passed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso7 Cambio Tipologia</span>
+                </div>
+                <span class="status-badge passed">✓ EXITOSO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente entró en cola</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'queue_events': [{'time_min': 485, 'agent_id': 0, 'zone': 9992, 'state': 'waiting', 'event': 'QUEUE', 'vehicle_type': 'Car', 'parking_class': 'ZER', 'origin_zone': 9992, 'new_zone': 9992}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Evento RECLASS registrado (1 vez/veces)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'reclass_events': [{'time_min': 480, 'agent_id': 0, 'zone': 9992, 'state': 'searching', 'event': 'RECLASS', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9992, 'new_zone': 9992}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente cambió de tipología: ['OffStreet', 'ZER']</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'parking_classes': ['OffStreet', 'ZER']}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente tiene parking_class == 'OffStreet'</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'parking_class_final': 'ZER', 'offstreet_events': 1}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="case-result failed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso8 Zona Saturada</span>
+                </div>
+                <span class="status-badge failed">✗ FALLIDO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>No se encontró primer agente</strong>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Segundo agente está en cola (state == 'waiting')</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'agent_id': 1, 'state': 'waiting'}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Zona NO está saturada: 0/0 cupos ocupados</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'occupied': 0, 'capacity': 0}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Segundo agente tiene evento QUEUE</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'queue_events': [{'time_min': 490, 'agent_id': 1, 'zone': 9991, 'state': 'waiting', 'event': 'QUEUE', 'vehicle_type': 'Car', 'parking_class': 'OffStreet', 'origin_zone': 9991, 'new_zone': 9991}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="case-result passed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso9 Solo Ilegal</span>
+                </div>
+                <span class="status-badge passed">✓ EXITOSO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente NO parqueó legalmente (no hay ENTER con ZER o OffStreet)</strong>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente eligió parquear ilegalmente (Unregulated)</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'unregulated_enter': [{'time_min': 535, 'agent_id': 0, 'zone': 9990, 'state': 'parked', 'event': 'ENTER', 'vehicle_type': 'Car', 'parking_class': 'Unregulated', 'origin_zone': None, 'new_zone': None}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente tiene parking_class == 'Unregulated'</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'parking_class': 'Unregulated'}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente tiene evento RECLASS o ENTER con Unregulated</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'reclass_events': 1, 'unregulated_enter': 1}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="case-result failed">
+            <div class="case-header">
+                <div>
+                    <span class="case-name">Caso10 Solo Una Tipologia</span>
+                </div>
+                <span class="status-badge failed">✗ FALLIDO</span>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Verificaciones (4)</h3>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente tiene parking_class == 'ZER'</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'parking_class': 'ZER', 'zer_events': 3}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente NO tiene parking_class == 'OffStreet'</strong>
+
+            </div>
+
+            <div class="validation-item passed">
+                <span class="validation-icon">✓</span>
+                <strong>Agente parqueó en ZER</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'enter_events': [{'time_min': 485, 'agent_id': 0, 'zone': 9989, 'state': 'parked', 'event': 'ENTER', 'vehicle_type': 'Car', 'parking_class': 'ZER', 'origin_zone': None, 'new_zone': None}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+            <div class="validation-item failed">
+                <span class="validation-icon">✗</span>
+                <strong>Se encontraron eventos QUEUE: 1</strong>
+
+                <div style="margin-top: 8px; font-size: 0.9rem; color: #666;">
+                    <details>
+                        <summary style="cursor: pointer; color: #667eea;">Ver detalles</summary>
+                        <pre style="margin-top: 8px; padding: 10px; background: #f8f9fa; border-radius: 3px; overflow-x: auto;">{'queue_events': [{'time_min': 485, 'agent_id': 0, 'zone': 9989, 'state': 'waiting', 'event': 'QUEUE', 'vehicle_type': 'Car', 'parking_class': 'ZER', 'origin_zone': 9989, 'new_zone': 9989}]}</pre>
+                    </details>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>
+            <p><strong>Reporte de Validación de Pruebas - Simulador de Estacionamiento</strong></p>
+            <p style="margin-top: 10px; opacity: 0.8;">Generado automáticamente por test_report_generator.py</p>
+        </footer>
+    </div>
+</body>
+</html>

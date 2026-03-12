@@ -1,0 +1,3 @@
+origin_id,destination_id,entry_cost,network_cost,exit_cost,total_cost
+9999,9994,0,450.0,0,450.0
+9994,9999,0,450.0,0,450.0

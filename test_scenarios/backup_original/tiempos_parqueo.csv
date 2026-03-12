@@ -1,0 +1,16 @@
+id_hexagono,tipologia_parqueadero,tipo_vehiculo,franja,valor
+9998,ZER,Auto,0800,120.0
+9998,OffStreet,Auto,0800,120.0
+9998,Unregulated,Auto,0800,120.0
+9998,ZER,Auto,0805,120.0
+9998,OffStreet,Auto,0805,120.0
+9998,Unregulated,Auto,0805,120.0
+9998,ZER,Auto,0810,120.0
+9998,OffStreet,Auto,0810,120.0
+9998,Unregulated,Auto,0810,120.0
+9998,ZER,Auto,0815,120.0
+9998,OffStreet,Auto,0815,120.0
+9998,Unregulated,Auto,0815,120.0
+9998,ZER,Auto,0820,120.0
+9998,OffStreet,Auto,0820,120.0
+9998,Unregulated,Auto,0820,120.0

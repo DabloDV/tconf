@@ -1,0 +1,17 @@
+services:
+  simulator:
+    build: .
+    container_name: medellin_simulator
+    working_dir: /app
+    ports:
+      - "8501:8501"
+    volumes:
+      # Monta todo el proyecto para que:
+      # - el usuario pueda soltar CSV en src/
+      # - los outputs queden en el host
+      - ./:/app
+    environment:
+      # Evitar que Streamlit se ponga a vigilar cambios en venv
+      - STREAMLIT_SERVER_FILE_WATCHER_TYPE=none
+      - PYTHONPATH=/app
+    restart: "no"

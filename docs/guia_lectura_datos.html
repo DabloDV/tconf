@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Lectura de Datos - Simulador de Estacionamiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            margin: -2rem -2rem 2rem -2rem;
+            border-radius: 0 0 10px 10px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .file-section {
+            background-color: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 5px;
+        }
+
+        .file-name {
+            font-family: 'Courier New', monospace;
+            background-color: #e8e8e8;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            display: inline-block;
+            font-weight: bold;
+            color: #d63384;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .code-inline {
+            background-color: #e8e8e8;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            font-size: 0.9rem;
+    }
+
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            border-left: 4px solid #0dcaf0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        .toc {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .toc ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        .toc li {
+            margin: 0.5rem 0;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .badge-primary {
+            background-color: #667eea;
+            color: white;
+        }
+
+        .badge-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Guía de Lectura de Datos</h1>
+            <p class="subtitle">Recomendaciones para implementar funciones de lectura de archivos CSV del simulador de estacionamiento</p>
+        </header>
+
+        <div class="toc">
+            <h3>Tabla de Contenidos</h3>
+            <ul>
+                <li><a href="#archivos">1. Archivos Generados y sus Estructuras</a></li>
+                <li><a href="#consideraciones-generales">2. Consideraciones Generales de Implementación</a></li>
+                <li><a href="#tipos-datos">3. Tipos de Datos y Conversiones</a></li>
+                <li><a href="#optimizacion">4. Optimización de Memoria</a></li>
+                <li><a href="#validacion">5. Validación de Datos</a></li>
+                <li><a href="#franjas">6. Manejo de Franjas Temporales</a></li>
+                <li><a href="#estructuras">7. Estructuras de Datos Recomendadas</a></li>
+                <li><a href="#compatibilidad">8. Compatibilidad con el Simulador</a></li>
+                <li><a href="#procesamiento">9. Detalles del Procesamiento</a></li>
+                <li><a href="#rendimiento">10. Consideraciones de Rendimiento</a></li>
+            </ul>
+        </div>
+
+        <section id="archivos">
+            <h2>1. Archivos Generados y sus Estructuras</h2>
+
+            <!-- Archivo 1 -->
+            <div class="file-section">
+                <h3><span class="file-name">palanca_controles.csv</span></h3>
+                
+                <h4>Estructura de Columnas:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id_hexagono</code></td>
+                            <td>int</td>
+                            <td>Identificador del hexágono</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipo_vehiculo</code></td>
+                            <td>string</td>
+                            <td>Auto, Moto, Camion, Bus</td>
+                        </tr>
+                        <tr>
+                            <td><code>franja</code></td>
+                            <td>string</td>
+                            <td>HHMM en pasos de 5 minutos (0000-2355)</td>
+                        </tr>
+                        <tr>
+                            <td><code>prob_multa</code></td>
+                            <td>float</td>
+                            <td>Probabilidad de multa (default: 0.03)</td>
+                        </tr>
+                        <tr>
+                            <td><code>valor_multa</code></td>
+                            <td>float</td>
+                            <td>Valor de la multa (default: 700000.0)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Consideraciones Importantes:</h4>
+                <ul>
+                    <li>Solo incluye combinaciones <code>(id_hexagono, tipo_vehiculo)</code> con cupos > 0</li>
+                    <li>Valores por defecto: <code>prob_multa = 0.03</code>, <code>valor_multa = 700000.0</code></li>
+                    <li>Índice compuesto: <code>(id_hexagono, tipo_vehiculo, franja)</code></li>
+                    <li>Validar que <code>franja</code> esté en formato HHMM válido (0000-2355, múltiplos de 5)</li>
+                </ul>
+            </div>
+
+            <!-- Archivo 2 -->
+            <div class="file-section">
+                <h3><span class="file-name">oferta_tarifas_hexagonos_tipologias.csv</span></h3>
+                
+                <h4>Estructura de Columnas:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id_hexagono</code></td>
+                            <td>int</td>
+                            <td>Identificador del hexágono</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipologia_parqueadero</code></td>
+                            <td>string</td>
+                            <td>OffStreet, ZER, Unregulated</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipo_vehiculo</code></td>
+                            <td>string</td>
+                            <td>Auto, Moto, Camion, Bus</td>
+                        </tr>
+                        <tr>
+                            <td><code>franja</code></td>
+                            <td>string</td>
+                            <td>HHMM en pasos de 5 minutos</td>
+                        </tr>
+                        <tr>
+                            <td><code>tarifa_hr</code></td>
+                            <td>float</td>
+                            <td>Tarifa horaria (0.0 para Unregulated)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Consideraciones Importantes:</h4>
+                <ul>
+                    <li>Índice compuesto: <code>(id_hexagono, tipologia_parqueadero, tipo_vehiculo, franja)</code></li>
+                    <li>Filtrar filas con <code>cupos > 0</code> (solo hay tarifas donde hay oferta)</li>
+                    <li><code>tarifa_hr = 0.0</code> para <code>Unregulated</code> (aunque haya cupos, la multa es aparte)</li>
+                    <li><code>tarifa_hr</code> puede ser NaN si no hay cupos para ponderar</li>
+                    <li>Optimizar con diccionarios anidados o estructuras indexadas</li>
+                </ul>
+            </div>
+
+            <!-- Archivo 3 -->
+            <div class="file-section">
+                <h3><span class="file-name">oferta_tarifas_hexagonos.csv</span></h3>
+                
+                <h4>Estructura de Columnas:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id_hexagono</code></td>
+                            <td>int</td>
+                            <td>Identificador del hexágono</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipo_vehiculo</code></td>
+                            <td>string</td>
+                            <td>Auto, Moto, Camion, Bus</td>
+                        </tr>
+                        <tr>
+                            <td><code>franja</code></td>
+                            <td>string</td>
+                            <td>HHMM en pasos de 5 minutos</td>
+                        </tr>
+                        <tr>
+                            <td><code>tarifa_hr</code></td>
+                            <td>float</td>
+                            <td>Tarifa horaria agregada</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Consideraciones Importantes:</h4>
+                <ul>
+                    <li>Promedio ponderado por cupos de todas las tipologías legales del hexágono</li>
+                    <li>Solo incluye <code>ZER</code> + <code>OffStreet</code> (agregado)</li>
+                    <li>Índice compuesto: <code>(id_hexagono, tipo_vehiculo, franja)</code></li>
+                    <li>Puede no existir si no hay oferta legal en el hexágono</li>
+                </ul>
+            </div>
+
+            <!-- Archivo 4 -->
+            <div class="file-section">
+                <h3><span class="file-name">oferta_zer_lote.csv</span></h3>
+                
+                <h4>Estructura de Columnas:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id_hexagono</code></td>
+                            <td>int</td>
+                            <td>Identificador del hexágono</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipologia_parqueadero</code></td>
+                            <td>string</td>
+                            <td>OffStreet, ZER (no incluye Unregulated)</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipo_vehiculo</code></td>
+                            <td>string</td>
+                            <td>Auto, Moto, Camion, Bus</td>
+                        </tr>
+                        <tr>
+                            <td><code>cupos</code></td>
+                            <td>int</td>
+                            <td>Capacidad total agregada</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Consideraciones Importantes:</h4>
+                <ul>
+                    <li>Índice compuesto: <code>(id_hexagono, tipologia_parqueadero, tipo_vehiculo)</code></li>
+                    <li><code>cupos</code> es la capacidad total agregada (suma de todos los oferentes)</li>
+                    <li>Solo filas con <code>cupos > 0</code></li>
+                    <li>Estructura ideal para <code>capacity_by_class_type[zona][clase][tipo]</code></li>
+                </ul>
+            </div>
+
+            <!-- Archivo 5 -->
+            <div class="file-section">
+                <h3><span class="file-name">oferta_via_nr.csv</span></h3>
+                
+                <h4>Estructura de Columnas:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id_hexagono</code></td>
+                            <td>int</td>
+                            <td>Identificador del hexágono</td>
+                        </tr>
+                        <tr>
+                            <td><code>vehiculos_equivalentes</code></td>
+                            <td>float</td>
+                            <td>Capacidad en vehículos equivalentes</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Consideraciones Importantes:</h4>
+                <ul>
+                    <li>Un solo valor por hexágono (agregado de todas las tipologías Unregulated)</li>
+                    <li>Cálculo: suma de <code>(celdas_tipo × factor_equivalente)</code></li>
+                    <li>Factores: <code>auto: 4.5</code>, <code>moto: 2.0</code>, <code>camion: 10.0</code>, <code>bus: 12.0</code></li>
+                    <li>Índice simple: <code>id_hexagono</code></li>
+                    <li>Puede no existir si no hay oferta no regulada</li>
+                </ul>
+            </div>
+
+            <!-- Archivo 6 -->
+            <div class="file-section">
+                <h3><span class="file-name">demanda_llegadas_con_perfil_conductual.csv</span></h3>
+                
+                <h4>Estructura de Columnas:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id_hexagono</code></td>
+                            <td>int</td>
+                            <td>Identificador del hexágono</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipo_vehiculo</code></td>
+                            <td>string</td>
+                            <td>Auto, Moto, Camion, Bus</td>
+                        </tr>
+                        <tr>
+                            <td><code>franja</code></td>
+                            <td>string</td>
+                            <td>HHMM en pasos de 5 minutos</td>
+                        </tr>
+                        <tr>
+                            <td><code>cluster_id</code></td>
+                            <td>string</td>
+                            <td>CLUSTER_0, CLUSTER_1, CLUSTER_2, CLUSTER_3</td>
+                        </tr>
+                        <tr>
+                            <td><code>cantidad</code></td>
+                            <td>int</td>
+                            <td>Número de vehículos (puede ser 0)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Consideraciones Importantes:</h4>
+                <ul>
+                    <li>Índice compuesto: <code>(id_hexagono, tipo_vehiculo, franja, cluster_id)</code></li>
+                    <li>Puede haber muchas filas con <code>cantidad = 0</code></li>
+                    <li>Estructura ideal para acceso por tick (convertir <code>franja</code> HHMM a minutos)</li>
+                    <li>Validar que la suma por <code>(id_hexagono, tipo_vehiculo, franja)</code> coincida con la demanda original</li>
+                    <li>Optimizar con caché o estructuras indexadas por tick</li>
+                    <li>Considerar filtrar filas con <code>cantidad = 0</code> si se busca eficiencia</li>
+                    <li><strong>Desagregación de demanda:</strong> La demanda se desagrega de 15 min a 5 min con distribución aleatoria del residuo (0, 1, o 2 vehículos) entre las 3 sub-franjas</li>
+                    <li><strong>Tipo de dato:</strong> <code>cantidad</code> usa <code>Int64</code> (nullable integer) para permitir valores nulos si es necesario</li>
+                    <li><strong>Muestreo multinomial:</strong> La asignación de clusters se realiza mediante muestreo multinomial vectorizado basado en proporciones conductuales del archivo <code>proporciones_conductuales.csv</code></li>
+                    <li><strong>Validación de consistencia:</strong> El notebook valida que la suma de vehículos por cluster coincida exactamente con la demanda original (diferencia = 0)</li>
+                </ul>
+                
+                <div class="info">
+                    <strong>📊 Proceso de Generación:</strong> La demanda se genera mediante:
+                    <ol>
+                        <li>Agregación de demanda por <code>ID_hexa</code> (suma)</li>
+                        <li>Desagregación de franjas de 15 min a 5 min con distribución aleatoria del residuo</li>
+                        <li>Muestreo multinomial de clusters basado en proporciones conductuales por hexágono y tipo de vehículo</li>
+                        <li>Validación de consistencia: suma total debe coincidir exactamente</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Archivo 7 -->
+            <div class="file-section">
+                <h3><span class="file-name">tiempos_parqueo.csv</span></h3>
+                
+                <h4>Estructura de Columnas:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>id_hexagono</code></td>
+                            <td>int</td>
+                            <td>Identificador del hexágono</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipologia_parqueadero</code></td>
+                            <td>string</td>
+                            <td>OffStreet, ZER, Unregulated</td>
+                        </tr>
+                        <tr>
+                            <td><code>tipo_vehiculo</code></td>
+                            <td>string</td>
+                            <td>Auto, Moto, Camion, Bus</td>
+                        </tr>
+                        <tr>
+                            <td><code>franja</code></td>
+                            <td>string</td>
+                            <td>HHMM en pasos de 5 minutos</td>
+                        </tr>
+                        <tr>
+                            <td><code>valor</code></td>
+                            <td>float</td>
+                            <td>Tiempo promedio en minutos</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Consideraciones Importantes:</h4>
+                <ul>
+                    <li><strong>Orden de columnas:</strong> <code>id_hexagono, tipologia_parqueadero, tipo_vehiculo, franja, valor</code></li>
+                    <li>Índice compuesto: <code>(id_hexagono, tipologia_parqueadero, tipo_vehiculo, franja)</code></li>
+                    <li><strong>Proceso de generación:</strong>
+                        <ol>
+                            <li>Agregación por <code>(ID_hexa, tipo_parqueo)</code> usando promedio aritmético (o ponderado si hay pesos)</li>
+                            <li>Conversión a formato largo mediante <code>melt</code> de columnas <code>pred_tiempo_min_*</code></li>
+                            <li>Desagregación de franjas de 15 min a 5 min (replicación del valor en 3 sub-franjas)</li>
+                            <li>Renombrado de columnas: <code>ID_hexa</code> → <code>id_hexagono</code>, <code>tipo_parqueo</code> → <code>tipologia_parqueadero</code></li>
+                        </ol>
+                    </li>
+                    <li>Valores replicados para las 3 sub-franjas de 5 min dentro de cada franja de 15 min (t0, t0+5, t0+10)</li>
+                    <li><code>valor</code> puede ser NaN si no hay datos para esa combinación</li>
+                    <li>Estructura útil para decisiones de agentes por tipología de parqueadero</li>
+                    <li><strong>Nota:</strong> Los tiempos se agregan a nivel de <code>(ID_hexa, tipo_parqueo)</code> antes del melt, similar al proceso de tarifas pero sin ponderación por cupos</li>
+                </ul>
+
+                <div class="info">
+                    <strong>📊 Proceso de Agregación:</strong> Los tiempos de parqueo se agregan usando promedio aritmético por <code>(ID_hexa, tipo_parqueo)</code>. Si existe una columna de pesos <code>n_pred_tiempo_min_*</code> correspondiente, se usa promedio ponderado en su lugar.
+                </div>
+            </div>
+        </section>
+
+        <section id="consideraciones-generales">
+            <h2>2. Consideraciones Generales de Implementación</h2>
+            
+            <div class="info">
+                <h4>📋 Resumen de Archivos</h4>
+                <p>El pipeline de preprocesamiento genera <strong>7 archivos CSV principales</strong> que deben ser leídos e integrados en el simulador. Cada archivo tiene una estructura específica y requiere consideraciones particulares para su lectura eficiente.</p>
+            </div>
+
+            <h3>2.1 Archivos Generados</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Archivo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>palanca_controles.csv</code></td>
+                        <td>Controles</td>
+                        <td>Probabilidades y valores de multas por hexágono, vehículo y franja</td>
+                    </tr>
+                    <tr>
+                        <td><code>oferta_tarifas_hexagonos_tipologias.csv</code></td>
+                        <td>Oferta</td>
+                        <td>Tarifas por hexágono, tipología y tipo de vehículo</td>
+                    </tr>
+                    <tr>
+                        <td><code>oferta_tarifas_hexagonos.csv</code></td>
+                        <td>Oferta</td>
+                        <td>Tarifas agregadas por hexágono (solo ZER + OffStreet)</td>
+                    </tr>
+                    <tr>
+                        <td><code>oferta_zer_lote.csv</code></td>
+                        <td>Oferta</td>
+                        <td>Capacidades por hexágono, tipología y tipo de vehículo</td>
+                    </tr>
+                    <tr>
+                        <td><code>oferta_via_nr.csv</code></td>
+                        <td>Oferta</td>
+                        <td>Capacidad no regulada en vehículos equivalentes</td>
+                    </tr>
+                    <tr>
+                        <td><code>demanda_llegadas_con_perfil_conductual.csv</code></td>
+                        <td>Demanda</td>
+                        <td>Llegadas por hexágono, vehículo, franja y cluster conductual</td>
+                    </tr>
+                    <tr>
+                        <td><code>tiempos_parqueo.csv</code></td>
+                        <td>Tiempos</td>
+                        <td>Tiempos promedio de parqueo por hexágono, tipología y vehículo</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning">
+                <strong>⚠️ Archivo Intermedio:</strong> El notebook también genera <code>Datos_agregados_demandas_tiempos.csv</code> como archivo intermedio durante el procesamiento. Este archivo no debe usarse directamente en el simulador, solo es parte del pipeline de preprocesamiento.
+            </div>
+
+            <h3>2.3 Archivos de Entrada Requeridos</h3>
+            <div class="info">
+                <p>El pipeline requiere los siguientes archivos de entrada (no generados por el notebook):</p>
+                <ul>
+                    <li><strong><code>archivo_final_oferta_demanda.gpkg</code>:</strong> Archivo GeoPackage con los datos base (oferta, demanda, tarifas, tiempos)</li>
+                    <li><strong><code>proporciones_conductuales.csv</code>:</strong> Proporciones de clusters conductuales por hexágono y tipo de vehículo. Estructura esperada:
+                        <ul>
+                            <li>Columnas: <code>id_hexagono</code>, <code>zona</code>, <code>tipo_vehiculo</code>, <code>cluster_id</code>, <code>proporcion</code></li>
+                            <li>Tipos de vehículo: <code>Auto</code>, <code>Moto</code>, <code>Bus</code>, <code>Camion</code></li>
+                            <li>Clusters: <code>CLUSTER_0</code>, <code>CLUSTER_1</code>, <code>CLUSTER_2</code>, <code>CLUSTER_3</code></li>
+                            <li>Las proporciones deben sumar 1.0 para cada combinación (id_hexagono, tipo_vehiculo)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <h3>2.2 Orden de Carga Recomendado</h3>
+            <ol>
+                <li><strong>Oferta (capacidades):</strong> <code>oferta_zer_lote.csv</code> y <code>oferta_via_nr.csv</code></li>
+                <li><strong>Tarifas:</strong> <code>oferta_tarifas_hexagonos_tipologias.csv</code> y <code>oferta_tarifas_hexagonos.csv</code></li>
+                <li><strong>Controles:</strong> <code>palanca_controles.csv</code></li>
+                <li><strong>Demanda:</strong> <code>demanda_llegadas_con_perfil_conductual.csv</code></li>
+                <li><strong>Tiempos:</strong> <code>tiempos_parqueo.csv</code></li>
+            </ol>
+        </section>
+
+        <section id="tipos-datos">
+            <h2>3. Tipos de Datos y Conversiones</h2>
+
+            <h3>3.1 Mapeo de Tipos de Datos</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo Original</th>
+                        <th>Tipo Recomendado</th>
+                        <th>Notas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>id_hexagono</code> / <code>ID_hexa</code></td>
+                        <td>int64</td>
+                        <td>int16</td>
+                        <td>Puede ser int16 según el notebook (max < 32768)</td>
+                    </tr>
+                    <tr>
+                        <td><code>franja</code></td>
+                        <td>string</td>
+                        <td>string (category)</td>
+                        <td>Validar formato HHMM y rango 0000-2355</td>
+                    </tr>
+                    <tr>
+                        <td><code>tipo_vehiculo</code></td>
+                        <td>string</td>
+                        <td>string (category)</td>
+                        <td>Normalizar: Auto→Car, Moto→Motorbike, etc.</td>
+                    </tr>
+                    <tr>
+                        <td><code>tipologia_parqueadero</code></td>
+                        <td>string</td>
+                        <td>string (category)</td>
+                        <td>OffStreet, ZER, Unregulated</td>
+                    </tr>
+                    <tr>
+                        <td>Valores numéricos (tarifas/tiempos)</td>
+                        <td>float64</td>
+                        <td>float32</td>
+                        <td>Optimización de memoria</td>
+                    </tr>
+                    <tr>
+                        <td>Valores numéricos (cantidades)</td>
+                        <td>int64</td>
+                        <td>int16 / int32 / Int64</td>
+                        <td>Según rango esperado. <code>Int64</code> (nullable) para campos que pueden tener nulos</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info">
+                <strong>💡 Nota sobre Int64:</strong> El notebook usa <code>Int64</code> (con mayúscula) de pandas, que es un tipo nullable integer. Esto permite valores nulos en campos numéricos. Si no necesitas nulos, puedes convertir a <code>int16</code> o <code>int32</code> después de la lectura.
+            </div>
+
+            <h3>3.2 Normalización de Tipos de Vehículo</h3>
+            <div class="code-block">
+# Mapeo de tipos de vehículo del CSV al simulador
+VEHICLE_TYPE_MAPPING = {
+    'Auto': 'Car',
+    'Moto': 'Motorbike',
+    'Camion': 'Truck',
+    'Bus': 'Bus'
+}
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> El simulador usa nombres diferentes para los tipos de vehículo. Asegúrate de aplicar este mapeo durante la lectura.
+            </div>
+        </section>
+
+        <section id="optimizacion">
+            <h2>4. Optimización de Memoria</h2>
+
+            <h3>4.1 Uso de Tipos de Datos Específicos</h3>
+            <div class="code-block">
+# Ejemplo de lectura optimizada con pandas
+df = pd.read_csv(
+    'archivo.csv',
+    dtype={
+        'id_hexagono': 'int16',
+        'tipo_vehiculo': 'category',
+        'tipologia_parqueadero': 'category',
+        'franja': 'category',
+        'tarifa_hr': 'float32',
+        'cantidad': 'int16'
+    }
+)
+            </div>
+
+            <h3>4.2 Estrategias de Caché</h3>
+            <ul>
+                <li><strong>Caché en memoria:</strong> Para archivos pequeños o de acceso frecuente</li>
+                <li><strong>Caché de consultas:</strong> Para búsquedas repetidas por tick o zona</li>
+                <li><strong>Lazy loading:</strong> Cargar solo cuando se necesita</li>
+                <li><strong>Filtrado temprano:</strong> Eliminar filas con valores 0 si no son necesarias</li>
+            </ul>
+
+            <h3>4.3 Indexación para Búsquedas Rápidas</h3>
+            <div class="code-block">
+# Ejemplo de indexación con pandas
+df_indexed = df.set_index(['id_hexagono', 'tipo_vehiculo', 'franja'])
+
+# Búsqueda O(1) en lugar de O(n)
+result = df_indexed.loc[(zona_id, tipo_veh, franja_hhmm)]
+            </div>
+        </section>
+
+        <section id="validacion">
+            <h2>5. Validación de Datos</h2>
+
+            <h3>5.1 Checklist de Validación</h3>
+            <ul>
+                <li>✅ Verificar existencia de archivos antes de leer</li>
+                <li>✅ Validar que todas las columnas requeridas estén presentes</li>
+                <li>✅ Verificar rangos de valores (franjas válidas, IDs positivos, etc.)</li>
+                <li>✅ Detectar valores faltantes o inconsistentes</li>
+                <li>✅ Validar integridad referencial (hexágonos existentes)</li>
+                <li>✅ Verificar formato de franjas (HHMM, múltiplos de 5)</li>
+            </ul>
+
+            <h3>5.2 Validación de Franjas</h3>
+            <div class="code-block">
+import re
+
+def validate_franja(franja: str) -> bool:
+    """Valida que la franja esté en formato HHMM válido."""
+    if not re.match(r'^\d{4}$', franja):
+        return False
+    h = int(franja[:2])
+    m = int(franja[2:])
+    return (0 <= h < 24) and (0 <= m < 60) and (m % 5 == 0)
+            </div>
+
+            <h3>5.3 Manejo de Archivos Faltantes</h3>
+            <div class="info">
+                <p>Algunos archivos pueden no existir si no hay datos (ej: <code>oferta_via_nr.csv</code> si no hay Unregulated). Las funciones de lectura deben:</p>
+                <ul>
+                    <li>Retornar estructuras vacías o valores por defecto</li>
+                    <li>Registrar en logs qué archivos se cargaron exitosamente</li>
+                    <li>No fallar si un archivo opcional no existe</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="franjas">
+            <h2>6. Manejo de Franjas Temporales</h2>
+
+            <h3>6.1 Conversión HHMM a Minutos</h3>
+            <div class="code-block">
+def hhmm_to_minutes(hhmm: str) -> int:
+    """Convierte franja HHMM a minutos desde medianoche."""
+    h = int(hhmm[:2])
+    m = int(hhmm[2:])
+    return h * 60 + m
+
+# Ejemplo: "1430" -> 870 minutos (14:30 = 14*60 + 30)
+            </div>
+
+            <h3>6.2 Mapeo de Franjas a Ticks</h3>
+            <div class="code-block">
+def franja_to_tick(hhmm: str, tick_min: int = 5) -> int:
+    """Convierte franja HHMM a índice de tick."""
+    minutes = hhmm_to_minutes(hhmm)
+    return minutes // tick_min
+
+# Ejemplo: "1430" con tick_min=5 -> tick 174
+            </div>
+
+            <h3>6.3 Consideraciones de Wraparound</h3>
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> Considerar el wraparound cuando se trabaja con franjas cercanas a medianoche (ej: 2355 → 0000). Asegurar que las operaciones temporales manejen correctamente el cambio de día.
+            </div>
+
+            <h3>6.4 Desagregación de Franjas</h3>
+            <div class="info">
+                <p><strong>Proceso de desagregación:</strong> El notebook desagrega datos de franjas de 15 minutos a 5 minutos de dos formas:</p>
+                <ul>
+                    <li><strong>Tarifas y tiempos:</strong> Replicación simple del valor en las 3 sub-franjas (t0, t0+5, t0+10)</li>
+                    <li><strong>Demanda:</strong> Distribución aleatoria del residuo (0, 1, o 2 vehículos) entre las 3 sub-franjas para conservar el total exacto</li>
+                </ul>
+                <p>La desagregación de demanda usa una semilla aleatoria (42) para reproducibilidad, pero distribuye el residuo de forma aleatoria para evitar patrones artificiales.</p>
+            </div>
+        </section>
+
+        <section id="estructuras">
+            <h2>7. Estructuras de Datos Recomendadas</h2>
+
+            <h3>7.1 Diccionarios Anidados</h3>
+            <div class="code-block">
+# Estructura recomendada para acceso O(1)
+tarifas = {
+    zona_id: {
+        clase: {
+            tipo_veh: {
+                franja: tarifa_valor
+            }
+        }
+    }
+}
+
+# Acceso rápido
+tarifa = tarifas[zona][clase][tipo_veh][franja]
+            </div>
+
+            <h3>7.2 DataFrames Indexados</h3>
+            <div class="code-block">
+# Para consultas complejas o filtros múltiples
+df_indexed = df.set_index(['id_hexagono', 'tipo_vehiculo', 'franja'])
+
+# Consulta eficiente
+result = df_indexed.loc[(zona_id, tipo_veh, franja_hhmm)]
+            </div>
+
+            <h3>7.3 Caché de Consultas Frecuentes</h3>
+            <ul>
+                <li><strong>Por tick:</strong> Pre-calcular demanda por tick para acceso rápido</li>
+                <li><strong>Por zona:</strong> Agrupar datos por zona si se consultan frecuentemente</li>
+                <li><strong>Estructuras inmutables:</strong> Si los datos no cambian, usar tuplas o frozenset</li>
+            </ul>
+        </section>
+
+        <section id="compatibilidad">
+            <h2>8. Compatibilidad con el Simulador</h2>
+
+            <h3>8.1 Mapeo de Nombres de Columnas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CSV</th>
+                        <th>Simulador</th>
+                        <th>Acción</th>
+                        <th>Archivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>id_hexagono</code></td>
+                        <td><code>id_hexagono</code></td>
+                        <td>Ya normalizado</td>
+                        <td>Todos (excepto tiempos_parqueo usa id_hexagono directamente)</td>
+                    </tr>
+                    <tr>
+                        <td><code>tipologia_parqueadero</code></td>
+                        <td><code>tipo_parqueo</code> / <code>parking_class</code></td>
+                        <td>Mapear según contexto</td>
+                        <td>tiempos_parqueo.csv, oferta_zer_lote.csv, oferta_tarifas_hexagonos_tipologias.csv</td>
+                    </tr>
+                    <tr>
+                        <td><code>Auto</code></td>
+                        <td><code>Car</code></td>
+                        <td>Aplicar mapeo de tipos</td>
+                        <td>Todos los archivos</td>
+                    </tr>
+                    <tr>
+                        <td><code>Moto</code></td>
+                        <td><code>Motorbike</code></td>
+                        <td>Aplicar mapeo de tipos</td>
+                        <td>Todos los archivos</td>
+                    </tr>
+                    <tr>
+                        <td><code>Camion</code></td>
+                        <td><code>Truck</code></td>
+                        <td>Aplicar mapeo de tipos</td>
+                        <td>Todos los archivos</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info">
+                <strong>💡 Nota sobre tiempos_parqueo.csv:</strong> Este archivo ya tiene las columnas renombradas correctamente (<code>id_hexagono</code> y <code>tipologia_parqueadero</code>), a diferencia de otros archivos que pueden usar <code>ID_hexa</code> o <code>tipo_parqueo</code>.
+            </div>
+
+            <h3>8.2 Integración con Config y Zone</h3>
+            <div class="code-block">
+# Estructura esperada por Zone.capacity_by_class_type
+capacity_by_class_type = {
+    zona_id: {
+        'OffStreet': {'Car': 10, 'Motorbike': 5, ...},
+        'ZER': {'Car': 20, 'Motorbike': 10, ...},
+        'Unregulated': {'Car': 0, ...}  # Se calcula por equivalencia
+    }
+}
+
+# Estructura esperada por Config
+cfg.capacity_by_class_type = capacity_by_class_type
+            </div>
+
+            <h3>8.3 Factores de Equivalencia</h3>
+            <div class="info">
+                <p>Los factores de equivalencia deben coincidir con los del simulador:</p>
+                <ul>
+                    <li><code>Car: 4.5</code> metros</li>
+                    <li><code>Motorbike: 2.0</code> metros</li>
+                    <li><code>Truck: 10.0</code> metros</li>
+                    <li><code>Bus: 12.0</code> metros</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="procesamiento">
+            <h2>9. Detalles del Procesamiento</h2>
+
+            <h3>9.1 Agregación de Datos</h3>
+            <div class="info">
+                <p><strong>Niveles de agregación:</strong></p>
+                <ul>
+                    <li><strong>Demanda:</strong> Se agrega por <code>ID_hexa</code> (suma de todas las filas)</li>
+                    <li><strong>Tiempos:</strong> Se agrega por <code>(ID_hexa, tipo_parqueo)</code> (promedio aritmético o ponderado si hay pesos). Luego se convierte a formato largo mediante <code>melt</code> y se desagrega a franjas de 5 minutos.</li>
+                    <li><strong>Tarifas:</strong> Se agrega por <code>(ID_hexa, tipo_parqueo)</code> (promedio ponderado por cupos). Luego se convierte a formato largo y se desagrega a franjas de 5 minutos.</li>
+                    <li><strong>Capacidades:</strong> Se agrega por <code>(ID_hexa, tipo_parqueo)</code> (suma de cupos)</li>
+                </ul>
+            </div>
+
+            <h3>9.1.1 Proceso Específico de Tiempos de Parqueo</h3>
+            <div class="code-block">
+# Proceso paso a paso para tiempos_parqueo.csv:
+
+# 1. Agregación por (ID_hexa, tipo_parqueo)
+#    - Columnas: pred_tiempo_min_Auto_0000, pred_tiempo_min_Auto_0015, ...
+#    - Método: promedio aritmético (o ponderado si hay n_pred_tiempo_min_*)
+
+# 2. Conversión a formato largo (melt)
+#    - ID vars: ['ID_hexa', 'tipo_parqueo']
+#    - Extracción de tipo_vehiculo y franja del nombre de columna
+#    - Resultado: ID_hexa, tipo_parqueo, tipo_vehiculo, franja, valor
+
+# 3. Desagregación de 15 min a 5 min
+#    - Replicación del valor en 3 sub-franjas (t0, t0+5, t0+10)
+#    - Función: desagregar_valores_15min_a_5min()
+
+# 4. Renombrado de columnas
+#    - ID_hexa → id_hexagono
+#    - tipo_parqueo → tipologia_parqueadero
+
+# 5. Orden final: id_hexagono, tipologia_parqueadero, tipo_vehiculo, franja, valor
+            </div>
+
+            <h3>9.2 Muestreo de Clusters Conductuales</h3>
+            <div class="code-block">
+# El proceso de muestreo usa distribución multinomial vectorizada
+# para asignar vehículos a clusters basado en proporciones
+
+# 1. Normalización de probabilidades por fila
+# 2. Agrupación por probabilidades únicas (optimización)
+# 3. Muestreo multinomial vectorizado usando binomiales secuenciales
+# 4. Validación: suma de clusters = demanda original
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Importante:</strong> El muestreo multinomial garantiza que la suma de vehículos por cluster sea exactamente igual a la demanda original. La validación debe confirmar que no hay diferencias.
+            </div>
+
+            <h3>9.3 Optimización de Memoria en el Pipeline</h3>
+            <ul>
+                <li><strong>Cache Parquet:</strong> El notebook usa archivos parquet como cache para lectura más rápida del GPKG</li>
+                <li><strong>Limpieza de memoria:</strong> Uso explícito de <code>del</code> y <code>gc.collect()</code> entre etapas</li>
+                <li><strong>Tipos optimizados:</strong> Conversión temprana a tipos más pequeños (int16, float32, category)</li>
+                <li><strong>Procesamiento por chunks:</strong> Aunque no se muestra explícitamente, el código está preparado para procesar grandes volúmenes</li>
+            </ul>
+        </section>
+
+        <section id="rendimiento">
+            <h2>10. Consideraciones de Rendimiento</h2>
+
+            <h3>10.1 Carga Lazy</h3>
+            <ul>
+                <li>Cargar archivos solo cuando se necesiten</li>
+                <li>Implementar caché para evitar lecturas repetidas</li>
+                <li>Validar tamaños de archivos antes de cargar completamente</li>
+            </ul>
+
+            <h3>10.2 Formatos Alternativos</h3>
+            <div class="info">
+                <p>Para archivos que se leen frecuentemente, considerar:</p>
+                <ul>
+                    <li><strong>Parquet:</strong> Formato binario más eficiente que CSV</li>
+                    <li><strong>Pickle:</strong> Serialización Python nativa (rápida pero no portable)</li>
+                    <li><strong>HDF5:</strong> Para datasets grandes con acceso aleatorio</li>
+                </ul>
+            </div>
+
+            <h3>10.3 Filtrado Temprano</h3>
+            <div class="code-block">
+# Filtrar filas con cantidad = 0 durante la lectura
+df = pd.read_csv('demanda.csv')
+df = df[df['cantidad'] > 0]  # Reducir tamaño en memoria
+
+# O usar chunks si el archivo es muy grande
+for chunk in pd.read_csv('archivo.csv', chunksize=10000):
+    process_chunk(chunk)
+            </div>
+        </section>
+
+        <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #ddd; text-align: center; color: #666;">
+            <p>Documentación generada para el proyecto TCONSIM - Simulador de Estacionamiento</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Última actualización: 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
+

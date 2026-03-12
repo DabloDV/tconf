@@ -1,0 +1,2 @@
+timestamp,now,agent_id,zid,vehicle_type,best_legal_cost,free_zer,free_lote,zer_tar,lote_tar,candidates_total,candidates_sample,p_illegal,prob_migrar,tar_i
+2026-01-24T12:22:53,0,0,68,Car,0.0,0,40,0.0,0.0,1,"[('lote', 0.0, 40)]",0.21539337229367203,0.10897765252449254,0.0
